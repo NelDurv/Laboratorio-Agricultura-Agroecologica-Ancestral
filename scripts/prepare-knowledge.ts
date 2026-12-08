@@ -3,6 +3,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { buildCatalog, ALLOWED_TYPES, type CatalogType } from './lib/catalog';
 import { createKnowledgeDraft, slugifyKnowledgeId, validateKnowledgeDraft } from './lib/knowledge-preparer';
+import { subtitleTranscriptToMarkdown } from './lib/media-transcript';
 
 const MAX_SOURCE_BYTES = 1_000_000;
 
@@ -35,10 +36,11 @@ function isWithinDirectory(directory: string, candidate: string): boolean {
 
 function printUsage(): void {
   console.log([
-    'Preparador local de borradores Markdown para Terra',
+    'Preparador local de borradores Markdown y transcripciones para Terra',
     '',
     'Uso:',
     '  npm run knowledge:prepare -- --input=archivo.txt [--title="Título"] [--type=document]',
+    '  npm run knowledge:prepare -- --input=transcripcion.vtt --type=video',
     '    [--source="URL o referencia"] [--author="Autor"] [--id=slug] [--output=ruta.md]',
     '',
     `Tipos permitidos: ${ALLOWED_TYPES.join(', ')}`,
@@ -54,22 +56,28 @@ function main(): void {
   }
 
   const inputOption = options.get('input');
-  if (!inputOption) throw new Error('Debes indicar --input=archivo.md o --input=archivo.txt.');
+  if (!inputOption) throw new Error('Debes indicar --input=archivo.md, .txt, .vtt o .srt.');
 
   const inputPath = path.resolve(inputOption);
   const extension = path.extname(inputPath).toLowerCase();
-  if (extension !== '.md' && extension !== '.txt') {
-    throw new Error('Solo se aceptan archivos Markdown (.md) o texto plano (.txt).');
+  if (!['.md', '.txt', '.vtt', '.srt'].includes(extension)) {
+    throw new Error('Solo se aceptan Markdown (.md), texto (.txt) o transcripciones (.vtt, .srt); no archivos multimedia.');
   }
   const inputStat = fs.statSync(inputPath);
   if (!inputStat.isFile()) throw new Error('La entrada debe ser un archivo regular.');
   if (inputStat.size > MAX_SOURCE_BYTES) throw new Error('El archivo supera el límite local de 1 MB.');
 
-  const sourceText = fs.readFileSync(inputPath, 'utf8');
+  const rawSource = fs.readFileSync(inputPath, 'utf8');
+  const sourceText = extension === '.vtt' || extension === '.srt'
+    ? subtitleTranscriptToMarkdown(rawSource)
+    : rawSource;
   const title = options.get('title')?.trim() || titleFromFilename(inputPath);
   const rawType = options.get('type') || 'document';
   if (!isCatalogType(rawType)) {
     throw new Error(`Tipo no permitido. Usa uno de: ${ALLOWED_TYPES.join(', ')}.`);
+  }
+  if ((extension === '.vtt' || extension === '.srt') && rawType !== 'audio' && rawType !== 'video') {
+    throw new Error('Para una transcripción .vtt o .srt indica --type=audio o --type=video.');
   }
   const type = rawType;
 

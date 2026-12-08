@@ -12,6 +12,7 @@ const typeConfig: Record<KnowledgeType, { icon: typeof Sprout; color: string; la
   protocol: { icon: FlaskConical, color: 'text-purple-700 bg-purple-50', label: 'Protocolo' },
   guide: { icon: BookOpen, color: 'text-teal-700 bg-teal-50', label: 'Guía' },
   infographic: { icon: BookMarked, color: 'text-pink-700 bg-pink-50', label: 'Infografía' },
+  audio: { icon: BookOpen, color: 'text-violet-700 bg-violet-50', label: 'Audio' },
   video: { icon: Sprout, color: 'text-red-700 bg-red-50', label: 'Video' },
   recipe: { icon: FlaskConical, color: 'text-orange-700 bg-orange-50', label: 'Receta' },
   glossary: { icon: BookMarked, color: 'text-indigo-700 bg-indigo-50', label: 'Glosario' },

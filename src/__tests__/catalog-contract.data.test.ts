@@ -15,6 +15,8 @@ const ALLOWED_TYPES = new Set([
   'recipe',
   'manual',
   'research',
+  'audio',
+  'video',
   'home-dataset',
 ]);
 
@@ -186,11 +188,11 @@ describe('Catalog contract (index.json)', () => {
     expect(bad).toEqual([]);
   });
 
-  it('los documentos y manuales con cuerpo tienen fullText', () => {
+  it('documentos, manuales y medios con cuerpo tienen fullText', () => {
     // El cuerpo vive en el .md; `fullText` es la copia derivada que consume el
     // RAG. Si falta, Terra solo ve título y descripción (bug de 10 documentos).
     const withoutFullText = items
-      .filter(i => (i.type === 'document' || i.type === 'manual') && i.path && /\.md$/i.test(i.path))
+      .filter(i => ['document', 'manual', 'audio', 'video'].includes(i.type) && i.path && /\.md$/i.test(i.path))
       .filter(i => {
         const raw = fs.readFileSync(path.join(ROOT, i.path as string), 'utf-8');
         const body = raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '').trim();

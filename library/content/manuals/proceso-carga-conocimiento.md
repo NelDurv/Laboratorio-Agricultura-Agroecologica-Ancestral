@@ -72,9 +72,14 @@ Para organizar una fuente antes de incorporarla, usa el preparador local:
 
 ```powershell
 npm run knowledge:prepare -- --input=fuente.txt --title="Título" --type=document --source="URL o referencia"
+npm run knowledge:prepare -- --input=entrevista.vtt --title="Entrevista" --type=audio --source="URL o referencia"
 ```
 
-Acepta archivos `.md` y `.txt` de hasta 1 MB. También permite `--author`,
+Acepta archivos `.md`, `.txt`, `.vtt` y `.srt` de hasta 1 MB. Las
+transcripciones conservan los intervalos de tiempo y se convierten a Markdown;
+usa `--type=audio` o `--type=video` para que, una vez aprobadas e incorporadas,
+Terra las indexe en el catálogo, la búsqueda local y el RAG. No acepta archivos
+binarios `.mp3`/`.mp4` ni hace transcripción automática. También permite `--author`,
 `--id` y `--output`; por defecto crea `knowledge-drafts/{id}.md`. Conserva el
 original, valida los metadatos y comprueba que la sección de contenido fuente no
 esté vacía. No extrae PDF/DOCX, no escribe dentro de `library/` ni modifica

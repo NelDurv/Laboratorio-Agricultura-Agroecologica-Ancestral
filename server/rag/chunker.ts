@@ -8,6 +8,19 @@ import { extractMarkdownSections, type MarkdownSection } from './sections';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+export function isRagLibraryItem(item: {
+  type?: unknown;
+  role?: unknown;
+  fullText?: unknown;
+}): boolean {
+  if (item.type === 'document') return true;
+  const hasBody = typeof item.fullText === 'string' && item.fullText.trim().length > 0;
+  if (item.type === 'manual') return hasBody;
+  return (item.type === 'audio' || item.type === 'video') &&
+    item.role !== 'home-view' &&
+    hasBody;
+}
+
 function readLibraryData() {
   const indexPath = path.join(__dirname, '../../library/metadata/index.json');
   const index = JSON.parse(fs.readFileSync(indexPath, 'utf-8'));
@@ -23,14 +36,8 @@ function readLibraryData() {
   return {
     COURSES: items.filter((i: any) => i.type === 'course'),
     COURSES32: items.filter((i: any) => i.type === 'course-advanced'),
-    // Documentos y manuales comparten el almacén de biblioteca. Los manuales
-    // solo entran si tienen cuerpo (`fullText`), para no colar portadas como
-    // `inicio`, cuyo .md es solo un título.
-    BIBLIOTECA: items.filter(
-      (i: any) =>
-        i.type === 'document' ||
-        (i.type === 'manual' && typeof i.fullText === 'string' && i.fullText.trim().length > 0),
-    ),
+    // Los medios indexables son sus transcripciones revisadas, no archivos binarios.
+    BIBLIOTECA: items.filter(isRagLibraryItem),
     RECIPE_DOCUMENTS: items.filter(
       (i: any) =>
         i.type === 'recipe' &&

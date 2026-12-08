@@ -61,6 +61,7 @@ npm run api
 | `npm run catalog:sync` | Regenerar el índice del catálogo |
 | `npm run catalog:check` | Comprobar sincronización del catálogo |
 | `npm run knowledge:prepare -- --input=archivo.txt` | Crear un borrador local sin publicarlo |
+| `npm run knowledge:prepare -- --input=transcripcion.vtt --type=video` | Preparar una transcripción de audio/video con tiempos |
 | `npm run rag:reconcile` | Actualizar incrementalmente el índice RAG |
 | `npm run rag:verify` | Verificar IDs, textos y metadatos del RAG |
 | `npm run rag:reindex:batched` | Reindexar por lotes con progreso resumible |
@@ -86,8 +87,9 @@ docker compose -f docker-compose.dev.yml up -d
 
 ## Estado de conocimiento
 
-- Índice RAG: 4.343 chunks
+- Índice RAG: 4.344 chunks
 - Recetas Markdown `type: recipe` con cuerpo útil: indexadas en RAG y búsqueda local; IDs duplicados con `home-recetas` se rechazan
+- Transcripciones `.vtt`/`.srt` preparadas como borradores Markdown `type: audio` o `video`: al aprobarlas e incorporarlas, RAG y búsqueda local conservan las marcas de tiempo; no se procesan archivos binarios
 - Fragmentación RAG: hasta 750 caracteres, conserva sección y ruta; muestra página solo cuando el Markdown declara `<!-- page: N -->`
 - Grafo: 3.851 nodos y 29.916 relaciones
 - Glosario: 1.383 términos canónicos

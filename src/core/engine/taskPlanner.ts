@@ -92,7 +92,7 @@ function buildKnowledgeTasks(intent: Intent): Task[] {
         params: { panelType: 'document', resourceId: best.id },
       });
     } else {
-      const docTypes: KnowledgeType[] = ['article', 'manual', 'guide', 'protocol', 'infographic'];
+      const docTypes: KnowledgeType[] = ['article', 'manual', 'guide', 'protocol', 'infographic', 'audio', 'video'];
       const panelType = docTypes.includes(best.type) ? 'document' : 'glossary';
       tasks.push({
         id: `task-${++taskCounter}`,

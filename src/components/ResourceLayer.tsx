@@ -364,6 +364,8 @@ function NodeDetailView({ resourceId }: { resourceId?: string }) {
     research: 'Investigación',
     statistic: 'Dato Clave',
     article: 'Artículo',
+    audio: 'Audio',
+    video: 'Video',
     news: 'Comunidad',
   };
 

@@ -14,6 +14,18 @@ const homeGlosario = items.find((i: any) => i.id === 'home-glosario');
 const casosExito = items.find((i: any) => i.id === 'casos-exito');
 const subtemasItem = items.find((i: any) => i.id === 'subtemas-biblioteca');
 
+export function isLocalSearchLibraryItem(item: {
+  type?: unknown;
+  role?: unknown;
+  fullText?: unknown;
+}): boolean {
+  if (item.type === 'document') return true;
+  return (item.type === 'manual' || item.type === 'recipe' || item.type === 'audio' || item.type === 'video') &&
+    item.role !== 'home-view' &&
+    typeof item.fullText === 'string' &&
+    item.fullText.trim().length > 0;
+}
+
 function parseJSONField(val: any): any {
   if (typeof val === 'string') { try { return JSON.parse(val); } catch { return val; } }
   return val || [];
@@ -21,16 +33,9 @@ function parseJSONField(val: any): any {
 
 export const COURSES = items.filter((i: any) => i.type === 'course');
 export const COURSES32 = items.filter((i: any) => i.type === 'course-advanced');
-// Documentos, manuales y recetas con cuerpo real. Las portadas (`inicio`) se
-// quedan fuera porque su .md es solo un título.
-export const BIBLIOTECA = items.filter(
-  (i: any) =>
-    i.type === 'document' ||
-    ((i.type === 'manual' || i.type === 'recipe') &&
-      i.role !== 'home-view' &&
-      typeof i.fullText === 'string' &&
-      i.fullText.trim().length > 0),
-);
+// Documentos, manuales, recetas y transcripciones con cuerpo real. Las
+// portadas (`inicio`) se quedan fuera porque su .md es solo un título.
+export const BIBLIOTECA = items.filter(isLocalSearchLibraryItem);
 // F1/F2: los datasets de portada se leen de un archivo, no de copias inline.
 // El dueno editorial es `glosario-enriquecido-completo.json`; el cliente consume
 // el export ligero `{ termino, definicion }` para no cargar las definiciones

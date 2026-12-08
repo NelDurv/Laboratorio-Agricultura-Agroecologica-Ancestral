@@ -131,7 +131,7 @@ export default function BibliotecaSection() {
   useEffect(() => {
     libraryService.getAll().then(data => {
       const items = (data || []).filter((i: any) =>
-        (i.type === 'document' || i.type === 'article' || i.type === 'manual') &&
+        (i.type === 'document' || i.type === 'article' || i.type === 'manual' || i.type === 'audio' || i.type === 'video') &&
         !/^home-/.test(i.id) &&
         !/inicio/i.test(String(i.category))
       );
@@ -583,6 +583,8 @@ export default function BibliotecaSection() {
                           protocol: 'bg-purple-100 text-purple-800',
                           guide: 'bg-teal-100 text-teal-800',
                           article: 'bg-amber-100 text-amber-800',
+                          audio: 'bg-violet-100 text-violet-800',
+                          video: 'bg-red-100 text-red-800',
                         }[node.type] || 'bg-stone-100 text-stone-800';
                         return (
                           <button
@@ -593,7 +595,7 @@ export default function BibliotecaSection() {
                                 navigate(`/academia/${node.id}`);
                               } else if (node.type === 'news') {
                                 navigate('/comunidad');
-                              } else if (['article', 'manual', 'guide', 'protocol', 'infographic'].includes(node.type)) {
+                              } else if (['article', 'manual', 'guide', 'protocol', 'infographic', 'audio', 'video'].includes(node.type)) {
                                 navigate(`/biblioteca/${node.id}`);
                               } else if (node.type === 'glossary') {
                                 navigate('/recursos', { state: { tab: 'glosario', term: node.title } });

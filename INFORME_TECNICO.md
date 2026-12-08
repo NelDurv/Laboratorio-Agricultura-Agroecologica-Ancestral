@@ -125,7 +125,7 @@ El `docker-compose.yml` ofrece el despliegue de producción. El compose de desar
 
 | Métrica | Resultado | Estado |
 |---------|-----------|--------|
-| Chunks RAG | 4.343 | Actual |
+| Chunks RAG | 4.344 | Actual |
 | Vectores duplicados | 0 | Concluido |
 | Nodos del grafo | 3.851 | Actual |
 | Relaciones del grafo | 29.916 | Actual |

@@ -45,6 +45,7 @@ representan una calibración estadística universal.
 | Biblioteca | `index.json` (`type: document` o `manual` con `fullText`) | texto por sección + ruta de origen |
 | Recetas estructuradas | frontmatter de `home-recetas.md` → catálogo | título, ingredientes, pasos |
 | Recetas Markdown | catálogo (`type: recipe`, cuerpo ≥80 caracteres) | texto seccionado + ruta en RAG y búsqueda local |
+| Audio y video | `.vtt` o `.srt` → borrador Markdown aprobado (`type: audio` o `video`) | texto y marcas de tiempo en catálogo, RAG y búsqueda local |
 | Mitos | `library/metadata/mitos.json` | mito, realidad, evidencia, acción |
 | Pilares | `library/metadata/pilares.json` | título, subtítulo, temas |
 | Glosario y comunidad | `library/metadata/knowledge-nodes.json` | `content` + `summary` + tags |
@@ -52,18 +53,18 @@ representan una calibración estadística universal.
 | Portada | `index.json` (`id: inicio`) | hero |
 
 Los textos largos se parten en fragmentos de hasta 750 caracteres con sufijo
-`__pN`; el índice actual contiene **4.343 fragmentos**. En documentos Markdown
+`__pN`; el índice actual contiene **4.344 fragmentos**. En documentos Markdown
 cada fragmento conserva la sección y la ruta de origen; las páginas solo se
 registran si el archivo incluye un marcador explícito como `<!-- page: 14 -->`.
 
 > ℹ️ `fullText` es una **copia derivada** del cuerpo del `.md`. Se regenera con
 > `npm run catalog:sync`; nunca se escribe a mano. El chunker indexa documentos,
-> manuales y recetas con `fullText`; las portadas se omiten porque sus datos
-> viven en datasets. Una receta Markdown con ID presente en `home-recetas`
-> detiene la indexación con un error explícito para evitar duplicados. Para
-> conservar páginas originales, añade `<!-- page: N -->` en la posición
-> correspondiente; si no hay paginación conocida, Terra conserva sección y ruta
-> sin inventar un número de página.
+> manuales, recetas y transcripciones aprobadas de audio/video con `fullText`;
+> las portadas se omiten porque sus datos viven en datasets. Una receta Markdown
+> con ID presente en `home-recetas` detiene la indexación con un error explícito
+> para evitar duplicados. Para conservar páginas originales, añade
+> `<!-- page: N -->` en la posición correspondiente; si no hay paginación
+> conocida, Terra conserva sección y ruta sin inventar un número de página.
 
 ---
 
@@ -92,9 +93,14 @@ Para organizar una fuente antes de publicarla se puede usar el preparador local:
 
 ```powershell
 npm run knowledge:prepare -- --input=fuente.txt --title="Título" --type=document --source="URL o referencia"
+npm run knowledge:prepare -- --input=entrevista.vtt --title="Entrevista" --type=audio --source="URL o referencia"
 ```
 
-Acepta archivos `.md` y `.txt` de hasta 1 MB. También permite `--author`,
+Acepta archivos `.md`, `.txt`, `.vtt` y `.srt` de hasta 1 MB. Las
+transcripciones WebVTT/SubRip se convierten a Markdown con sus intervalos de
+tiempo; indica `--type=audio` o `--type=video` para clasificarlas. No acepta
+archivos binarios como `.mp3` o `.mp4` ni genera transcripciones automáticas.
+También permite `--author`,
 `--id` y `--output`; por defecto deriva el ID del título y crea
 `knowledge-drafts/{id}.md`. El preparador conserva el original, genera un
 borrador con una sección de contenido fuente y checklist editorial y valida el

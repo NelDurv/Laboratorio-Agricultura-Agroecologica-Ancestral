@@ -200,8 +200,11 @@ Vitest cubre unidades, contratos e integridad de datos. Playwright cubre navegac
 ## Preparación de conocimiento
 
 `npm run knowledge:prepare -- --input=archivo.txt` acepta Markdown o texto
-plano de hasta 1 MB y crea un borrador Markdown bajo `knowledge-drafts/`. Se
-pueden indicar `--title`, `--type`, `--source`, `--author`, `--id` y `--output`.
+plano de hasta 1 MB y crea un borrador Markdown bajo `knowledge-drafts/`.
+También acepta transcripciones `.vtt` y `.srt`, conserva cada intervalo de
+tiempo en el texto y admite los tipos de catálogo `audio` y `video`. No procesa
+archivos multimedia binarios ni realiza transcripción automática. Se pueden
+indicar `--title`, `--type`, `--source`, `--author`, `--id` y `--output`.
 El comando valida el tipo y el ID frente al catálogo, no modifica el original y
 rechaza salidas dentro de `library/`. La herramienta no extrae PDF/DOCX, no
 publica ni actualiza catálogo, grafo o vectores; una persona debe revisar el
@@ -221,7 +224,7 @@ Los servicios de datos deben conservarse en redes internas y volúmenes con nomb
 
 ## Estado verificable
 
-- RAG: 4.343 chunks.
+- RAG: 4.344 chunks.
 - Grafo: 3.851 nodos y 29.916 relaciones.
 - Glosario: 1.383 términos canónicos.
 - Comunidad: 2.468 preguntas canónicas y 115 variantes.

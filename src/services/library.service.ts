@@ -22,6 +22,7 @@ export interface LegacyDocument {
   id: string;
   title: string;
   category: string;
+  type?: string;
   fullText?: string;
 }
 
@@ -134,11 +135,18 @@ class LibraryService {
   async getDocuments(): Promise<LegacyDocument[]> {
     await this.init();
     return this.metadata
-      .filter((item: any) => item.type === 'document' || item.type === 'article')
+      .filter((item: any) =>
+        item.type === 'document' ||
+        item.type === 'article' ||
+        item.type === 'audio' ||
+        item.type === 'video')
       .map((item: any) => ({
         id: item.id,
         title: item.title,
-        category: Array.isArray(item.category) ? item.category[0] : item.category,
+        category: Array.isArray(item.category)
+          ? item.category[0]
+          : item.category || item.type,
+        type: item.type,
       }));
   }
 

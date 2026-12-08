@@ -59,6 +59,7 @@ describe('Mapeo de resultados al shape del header', () => {
     expect(sourceTypeFor('document')).toBe('biblioteca');
     expect(sourceTypeFor('manual')).toBe('biblioteca');
     expect(sourceTypeFor('video')).toBe('biblioteca');
+    expect(sourceTypeFor('audio')).toBe('biblioteca');
     expect(sourceTypeFor('glossary')).toBe('glossary');
   });
 

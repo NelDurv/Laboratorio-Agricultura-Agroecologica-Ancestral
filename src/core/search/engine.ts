@@ -30,6 +30,7 @@ const urlMap: Record<string, (id: string) => string> = {
   research: () => `/`,
   statistic: () => `/`,
   tool: () => `/recursos`,
+  audio: () => `/biblioteca`,
   video: () => `/biblioteca`,
   news: () => `/comunidad`,
 };
@@ -46,6 +47,7 @@ const typePriority: Record<string, number> = {
   statistic: 3,
   infographic: 6,
   tool: 4,
+  audio: 5,
   video: 5,
   news: 3,
 };

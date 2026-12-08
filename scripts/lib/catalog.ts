@@ -35,6 +35,8 @@ export const ALLOWED_TYPES = [
   'recipe',
   'manual',
   'research',
+  'audio',
+  'video',
   'home-dataset',
 ] as const;
 
@@ -191,7 +193,11 @@ function buildFromMarkdown(root: string, absPath: string, issues: string[]): Cat
   item.path = rel;
 
   if (
-    (type === 'document' || type === 'manual' || type === 'recipe') &&
+    (type === 'document' ||
+      type === 'manual' ||
+      type === 'recipe' ||
+      type === 'audio' ||
+      type === 'video') &&
     body.trim().length >= MIN_BODY_CHARS
   ) {
     const plain = toPlainText(body);

@@ -127,17 +127,20 @@ function normalizeBiblioteca(entries: NormalizedEntry[]) {
   for (const d of BIBLIOTECA) {
     if (!d.id || !d.title) continue;
     const cat = typeof d.category === 'string' ? d.category : (Array.isArray(d.category) ? d.category[0] : '');
+    const mediaType = d.type === 'audio' || d.type === 'video' ? d.type : '';
     entries.push({
       id: d.id,
-      type: d.type === 'recipe' ? 'recipe' : typeMap[cat] || 'article',
+      type: d.type === 'recipe' ? 'recipe' : mediaType || typeMap[cat] || 'article',
       title: d.title,
       description: d.description || '',
       fullText: d.fullText || d.description || '',
       tags: Array.isArray(d.tags) ? d.tags : [],
-      keywords: extractKeywords(d.title, d.description || ''),
+      keywords: extractKeywords(d.title, d.description || '', mediaType),
       relatedTo: Array.isArray(d.relatedCourses) ? d.relatedCourses : [],
-      taxons: d.type === 'recipe' ? ['recursos', 'recetas', cat] : ['biblioteca', cat],
-      category: d.type === 'recipe' ? 'recetas' : cat,
+      taxons: d.type === 'recipe'
+        ? ['recursos', 'recetas', cat]
+        : ['biblioteca', mediaType || cat].filter(Boolean),
+      category: d.type === 'recipe' ? 'recetas' : cat || mediaType,
       subcategory: typeof d.subcategory === 'string' ? d.subcategory : '',
       difficulty: d.difficulty || '',
     });
