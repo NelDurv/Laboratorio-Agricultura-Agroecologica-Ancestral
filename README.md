@@ -86,7 +86,8 @@ docker compose -f docker-compose.dev.yml up -d
 
 ## Estado de conocimiento
 
-- Índice RAG: 5.091 chunks
+- Índice RAG: 5.095 chunks
+- Recetas Markdown `type: recipe` con cuerpo útil: indexadas en RAG y búsqueda local; IDs duplicados con `home-recetas` se rechazan
 - Grafo: 3.851 nodos y 29.916 relaciones
 - Glosario: 1.383 términos canónicos
 - Comunidad: 2.468 preguntas canónicas y 115 variantes enlazadas

@@ -43,7 +43,8 @@ representan una calibración estadística universal.
 | Cursos base | `index.json` (`type: course`) | título + descripción |
 | Cursos avanzados | `index.json` (`type: course-advanced`) | título + objetivo |
 | Biblioteca | `index.json` (`type: document` o `manual` con `fullText`) | título + descripción + `fullText` |
-| Recetas | frontmatter de `home-recetas.md` → catálogo | título, ingredientes, pasos |
+| Recetas estructuradas | frontmatter de `home-recetas.md` → catálogo | título, ingredientes, pasos |
+| Recetas Markdown | catálogo (`type: recipe`, cuerpo ≥80 caracteres) | texto completo en RAG y búsqueda local |
 | Mitos | `library/metadata/mitos.json` | mito, realidad, evidencia, acción |
 | Pilares | `library/metadata/pilares.json` | título, subtítulo, temas |
 | Glosario y comunidad | `library/metadata/knowledge-nodes.json` | `content` + `summary` + tags |
@@ -51,14 +52,14 @@ representan una calibración estadística universal.
 | Portada | `index.json` (`id: inicio`) | hero |
 
 Los textos largos se parten en fragmentos con sufijo `__pN`. Por eso hoy hay
-**5.091 fragmentos**; la diferencia con las entradas son esos cortes (por
+**5.095 fragmentos**; la diferencia con las entradas son esos cortes (por
 ejemplo, dos nodos de comunidad superan los 600 caracteres y se parten en dos).
 
 > ℹ️ `fullText` es una **copia derivada** del cuerpo del `.md`. Se regenera con
-> `npm run library:fulltext`; nunca se escribe a mano. El chunker indexa los
-> documentos (`document`) y los manuales de contenido (`manual` con `fullText`);
-> las portadas como `inicio` se omiten a propósito porque su `.md` es solo un
-> título y sus datos viven en los datasets de portada.
+> `npm run catalog:sync`; nunca se escribe a mano. El chunker indexa documentos,
+> manuales y recetas con `fullText`; las portadas se omiten porque sus datos
+> viven en datasets. Una receta Markdown con ID presente en `home-recetas`
+> detiene la indexación con un error explícito para evitar duplicados.
 
 ---
 
@@ -272,13 +273,18 @@ no de `type`.
 
 #### 3D. Receta, mito, pilar o cifra
 
-- Receta: el array vive en el frontmatter de
+- Receta estructurada: el array vive en el frontmatter de
   `library/content/recipes/home-recetas.md`, en el campo `recetas`, como JSON en
   una línea. Edita el **`.md`**, no `index.json`: el catálogo lo proyecta
   `npm run catalog:sync`. Añade la receta con los mismos campos que las demás
   (`id`, `titulo`, `descripcion`, `ingredientes[]`, `pasos[]`, `tiempo`,
   `categoria`). Formato de cada receta: `id`, `titulo`, `descripcion`,
   `ingredientes[]`, `pasos[]`, `tiempo`, `categoria`.
+- Receta editorial independiente: crea un archivo Markdown con `type: recipe`,
+  un ID que no exista en `home-recetas`, título y al menos 80 caracteres de
+  cuerpo útil. `catalog:sync` deriva `fullText`; el texto entra en RAG y en la
+  búsqueda local. Si el ID está repetido, actualiza la fuente canónica o asigna
+  un ID único.
 - Mito: `library/metadata/mitos.json` con `id`, `titulo`, `mito`, `realidad`,
   `evidencia`, `accion`.
 - Pilar: `library/metadata/pilares.json` con `id`, `titulo`, `subtitulo`,
@@ -325,7 +331,7 @@ El `.md` es la fuente; el catálogo copia sus metadatos y añade los derivados:
 |---|---|
 | `id`, `type`, `title`, `category`, `tags`, `description`… | frontmatter del `.md` |
 | `path` | ruta relativa del `.md` |
-| `fullText` | cuerpo sin Markdown (solo `document`/`manual` con ≥80 caracteres) |
+| `fullText` | cuerpo sin Markdown (`document`, `manual` o `recipe`, con ≥80 caracteres) |
 | `contentHash` | SHA-256 del cuerpo normalizado; en portadas incluye su payload |
 | `updated_at` | frontmatter; si falta, cae a `created_at` |
 | `version` | frontmatter (entero) |

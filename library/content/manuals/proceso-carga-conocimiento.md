@@ -59,7 +59,9 @@ sola.
 - Una pregunta de agricultor vive en las preguntas y respuestas de comunidad.
 - Un artículo, manual, ficha o curso vive como documento Markdown y se registra
   en el catálogo.
-- Una receta, un mito, un pilar o una cifra vive en su archivo de datos.
+- Las recetas estructuradas viven en el dataset `home-recetas`; una receta
+  editorial independiente puede vivir como Markdown `type: recipe`.
+- Un mito, un pilar o una cifra vive en su archivo de datos.
 - Una respuesta que el equipo haya validado editorialmente puede incorporarse
   al almacén canónico apropiado; una valoración del chat no se convierte
   automáticamente en aprendizaje.
@@ -171,12 +173,20 @@ Protocolo se derivan de la categoría, no del tipo.
 
 #### Recetas, mitos, pilares y cifras
 
-Cada uno tiene su archivo de datos. En las recetas, el array vive en el
-frontmatter del documento de recetas; no se edita el catálogo a mano, sino el
-documento, y después se regenera el catálogo con `npm run catalog:sync`. Una
-receta lleva identificador, título, descripción, ingredientes, pasos, tiempo y
-categoría. Un mito lleva título, mito, realidad, evidencia y acción. Un pilar
-lleva título, subtítulo, descripción y temas.
+Las recetas estructuradas viven en el array del frontmatter de
+`library/content/recipes/home-recetas.md`; no se edita el catálogo a mano y se
+regenera con `npm run catalog:sync`. Una receta lleva identificador, título,
+descripción, ingredientes, pasos, tiempo y categoría.
+
+También se puede crear una receta editorial como archivo Markdown con
+`type: recipe`, ID único frente a `home-recetas`, título y al menos 80
+caracteres de cuerpo útil. El catálogo deriva `fullText` y tanto el RAG como la
+búsqueda local pueden recuperar su texto. Si el ID ya pertenece al dataset, la
+indexación falla de forma explícita; se debe actualizar la receta canónica o
+usar un ID distinto.
+
+Un mito lleva título, mito, realidad, evidencia y acción. Un pilar lleva título,
+subtítulo, descripción y temas.
 
 #### Respuestas aprendidas
 
@@ -193,8 +203,8 @@ algo cambió: el hash del contenido, la fecha de actualización y la versión.
 
 El campo de texto completo también es una copia derivada del Markdown: no se
 escribe a mano. Se regenera en el mismo paso, quita el frontmatter y el formato y
-solo se rellena para documentos y manuales con cuerpo real; las portadas se
-omiten a propósito.
+se rellena para documentos, manuales y recetas con al menos 80 caracteres de
+cuerpo real; las portadas se omiten a propósito.
 
 Reglas del catálogo: el identificador no se repite, la ruta debe existir en el
 disco y terminar en Markdown o JSON, el tipo debe estar en la lista permitida y

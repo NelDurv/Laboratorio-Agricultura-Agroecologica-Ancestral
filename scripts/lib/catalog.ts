@@ -190,7 +190,10 @@ function buildFromMarkdown(root: string, absPath: string, issues: string[]): Cat
 
   item.path = rel;
 
-  if ((type === 'document' || type === 'manual') && body.trim().length >= MIN_BODY_CHARS) {
+  if (
+    (type === 'document' || type === 'manual' || type === 'recipe') &&
+    body.trim().length >= MIN_BODY_CHARS
+  ) {
     const plain = toPlainText(body);
     if (plain.length >= MIN_BODY_CHARS) item.fullText = plain;
   }

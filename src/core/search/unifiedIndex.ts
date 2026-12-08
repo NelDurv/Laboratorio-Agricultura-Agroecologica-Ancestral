@@ -112,20 +112,32 @@ function normalizeCourses(entries: NormalizedEntry[]) {
 }
 
 function normalizeBiblioteca(entries: NormalizedEntry[]) {
+  const datasetRecipeIds = new Set(RECETAS.map((recipe: any) => recipe.id));
+  const duplicateRecipeIds = BIBLIOTECA
+    .filter((item: any) => item.type === 'recipe' && datasetRecipeIds.has(item.id))
+    .map((item: any) => item.id);
+
+  if (duplicateRecipeIds.length > 0) {
+    throw new Error(
+      `Las recetas Markdown duplican IDs del dataset home-recetas: ${duplicateRecipeIds.join(', ')}. ` +
+      'Actualiza la fuente canónica existente o asigna IDs únicos.',
+    );
+  }
+
   for (const d of BIBLIOTECA) {
     if (!d.id || !d.title) continue;
     const cat = typeof d.category === 'string' ? d.category : (Array.isArray(d.category) ? d.category[0] : '');
     entries.push({
       id: d.id,
-      type: typeMap[cat] || 'article',
+      type: d.type === 'recipe' ? 'recipe' : typeMap[cat] || 'article',
       title: d.title,
       description: d.description || '',
       fullText: d.fullText || d.description || '',
       tags: Array.isArray(d.tags) ? d.tags : [],
       keywords: extractKeywords(d.title, d.description || ''),
       relatedTo: Array.isArray(d.relatedCourses) ? d.relatedCourses : [],
-      taxons: ['biblioteca', cat],
-      category: cat,
+      taxons: d.type === 'recipe' ? ['recursos', 'recetas', cat] : ['biblioteca', cat],
+      category: d.type === 'recipe' ? 'recetas' : cat,
       subcategory: typeof d.subcategory === 'string' ? d.subcategory : '',
       difficulty: d.difficulty || '',
     });

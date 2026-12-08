@@ -82,6 +82,12 @@ library/
 
 `library/metadata/index.json` se genera desde el frontmatter y los datasets. No debe modificarse manualmente.
 
+Las recetas pueden provenir del dataset estructurado `home-recetas` o de un
+documento Markdown individual `type: recipe` con cuerpo de al menos 80
+caracteres. El catálogo deriva su `fullText`; RAG y búsqueda local indexan este
+texto. Los IDs de recetas Markdown deben ser únicos frente al dataset
+`home-recetas`; una colisión detiene la indexación en vez de duplicar contenido.
+
 Comandos:
 
 ```bash
@@ -210,7 +216,7 @@ Los servicios de datos deben conservarse en redes internas y volúmenes con nomb
 
 ## Estado verificable
 
-- RAG: 5.091 chunks.
+- RAG: 5.095 chunks.
 - Grafo: 3.851 nodos y 29.916 relaciones.
 - Glosario: 1.383 términos canónicos.
 - Comunidad: 2.468 preguntas canónicas y 115 variantes.

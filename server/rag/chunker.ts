@@ -30,6 +30,13 @@ function readLibraryData() {
         i.type === 'document' ||
         (i.type === 'manual' && typeof i.fullText === 'string' && i.fullText.trim().length > 0),
     ),
+    RECIPE_DOCUMENTS: items.filter(
+      (i: any) =>
+        i.type === 'recipe' &&
+        i.role !== 'home-view' &&
+        typeof i.fullText === 'string' &&
+        i.fullText.trim().length > 0,
+    ),
     RECETAS: homeRecetas?.recetas ? (typeof homeRecetas.recetas === 'string' ? JSON.parse(homeRecetas.recetas) : homeRecetas.recetas) : [],
     RECETAS_META: homeRecetas || {},
     MITOS: readMetadata('../../library/metadata/mitos.json'),
@@ -112,8 +119,75 @@ function buildChunks(items: RagChunk[]): RagChunk[] {
   return result;
 }
 
+interface RecipeDocument {
+  id: string;
+  type: string;
+  role?: string;
+  title: string;
+  description?: string;
+  fullText?: string;
+  category?: string | string[];
+  tags?: string[];
+  updated_at?: string;
+  author?: string;
+}
+
+interface RecipeDatasetItem {
+  id: string;
+}
+
+export function buildRecipeDocumentChunks(
+  documents: RecipeDocument[],
+  datasetRecipes: RecipeDatasetItem[] = [],
+): RagChunk[] {
+  const searchable = documents.filter(
+    (item) =>
+      item.type === 'recipe' &&
+      item.role !== 'home-view' &&
+      typeof item.fullText === 'string' &&
+      item.fullText.trim().length > 0,
+  );
+  const datasetIds = new Set(datasetRecipes.map((item) => item.id));
+  const duplicateIds = searchable
+    .filter((item) => datasetIds.has(item.id))
+    .map((item) => item.id);
+
+  if (duplicateIds.length > 0) {
+    throw new Error(
+      `Las recetas Markdown duplican IDs del dataset home-recetas: ${duplicateIds.join(', ')}. ` +
+      'Actualiza la fuente canónica existente o asigna IDs únicos.',
+    );
+  }
+
+  const chunks = searchable.map((item): RagChunk => ({
+    id: `rec__${item.id}`,
+    text: `${item.title}. ${item.description || ''} ${item.fullText}`,
+    source: item.id,
+    sourceType: 'receta',
+    title: item.title,
+    tags: item.tags || [],
+    metadata: {
+      categoria: Array.isArray(item.category) ? item.category.join(', ') : item.category || '',
+      ...catalogMeta(item),
+    },
+  }));
+
+  return buildChunks(chunks);
+}
+
 export function chunkAllContent(): RagChunk[] {
-  const { COURSES, COURSES32, BIBLIOTECA, RECETAS, RECETAS_META, MITOS, PILARES, HERO, INICIO } = getLibraryData();
+  const {
+    COURSES,
+    COURSES32,
+    BIBLIOTECA,
+    RECIPE_DOCUMENTS,
+    RECETAS,
+    RECETAS_META,
+    MITOS,
+    PILARES,
+    HERO,
+    INICIO,
+  } = getLibraryData();
   const chunks: RagChunk[] = [];
 
   for (const c of COURSES) {
@@ -192,6 +266,8 @@ export function chunkAllContent(): RagChunk[] {
       metadata: { tiempo: r.tiempo, ...catalogMeta(RECETAS_META) },
     });
   }
+
+  chunks.push(...buildRecipeDocumentChunks(RECIPE_DOCUMENTS, RECETAS));
 
   for (const m of MITOS) {
     chunks.push({
