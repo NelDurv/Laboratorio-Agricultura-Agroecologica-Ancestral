@@ -1,0 +1,2184 @@
+{
+  "generated_at": "2026-12-08T01:41:46.731Z",
+  "version": "1.1.0",
+  "canonical": {
+    "glosario": "library/metadata/glosario-enriquecido-completo.json"
+  },
+  "items": [
+    {
+      "id": "ficha-riego-goteo",
+      "type": "document",
+      "title": "Ficha Técnica: Diseño de Riego por Goteo para Fincas Familiares",
+      "category": "Fichas Técnicas",
+      "tags": [
+        "Fichas Técnicas"
+      ],
+      "downloads": "1890",
+      "related_courses": [
+        "riego-keyline"
+      ],
+      "sources": [
+        "FAO - Riego por Goteo para Pequeños Agricultores",
+        "Manual Técnico de Riego Localizado - INTI"
+      ],
+      "source": "src/data/biblioteca/index.ts",
+      "created_at": "2026-07-19",
+      "author": "Centro de Investigación Agroecológica de Agricultura Antigua",
+      "difficulty": "Medio",
+      "description": "Cálculo y diseño de sistemas de riego por goteo de bajo costo para pequeñas fincas, con materiales accesibles y mantenimiento sencillo.",
+      "date": "22 de Marzo de 2026",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/articles/ficha-tecnica-diseno-de-riego-por-goteo-para-fincas-familiares.md",
+      "fullText": "Ficha Técnica: Diseño de Riego por Goteo para Fincas Familiares\n\nDISEÑO DE SISTEMA DE RIEGO POR GOTEO PARA PEQUEÑAS FINCAS\nCOMPONENTES BÁSICOS:\nTanque de almacenamiento (elevado mínimo 1.5 m para presión por gravedad).\nFiltro de malla o anillas (120 mesh).\nTubería principal de PVC de 1/2\" o 3/4\".\nLaterales de cinta de goteo o manguera de 16 mm con goteros cada 20-30 cm.\nGoteros autocompensantes (caudal 1-4 L/h).\nCÁLCULO RÁPIDO:\nCaudal total (L/h) = Número de goteros × Caudal por gotero (L/h).\nTiempo de riego (h) = Lámina de riego necesaria (mm) × Área (m²) / Caudal total (L/h).\nPara hortalizas en clima cálido: 4-6 mm/día.\nMANTENIMIENTO:\nLavar filtros semanalmente.\nInyectar ácido nítrico o cloro cada 15 días para destapar goteros (solo si se usa fertilización).\nRevisar presión al final del sistema: debe haber al menos 0.5 bar.\nVENTAJAS: Ahorro de agua del 40-60% comparado con riego por surcos. Reduce incidencia de hongos foliares. Permite fertirriego eficiente.\nCursos Relacionados\nriego-keyline",
+      "contentHash": "64558851b0c6ee465142522bb5b2bc1c2cc57badc204762f3b0bb84ff36d425e"
+    },
+    {
+      "id": "guia-abonos-verdes",
+      "type": "document",
+      "title": "Guía de Abonos Verdes y Coberturas Vegetales",
+      "category": "Guías",
+      "tags": [
+        "Guías"
+      ],
+      "downloads": "1650",
+      "related_courses": [
+        "suelo-vivo"
+      ],
+      "sources": [
+        "FAO - Abonos Verdes y Cultivos de Cobertura",
+        "Experiencias de Agricultura Regenerativa en Latinoamérica"
+      ],
+      "source": "src/data/biblioteca/index.ts",
+      "created_at": "2026-07-19",
+      "author": "Colectivo Regenerativo de Agricultura Antigua",
+      "difficulty": "Bajo",
+      "description": "Selección de especies, épocas de siembra y manejo de abonos verdes para protección, fertilización y estructuración del suelo.",
+      "date": "20 de Abril de 2026",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/articles/guia-de-abonos-verdes-y-coberturas-vegetales.md",
+      "fullText": "Guía de Abonos Verdes y Coberturas Vegetales\n\nLos abonos verdes son cultivos temporales que se siembran no para cosechar, sino para incorporar biomasa vegetal al suelo.\n\nESPECIES RECOMENDADAS:\nLeguminosas (fijadoras de nitrógeno): Canavalia, Crotalaria, Mucuna, Vicia, Trébol.\nGramíneas (alta producción de biomasa): Avena, Centeno, Mijo, Sorgo forrajero.\nCrucíferas (biofumigación): Mostaza blanca, Nabo forrajero.\n\nÉPOCAS DE SIEMBRA: En climas tropicales se pueden sembrar todo el año aprovechando las lluvias. En temporales: 60-90 días antes del cultivo principal.\n\nMANEJO: Corte a ras del suelo en floración (máximo contenido de nutrientes). Picar y dejar como mulch superficial o incorporar superficialmente. Esperar 15-20 días antes de transplantar el cultivo comercial para permitir la descomposición inicial.\nCursos Relacionados\nsuelo-vivo",
+      "contentHash": "e04ad163825da924e05af298381a4519d8f068fcaf2862ea33e1aba1749a4246"
+    },
+    {
+      "id": "guia-bioestimulantes-foliares",
+      "type": "document",
+      "title": "Guía de Aplicación Eficiente de Bioestimulantes de Crecimiento",
+      "category": "Guías",
+      "tags": [
+        "Guías"
+      ],
+      "downloads": "980",
+      "related_courses": [
+        "biofertilizantes"
+      ],
+      "sources": [
+        "Taiz & Zeiger (2015) Plant Physiology and Development",
+        "Manual Práctico de Fertilización Orgánica Foliar, Agroecología del Sur."
+      ],
+      "source": "src/data/biblioteca/index.ts",
+      "created_at": "2026-07-19",
+      "author": "Dra. Elena Rivera",
+      "difficulty": "Bajo",
+      "description": "Tiempos, condiciones meteorológicas y dosificaciones clave para maximizar la absorción foliar a través de los estomas vegetales.",
+      "date": "30 de Marzo de 2026",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/articles/guia-de-aplicacion-eficiente-de-bioestimulantes-de-crecimiento.md",
+      "fullText": "Guía de Aplicación Eficiente de Bioestimulantes de Crecimiento\n\nPara que un fertilizante o bioestimulante foliar sea efectivo, debe atravesar la cutícula de las hojas e ingresar a las células de las plantas a través de los estomas.\nHORA DE APLICACIÓN: Aplica únicamente en las primeras horas de la mañana (de 6:00 AM a 9:00 AM) o en las últimas horas de la tarde (después de las 5:00 PM). A estas horas la temperatura ambiental es baja y la humedad relativa es alta, lo que estimula la apertura de los estomas vegetales. Evita el mediodía: la alta radiación cierra estomas para conservar agua, y las gotas de aspersión actúan como lupa quemando el tejido foliar.\nPH DEL AGUA: El agua de aspersión debe tener un pH ligeramente ácido (entre 5.5 y 6.5). El agua alcalina de pozo con pH de 8.0 neutraliza la asimilación de micronutrientes como el hierro y el zinc. Se puede acidificar el agua añadiendo 1-2 ml de vinagre común por litro de agua.\nCOBERTURA: Recuerda mojar abundantemente el envés (parte inferior) de las hojas. El envés contiene hasta 10 veces más densidad de estomas que el haz (parte superior), aumentando drásticamente la tasa de absorción de tus caldos biológicos.\nCursos Relacionados\nbiofertilizantes",
+      "contentHash": "04bec903491575208791329e6282b6a4c2529f2d4c7698c1f671170cbe4ac0bc"
+    },
+    {
+      "id": "guia-identificacion-plagas",
+      "type": "document",
+      "title": "Guía de Identificación de Plagas y Enemigos Naturales",
+      "category": "Guías",
+      "tags": [
+        "Guías"
+      ],
+      "downloads": "2100",
+      "related_courses": [
+        "control-biologico"
+      ],
+      "sources": [
+        "Manual de Control Biológico - INIA",
+        "Experiencias de Manejo Integrado - Agricultura Antigua"
+      ],
+      "source": "src/data/biblioteca/index.ts",
+      "created_at": "2026-07-19",
+      "author": "Ing. Lucía Mendoza",
+      "difficulty": "Medio",
+      "description": "Guía ilustrada con fotografías de campo para identificar las principales plagas agrícolas y sus depredadores naturales asociados.",
+      "date": "18 de Mayo de 2026",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/articles/guia-de-identificacion-de-plagas-y-enemigos-naturales.md",
+      "fullText": "Guía de Identificación de Plagas y Enemigos Naturales\n\nMANUAL DE IDENTIFICACIÓN RÁPIDA DE PLAGAS Y CONTROLADORES BIOLÓGICOS\n\nPLAGAS COMUNES:\nÁfidos o pulgones (Aphididae): Insectos pequeños de cuerpo blando, color verde, negro o amarillo. Se agrupan en brotes tiernos y envés de hojas. Secretan melaza que atrae hormigas y produce fumagina. Control biológico: Crisopas, mariquitas, avispas parasitoides (Aphidius).\nTrips (Frankliniella occidentalis): Insectos alargados de 1-2 mm, color amarillo a marrón. Producen plateado en hojas y deformación de frutos. Control biológico: Amblyseius swirskii, Orius laevigatus.\nArañita roja (Tetranychus urticae): Ácaros minúsculos en envés con telaraña fina. Manchas cloróticas en haz. Control biológico: Phytoseiulus persimilis.\nMosca blanca (Bemisia tabaci): Pequeñas moscas blancas que vuelan al agitar la planta. Causan debilitamiento y transmisión de virus. Control biológico: Encarsia formosa.\n\nCÓMO MUESTREAR: Revisar 10 plantas al azar por hectárea, observar el envés de 3 hojas por planta. Registrar presencia de plagas y depredadores. Solo aplicar control si se supera el umbral de daño económico.\nCursos Relacionados\ncontrol-biologico",
+      "contentHash": "2d10c6b97f8a3fbffc071e851774bab2f173b8ecba73f2f26214b58581b6eb0d"
+    },
+    {
+      "id": "ficha-compostaje-domestico",
+      "type": "document",
+      "title": "Guía de Parámetros Críticos en Compostaje",
+      "category": "Fichas Técnicas",
+      "tags": [
+        "Fichas Técnicas"
+      ],
+      "downloads": "1420",
+      "related_courses": [
+        "suelo-vivo"
+      ],
+      "sources": [
+        "FAO (2020) Manual de Compostaje del Agricultor",
+        "Universidad Nacional Agraria - Laboratorio de Biología de Suelos"
+      ],
+      "source": "src/data/biblioteca/index.ts",
+      "created_at": "2026-07-19",
+      "author": "Centro de Investigación Agroecológica de Agricultura Antigua",
+      "difficulty": "Bajo",
+      "description": "Parámetros óptimos para asegurar una descomposición aeróbica rápida sin malos olores. Incluye rangos óptimos de temperatura, humedad, relación C:N y pH.",
+      "date": "12 de Mayo de 2026",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/articles/guia-de-parametros-criticos-en-compostaje.md",
+      "fullText": "Guía de Parámetros Críticos en Compostaje\n\nEl compostaje exitoso depende del control estricto de cuatro factores biofísicos:\nTEMPERATURA: El proceso atraviesa tres etapas. Etapa mesófila (20-40°C, primeros días), etapa termófila (45-65°C, desinfección de patógenos y malezas), y etapa de maduración (vuelta a temperatura ambiente). La fase termófila debe sostenerse por al menos 3 días consecutivos a más de 55°C para garantizar inocuidad.\nHUMEDAD: El rango óptimo es de 50% a 60%. Si cae por debajo de 40%, la actividad microbiana se detiene. Si supera el 65%, el agua desplaza al aire de los poros de la pila, desatando una fermentación anaeróbica ácida causante de malos olores y lixiviación de nutrientes.\nAIREACIÓN: El oxígeno es el combustible de los hongos y bacterias aeróbicas. Debe garantizarse mediante volteos periódicos o la inserción de tubos perforados en el núcleo de la pila.\nRELACIÓN C:N: La mezcla ideal de arranque debe tener 30 partes de Carbono por 1 de Nitrógeno. Fuentes ricas en nitrógeno (verdes): restos de verdura, estiércol fresco, césped cortado. Fuentes ricas en carbono (cafés): hojas secas, paja, cartón picado, aserrín limpio.\nCursos Relacionados\nsuelo-vivo",
+      "contentHash": "016dc122d0d97f05f0a30587b42f1787f0798667d37e811f3f64842b4281007b"
+    },
+    {
+      "id": "home-biblioteca",
+      "title": "BIBLIOTECA",
+      "type": "document",
+      "biblioteca": [
+        {
+          "id": "ficha-compostaje-domestico",
+          "title": "Guía de Parámetros Críticos en Compostaje",
+          "category": "Fichas Técnicas",
+          "subcategory": "Monitoreo y Control",
+          "difficulty": "Bajo",
+          "cultivo": "Policultivos, Huertos Familiares",
+          "author": "Centro de Investigación Agroecológica de Agricultura Antigua",
+          "date": "12 de Mayo de 2026",
+          "version": "v1.4",
+          "licencia": "Creative Commons BY-NC-SA 4.0",
+          "tags": [
+            "Compost",
+            "Suelos",
+            "Humedad",
+            "Temperatura",
+            "Ficha Técnica"
+          ],
+          "description": "Parámetros óptimos para asegurar una descomposición aeróbica rápida sin malos olores. Incluye rangos óptimos de temperatura, humedad, relación C:N y pH.",
+          "fullText": "El compostaje exitoso depende del control estricto de cuatro factores biofísicos: \n\n1. TEMPERATURA: El proceso atraviesa tres etapas. Etapa mesófila (20-40°C, primeros días), etapa termófila (45-65°C, desinfección de patógenos y malezas), y etapa de maduración (vuelta a temperatura ambiente). La fase termófila debe sostenerse por al menos 3 días consecutivos a más de 55°C para garantizar inocuidad. \n\n2. HUMEDAD: El rango óptimo es de 50% a 60%. Si cae por debajo de 40%, la actividad microbiana se detiene. Si supera el 65%, el agua desplaza al aire de los poros de la pila, desatando una fermentación anaeróbica ácida causante de malos olores y lixiviación de nutrientes. \n\n3. AIREACIÓN: El oxígeno es el combustible de los hongos y bacterias aeróbicas. Debe garantizarse mediante volteos periódicos o la inserción de tubos perforados en el núcleo de la pila. \n\n4. RELACIÓN C:N: La mezcla ideal de arranque debe tener 30 partes de Carbono por 1 de Nitrógeno. Fuentes ricas en nitrógeno (verdes): restos de verdura, estiércol fresco, césped cortado. Fuentes ricas en carbono (cafés): hojas secas, paja, cartón picado, aserrín limpio.",
+          "downloads": 1420,
+          "relatedCourses": [
+            "suelo-vivo"
+          ],
+          "sources": [
+            "FAO (2020) Manual de Compostaje del Agricultor",
+            "Universidad Nacional Agraria - Laboratorio de Biología de Suelos"
+          ]
+        },
+        {
+          "id": "protocolo-microorganismos-montana",
+          "title": "Protocolo de Captura y Multiplicación de Microorganismos de Montaña (MM)",
+          "category": "Protocolos",
+          "subcategory": "Inoculantes Biológicos",
+          "difficulty": "Medio",
+          "cultivo": "General",
+          "author": "Colectivo Regenerativo de Agricultura Antigua",
+          "date": "04 de Enero de 2026",
+          "version": "v2.1",
+          "licencia": "GPLv3 Open Source",
+          "tags": [
+            "MM",
+            "Microbiología",
+            "Inóculo",
+            "Montaña",
+            "Protocolo"
+          ],
+          "description": "Método paso a paso para colectar hojarasca colonizada por hongos benéficos del bosque nativo y multiplicarlos de forma sólida y líquida para la salud del cultivo.",
+          "fullText": "Los Microorganismos de Montaña (MM) constituyen un inóculo complejo que estabiliza el suelo y mejora la absorción radicular. \n\nFASE 1: CAPTURA (Fase Sólida)\nSe acude a un bosque saludable y se colecta la hojarasca semi-descompuesta impregnada de un manto blanco filamentoso (micelio). Se mezclan 40 kg de este mantillo forestal con 40 kg de salvado de trigo o arroz y 20 litros de melaza diluida en suero o agua de lluvia. Se humedece homogéneamente (prueba del puño). Se compacta fuertemente en un bidón plástico de 200 litros asegurando que no quede aire atrapado en las capas. Se sella herméticamente y se deja fermentar por 30 días a la sombra.\n\nFASE 2: ACTIVACIÓN (Fase Líquida)\nTranscurridos los 30 días, el contenido sólido debe oler a fermento dulce-ácido agradable. Para activarlo en forma líquida, se introducen 4 kg del MM sólido en un saco de tela permeable (como un té gigante) y se sumerge en un bidón de 200L lleno de agua limpia, 4L de melaza y 4L de suero láctico. Se sella anaeróbicamente por 15 a 20 días. El líquido resultante se aplica foliar al 5-10% o al suelo mediante sistema de riego por goteo.",
+          "downloads": 2150,
+          "relatedCourses": [
+            "suelo-vivo",
+            "biofertilizantes"
+          ],
+          "sources": [
+            "Experiencias de Agricultura Orgánica en Costa Rica - Jairo Restrepo Rivera",
+            "Estudio de Viabilidad Microbiana de Suelos Tropicales, INTA."
+          ]
+        },
+        {
+          "id": "guia-bioestimulantes-foliares",
+          "title": "Guía de Aplicación Eficiente de Bioestimulantes de Crecimiento",
+          "category": "Guías",
+          "subcategory": "Fisiología Vegetal",
+          "difficulty": "Bajo",
+          "cultivo": "Hortalizas, Frutales",
+          "author": "Dra. Elena Rivera",
+          "date": "30 de Marzo de 2026",
+          "version": "v1.0",
+          "licencia": "Creative Commons BY-NC",
+          "tags": [
+            "Bioestimulantes",
+            "Aplicación",
+            "Foliar",
+            "Nutrición"
+          ],
+          "description": "Tiempos, condiciones meteorológicas y dosificaciones clave para maximizar la absorción foliar a través de los estomas vegetales.",
+          "fullText": "Para que un fertilizante o bioestimulante foliar sea efectivo, debe atravesar la cutícula de las hojas e ingresar a las células de las plantas a través de los estomas. \n\n1. HORA DE APLICACIÓN: Aplica únicamente en las primeras horas de la mañana (de 6:00 AM a 9:00 AM) o en las últimas horas de la tarde (después de las 5:00 PM). A estas horas la temperatura ambiental es baja y la humedad relativa es alta, lo que estimula la apertura de los estomas vegetales. Evita el mediodía: la alta radiación cierra estomas para conservar agua, y las gotas de aspersión actúan como lupa quemando el tejido foliar. \n\n2. PH DEL AGUA: El agua de aspersión debe tener un pH ligeramente ácido (entre 5.5 y 6.5). El agua alcalina de pozo con pH de 8.0 neutraliza la asimilación de micronutrientes como el hierro y el zinc. Se puede acidificar el agua añadiendo 1-2 ml de vinagre común por litro de agua. \n\n3. COBERTURA: Recuerda mojar abundantemente el envés (parte inferior) de las hojas. El envés contiene hasta 10 veces más densidad de estomas que el haz (parte superior), aumentando drásticamente la tasa de absorción de tus caldos biológicos.",
+          "downloads": 980,
+          "relatedCourses": [
+            "biofertilizantes"
+          ],
+          "sources": [
+            "Taiz & Zeiger (2015) Plant Physiology and Development",
+            "Manual Práctico de Fertilización Orgánica Foliar, Agroecología del Sur."
+          ]
+        },
+        {
+          "id": "modelo-holandes-cea",
+          "title": "Sistemas de Cultivo de Alto Rendimiento en Invernaderos de Holanda",
+          "category": "Artículos",
+          "subcategory": "Ambiente Controlado & Fisiología",
+          "difficulty": "Alto",
+          "cultivo": "Tomates de Racimo y Horticultura Protegida",
+          "author": "Wageningen University & Research (WUR)",
+          "date": "5 de Julio de 2026",
+          "version": "v1.0",
+          "licencia": "Creative Commons BY-NC-SA 4.0",
+          "tags": [
+            "Invernaderos",
+            "Holanda",
+            "LED",
+            "CO2",
+            "Fisiología",
+            "CEA"
+          ],
+          "description": "Estudio exhaustivo del modelo holandés de cultivo. Analiza la optimización del espectro de luz artificial rojo/azul, el control térmico estabilizado a 27°C y la fertilización carbónica con CO2 para lograr cosechas de hasta 80 kg/m².",
+          "fullText": "=== INTRODUCCIÓN GENERAL AL MODELO HOLANDÉS ===\n\nEl modelo hortícola de los Países Bajos (estilo holandés) es reconocido mundialmente por lograr rendimientos insuperables, como cosechas estables de 80 a 90 kg por metro cuadrado de tomate. Este éxito no se debe meramente al uso de tecnología aislada, sino a la integración sinérgica de factores climáticos y fisiológicos que maximizan la Eficiencia en el Uso de la Radiación y Nutrientes.\n\nLa industria holandesa opera bajo la regla empírica de que, bajo condiciones óptimas, un 1% más de luz equivale directamente a un 1% más de rendimiento potencial. Al controlar artificialmente el microclima, el clima exterior se vuelve irrelevante.\n\n=== 1. LA FISIOLOGÍA DE LA LUZ Y LAS RECETAS LED DINÁMICAS ===\n\nLa eficiencia fotosintética depende drásticamente de la calidad espectral de la luz. El rendimiento cuántico de la fijación de CO₂ presenta un máximo en la región roja y un hombro intermedio en la región azul. Esto se explica por la absorción coordinada de las clorofilas a, b y carotenoides.\n\n• Sinergia Lumínica (85-90% Rojo / 10-15% Azul): El espectro rojo (660 nm) es el motor fotosintético más eficiente por vatio invertido. Sin embargo, la luz azul (450 nm) es indispensable para regular la apertura estomática, controlar el grosor de las hojas y evitar el estiramiento anormal de los tallos (síndrome de evitación de la sombra).\n\n• Iluminación Intercalada (Intra-canopy Lighting): Dado que las tomateras crecen de 4 a 5 metros verticalmente, se colocan líneas de luces LED entre el follaje (interiluminación). Esto evita que el dosel superior sombree las hojas bajas, activando la fotosíntesis en todo el volumen de la planta e incrementando el rendimiento global en un 25%.\n\n• Transiciones de Estado y STN7 Quinasa: El aparato fotosintético regula la energía entre el Fotosistema II (PSII) y el Fotosistema I (PSI) mediante complejos LHCII móviles. Bajo desequilibrios de luz, el pool de plastoquinona (PQ) actúa como sensor. Si el PSII se sobreexcita, PQ se reduce y activa la quinasa STN7, fosforilando proteínas para desplazar LHCII hacia el PSI (Estado 2). Al restablecerse el equilibrio, las fosfatasas TAP38 y PPH1 desfosforilan el complejo, regresando al Estado 1. Estas transiciones aumentan el rendimiento cuántico de fijación de CO₂ entre un 10% y 13% en minutos.\n\n=== 2. CONTROL TÉRMICO ESTABILIZADO A 27°C Y GESTIÓN DEL VPD ===\n\nMantener una temperatura constante de 27°C acelera de forma drástica la velocidad de desarrollo celular y maduración del fruto. Sin embargo, los sistemas LED no emiten radiación infrarroja (calor), por lo que la temperatura foliar óptima se gestiona con tuberías hidrónicas y deshumidificación activa.\n\n• El papel de la Rubisco: La enzima Rubisco funciona como carboxilasa (fijando CO₂) y oxigenasa (desatando la fotorrespiración). A mayores temperaturas, la solubilidad del CO₂ disminuye más rápido que la del O₂, aumentando la fotorrespiración y el consumo energético (lo que puede reducir el rendimiento cuántico neto hasta un 29% a 35°C).\n\n• El Desafío del Déficit de Presión de Vapor (VPD): En un invernadero cerrado a 27°C, la planta transpira masivamente. Si la humedad relativa supera el 85%, la transpiración se detiene, bloqueando el transporte de Calcio y provocando pudrición apical (Blossom End Rot). Se instalan deshumidificadores industriales (como DryGair) que condensan el exceso de vapor, devolviendo aire cálido seco y recuperando agua destilada purificada.\n\n=== 3. FERTILIZACIÓN CARBÓNICA CON CO₂ EN LA BASE DEL DOSEL ===\n\nA 27°C y alta iluminación LED, el CO₂ se agota en minutos. Para evitar que sea el factor limitante, se inyecta de forma constante hasta alcanzar niveles de 800 ppm a 1000 ppm.\n\n• Inyección Localizada: El gas de CO₂ se distribuye localmente por tuberías plásticas microperforadas tendidas justo en la base de cada línea de cultivo. Al ascender de forma homogénea, cruza el área foliar donde los estomas lo absorben directamente antes de que escape.\n\n• Origen de Suministro: El CO₂ proviene de la purificación de los gases de combustión de plantas de cogeneración eléctrica (motores CHP) o tanques criogénicos. Se detiene de inmediato si la ventilación cenital se abre más de un 30%.\n\n=== 4. PLAN OPERATIVO DE REPLICACIÓN DE ALTO RENDIMIENTO ===\n\nPara replicar estas cosechas récord en proyectos locales, es preciso estructurar la producción en tres niveles:\n\n1. CANALETAS SUSPENDIDAS Y SUSTRATO INERTE: Cultivar sobre tablas de lana de roca (Rockwool) o fibra de coco en canaletas elevadas a 1 metro de altura. Esto previene patógenos del suelo, controla la temperatura de la raíz y optimiza la recolección de drenaje.\n\n2. LAZO CERRADO Y RECIRCULACIÓN: Aplicar fertirriego por goteo automatizado. El drenaje del 30% sobrante es recolectado, desinfectado con ozono o luz UV, reequilibrado nutricionalmente y reinyectado, eliminando pérdidas de fertilizantes.\n\n3. DENSIDAD DE TALLOS DINÁMICA: Iniciar con 2.5 tallos/m² y aumentarlo hasta 4.5 o 5.5 tallos/m² permitiendo brotes secundarios a medida que se activa el soporte de iluminación LED invernal, multiplicando la productividad por superficie.",
+          "downloads": 1250,
+          "relatedCourses": [
+            "suelo-vivo",
+            "biofertilizantes"
+          ],
+          "sources": [
+            "Wageningen University & Research (WUR) - Greenhouse Horticulture Department",
+            "Autonomous Greenhouse Challenge - Reports on LED and CO2 integration (2024-2026)",
+            "Signify Philips Lighting - Light Recipes for Greenhouse Vegetables"
+          ]
+        },
+        {
+          "id": "ficha-caldo-sulfocalcico",
+          "title": "Preparación y Aplicación del Caldo Sulfocálcico",
+          "category": "Fichas Técnicas",
+          "subcategory": "Bioinsumos Protectores",
+          "difficulty": "Medio",
+          "cultivo": "Frutales, Hortalizas, Vid",
+          "author": "Laboratorio de Bioinsumos - Agricultura Antigua",
+          "date": "15 de Febrero de 2026",
+          "version": "v1.2",
+          "licencia": "Creative Commons BY-NC-SA 4.0",
+          "tags": [
+            "Caldo Sulfocálcico",
+            "Azufre",
+            "Cal",
+            "Hongo",
+            "Ácaros"
+          ],
+          "description": "Guía completa de cocción, filtrado y almacenamiento del caldo sulfocálcico para el control preventivo de hongos y ácaros en cultivos orgánicos.",
+          "fullText": "El caldo sulfocálcico es un fungicida y acaricida preventivo de origen mineral preparado por cocción de azufre y cal viva. \n\nMATERIALES: 2 kg de azufre elemental en polvo, 1 kg de cal viva (óxido de calcio), 10 litros de agua limpia (preferiblemente de lluvia), recipiente de hierro o acero inoxidable (nunca de aluminio), palo de madera para agitar, filtro de tela. \n\nPROCEDIMIENTO: Calienta el agua hasta ebullición suave. Agrega la cal viva lentamente (la reacción es exotérmica). Incorpora el azufre en forma de lluvia fina mientras agitas constantemente. Cocina a fuego lento durante 45-60 minutos hasta que la mezcla adquiera un color ámbar oscuro o ladrillo. Retira del fuego, deja enfriar y filtra con tela. Almacena en envases plásticos oscuros y herméticos, etiquetando con fecha de preparación. \n\nDOSIS: Aplicar al 1-2% (100-200 ml por 10L de agua) en aspersión foliar cada 15 días como preventivo. No mezclar con aceites ni jabones. Aplicar en horas frescas.",
+          "downloads": 1870,
+          "relatedCourses": [
+            "biofertilizantes"
+          ],
+          "sources": [
+            "Manual de Agricultura Orgánica - Jairo Restrepo",
+            "Experiencias de campo de Agricultura Antigua"
+          ]
+        },
+        {
+          "id": "guia-abonos-verdes",
+          "title": "Guía de Abonos Verdes y Coberturas Vegetales",
+          "category": "Guías",
+          "subcategory": "Manejo de Suelos",
+          "difficulty": "Bajo",
+          "cultivo": "General",
+          "author": "Colectivo Regenerativo de Agricultura Antigua",
+          "date": "20 de Abril de 2026",
+          "version": "v2.0",
+          "licencia": "Creative Commons BY-NC",
+          "tags": [
+            "Abonos Verdes",
+            "Cobertura",
+            "Nitrógeno",
+            "Biomasa"
+          ],
+          "description": "Selección de especies, épocas de siembra y manejo de abonos verdes para protección, fertilización y estructuración del suelo.",
+          "fullText": "Los abonos verdes son cultivos temporales que se siembran no para cosechar, sino para incorporar biomasa vegetal al suelo. \n\nESPECIES RECOMENDADAS: \n- Leguminosas (fijadoras de nitrógeno): Canavalia, Crotalaria, Mucuna, Vicia, Trébol. \n- Gramíneas (alta producción de biomasa): Avena, Centeno, Mijo, Sorgo forrajero. \n- Crucíferas (biofumigación): Mostaza blanca, Nabo forrajero. \n\nÉPOCAS DE SIEMBRA: En climas tropicales se pueden sembrar todo el año aprovechando las lluvias. En temporales: 60-90 días antes del cultivo principal. \n\nMANEJO: Corte a ras del suelo en floración (máximo contenido de nutrientes). Picar y dejar como mulch superficial o incorporar superficialmente. Esperar 15-20 días antes de transplantar el cultivo comercial para permitir la descomposición inicial.",
+          "downloads": 1650,
+          "relatedCourses": [
+            "suelo-vivo"
+          ],
+          "sources": [
+            "FAO - Abonos Verdes y Cultivos de Cobertura",
+            "Experiencias de Agricultura Regenerativa en Latinoamérica"
+          ]
+        },
+        {
+          "id": "protocolo-bocashi",
+          "title": "Protocolo de Elaboración de Abono Fermentado Bokashi",
+          "category": "Protocolos",
+          "subcategory": "Fermentación Aeróbica",
+          "difficulty": "Medio",
+          "cultivo": "General",
+          "author": "MSc. Kenji Takahashi",
+          "date": "10 de Junio de 2026",
+          "version": "v1.0",
+          "licencia": "GPLv3 Open Source",
+          "tags": [
+            "Bokashi",
+            "Fermentación",
+            "Compostaje Rápido",
+            "Microorganismos"
+          ],
+          "description": "Protocolo detallado de preparación del Bokashi en 15 días, con control de temperatura, humedad y volteos.",
+          "fullText": "El Bokashi es un método de compostaje fermentativo acelerado de origen japonés, listo en 12-15 días. \n\nINGREDIENTES: 50 kg de salvado de arroz o afrechillo, 50 kg de cascarilla de arroz o carbón molido, 30 kg de tierra negra tamizada, 20 kg de estiércol seco de vaca, 5 kg de melaza de caña, 200 gramos de levadura de pan (Saccharomyces cerevisiae), 2 kg de carbón vegetal molido, agua limpia. \n\nPROCEDIMIENTO DÍA A DÍA: \nDía 1: Mezclar todos los ingredientes secos homogéneamente. Disolver melaza y levadura en 10 litros de agua tibia. Agregar el líquido a la mezcla y humedecer hasta alcanzar 50-60% de humedad (prueba del puño: al apretar la mezcla, debe formarse un terrón que se deshace al tocarlo). Formar una pila de 30-40 cm de altura. \nDías 2-12: Voltear la pila 1-2 veces al día. Monitorear temperatura (meta: 55-65°C). Si supera los 70°C, voltear inmediatamente. \nDías 13-15: Reducir volteos. La temperatura debe estabilizarse a temperatura ambiente. El Bokashi está listo cuando huele a fermento agridulce y tiene aspecto desmenuzable.",
+          "downloads": 2340,
+          "relatedCourses": [
+            "bokashi-avanzado"
+          ],
+          "sources": [
+            "Manual de Agricultura Orgánica - Jairo Restrepo",
+            "Técnicas de Fermentación Aeróbica - EMRO Japan"
+          ]
+        },
+        {
+          "id": "guia-identificacion-plagas",
+          "title": "Guía de Identificación de Plagas y Enemigos Naturales",
+          "category": "Guías",
+          "subcategory": "Manejo Integrado",
+          "difficulty": "Medio",
+          "cultivo": "General",
+          "author": "Ing. Lucía Mendoza",
+          "date": "18 de Mayo de 2026",
+          "version": "v1.0",
+          "licencia": "Creative Commons BY-NC",
+          "tags": [
+            "Plagas",
+            "Identificación",
+            "Control Biológico",
+            "Depredadores"
+          ],
+          "description": "Guía ilustrada con fotografías de campo para identificar las principales plagas agrícolas y sus depredadores naturales asociados.",
+          "fullText": "MANUAL DE IDENTIFICACIÓN RÁPIDA DE PLAGAS Y CONTROLADORES BIOLÓGICOS \n\nPLAGAS COMUNES: \n- Áfidos o pulgones (Aphididae): Insectos pequeños de cuerpo blando, color verde, negro o amarillo. Se agrupan en brotes tiernos y envés de hojas. Secretan melaza que atrae hormigas y produce fumagina. Control biológico: Crisopas, mariquitas, avispas parasitoides (Aphidius). \n- Trips (Frankliniella occidentalis): Insectos alargados de 1-2 mm, color amarillo a marrón. Producen plateado en hojas y deformación de frutos. Control biológico: Amblyseius swirskii, Orius laevigatus. \n- Arañita roja (Tetranychus urticae): Ácaros minúsculos en envés con telaraña fina. Manchas cloróticas en haz. Control biológico: Phytoseiulus persimilis. \n- Mosca blanca (Bemisia tabaci): Pequeñas moscas blancas que vuelan al agitar la planta. Causan debilitamiento y transmisión de virus. Control biológico: Encarsia formosa. \n\nCÓMO MUESTREAR: Revisar 10 plantas al azar por hectárea, observar el envés de 3 hojas por planta. Registrar presencia de plagas y depredadores. Solo aplicar control si se supera el umbral de daño económico.",
+          "downloads": 2100,
+          "relatedCourses": [
+            "control-biologico"
+          ],
+          "sources": [
+            "Manual de Control Biológico - INIA",
+            "Experiencias de Manejo Integrado - Agricultura Antigua"
+          ]
+        },
+        {
+          "id": "ficha-riego-goteo",
+          "title": "Ficha Técnica: Diseño de Riego por Goteo para Fincas Familiares",
+          "category": "Fichas Técnicas",
+          "subcategory": "Infraestructura de Riego",
+          "difficulty": "Medio",
+          "cultivo": "Hortalizas, Frutales",
+          "author": "Centro de Investigación Agroecológica de Agricultura Antigua",
+          "date": "22 de Marzo de 2026",
+          "version": "v1.0",
+          "licencia": "Creative Commons BY-NC-SA 4.0",
+          "tags": [
+            "Riego",
+            "Goteo",
+            "Diseño",
+            "Ahorro de Agua",
+            "Ficha Técnica"
+          ],
+          "description": "Cálculo y diseño de sistemas de riego por goteo de bajo costo para pequeñas fincas, con materiales accesibles y mantenimiento sencillo.",
+          "fullText": "DISEÑO DE SISTEMA DE RIEGO POR GOTEO PARA PEQUEÑAS FINCAS \n\n1. COMPONENTES BÁSICOS: \n- Tanque de almacenamiento (elevado mínimo 1.5 m para presión por gravedad). \n- Filtro de malla o anillas (120 mesh). \n- Tubería principal de PVC de 1/2\" o 3/4\". \n- Laterales de cinta de goteo o manguera de 16 mm con goteros cada 20-30 cm. \n- Goteros autocompensantes (caudal 1-4 L/h). \n\n2. CÁLCULO RÁPIDO: \n- Caudal total (L/h) = Número de goteros × Caudal por gotero (L/h). \n- Tiempo de riego (h) = Lámina de riego necesaria (mm) × Área (m²) / Caudal total (L/h). \n- Para hortalizas en clima cálido: 4-6 mm/día. \n\n3. MANTENIMIENTO: \n- Lavar filtros semanalmente. \n- Inyectar ácido nítrico o cloro cada 15 días para destapar goteros (solo si se usa fertilización). \n- Revisar presión al final del sistema: debe haber al menos 0.5 bar. \n\n4. VENTAJAS: Ahorro de agua del 40-60% comparado con riego por surcos. Reduce incidencia de hongos foliares. Permite fertirriego eficiente.",
+          "downloads": 1890,
+          "relatedCourses": [
+            "riego-keyline"
+          ],
+          "sources": [
+            "FAO - Riego por Goteo para Pequeños Agricultores",
+            "Manual Técnico de Riego Localizado - INTI"
+          ]
+        }
+      ],
+      "category": [
+        "inicio"
+      ],
+      "tags": [
+        "biblioteca",
+        "home"
+      ],
+      "source": "src/data/biblioteca/index.ts",
+      "created_at": "2026-07-19",
+      "role": "home-view",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/articles/home-biblioteca.md",
+      "contentHash": "e8caeee3374cb338cb371230db427607c87fe3ec5431aaf43929e5e44f502ec9"
+    },
+    {
+      "id": "ficha-caldo-sulfocalcico",
+      "type": "document",
+      "title": "Preparación y Aplicación del Caldo Sulfocálcico",
+      "category": "Fichas Técnicas",
+      "tags": [
+        "Fichas Técnicas"
+      ],
+      "downloads": "1870",
+      "related_courses": [
+        "biofertilizantes"
+      ],
+      "sources": [
+        "Manual de Agricultura Orgánica - Jairo Restrepo",
+        "Experiencias de campo de Agricultura Antigua"
+      ],
+      "source": "src/data/biblioteca/index.ts",
+      "created_at": "2026-07-19",
+      "author": "Laboratorio de Bioinsumos - Agricultura Antigua",
+      "difficulty": "Medio",
+      "description": "Guía completa de cocción, filtrado y almacenamiento del caldo sulfocálcico para el control preventivo de hongos y ácaros en cultivos orgánicos.",
+      "date": "15 de Febrero de 2026",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/articles/preparacion-y-aplicacion-del-caldo-sulfocalcico.md",
+      "fullText": "Preparación y Aplicación del Caldo Sulfocálcico\n\nEl caldo sulfocálcico es un fungicida y acaricida preventivo de origen mineral preparado por cocción de azufre y cal viva.\n\nMATERIALES: 2 kg de azufre elemental en polvo, 1 kg de cal viva (óxido de calcio), 10 litros de agua limpia (preferiblemente de lluvia), recipiente de hierro o acero inoxidable (nunca de aluminio), palo de madera para agitar, filtro de tela.\n\nPROCEDIMIENTO: Calienta el agua hasta ebullición suave. Agrega la cal viva lentamente (la reacción es exotérmica). Incorpora el azufre en forma de lluvia fina mientras agitas constantemente. Cocina a fuego lento durante 45-60 minutos hasta que la mezcla adquiera un color ámbar oscuro o ladrillo. Retira del fuego, deja enfriar y filtra con tela. Almacena en envases plásticos oscuros y herméticos, etiquetando con fecha de preparación.\n\nDOSIS: Aplicar al 1-2% (100-200 ml por 10L de agua) en aspersión foliar cada 15 días como preventivo. No mezclar con aceites ni jabones. Aplicar en horas frescas.\nCursos Relacionados\nbiofertilizantes",
+      "contentHash": "497500639e092831f308b0f802fea038b94d4e962b53e9f71e87a232fa34bcff"
+    },
+    {
+      "id": "protocolo-microorganismos-montana",
+      "type": "document",
+      "title": "Protocolo de Captura y Multiplicación de Microorganismos de Montaña (MM)",
+      "category": "Protocolos",
+      "tags": [
+        "Protocolos"
+      ],
+      "downloads": "2150",
+      "related_courses": [
+        "suelo-vivo",
+        "biofertilizantes"
+      ],
+      "sources": [
+        "Experiencias de Agricultura Orgánica en Costa Rica - Jairo Restrepo Rivera",
+        "Estudio de Viabilidad Microbiana de Suelos Tropicales, INTA."
+      ],
+      "source": "src/data/biblioteca/index.ts",
+      "created_at": "2026-07-19",
+      "author": "Colectivo Regenerativo de Agricultura Antigua",
+      "difficulty": "Medio",
+      "description": "Método paso a paso para colectar hojarasca colonizada por hongos benéficos del bosque nativo y multiplicarlos de forma sólida y líquida para la salud del cultivo.",
+      "date": "04 de Enero de 2026",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/articles/protocolo-de-captura-y-multiplicacion-de-microorganismos-de-montana-mm.md",
+      "fullText": "Protocolo de Captura y Multiplicación de Microorganismos de Montaña (MM)\n\nLos Microorganismos de Montaña (MM) constituyen un inóculo complejo que estabiliza el suelo y mejora la absorción radicular.\n\nFASE 1: CAPTURA (Fase Sólida)\nSe acude a un bosque saludable y se colecta la hojarasca semi-descompuesta impregnada de un manto blanco filamentoso (micelio). Se mezclan 40 kg de este mantillo forestal con 40 kg de salvado de trigo o arroz y 20 litros de melaza diluida en suero o agua de lluvia. Se humedece homogéneamente (prueba del puño). Se compacta fuertemente en un bidón plástico de 200 litros asegurando que no quede aire atrapado en las capas. Se sella herméticamente y se deja fermentar por 30 días a la sombra.\n\nFASE 2: ACTIVACIÓN (Fase Líquida)\nTranscurridos los 30 días, el contenido sólido debe oler a fermento dulce-ácido agradable. Para activarlo en forma líquida, se introducen 4 kg del MM sólido en un saco de tela permeable (como un té gigante) y se sumerge en un bidón de 200L lleno de agua limpia, 4L de melaza y 4L de suero láctico. Se sella anaeróbicamente por 15 a 20 días. El líquido resultante se aplica foliar al 5-10% o al suelo mediante sistema de riego por goteo.\nCursos Relacionados\nsuelo-vivo\nbiofertilizantes",
+      "contentHash": "4c59f8b2500b16984c7c25b399183e7b953271be5c3603702a3a164c85025194"
+    },
+    {
+      "id": "protocolo-bocashi",
+      "type": "document",
+      "title": "Protocolo de Elaboración de Abono Fermentado Bokashi",
+      "category": "Protocolos",
+      "tags": [
+        "Protocolos"
+      ],
+      "downloads": "2340",
+      "related_courses": [
+        "bokashi-avanzado"
+      ],
+      "sources": [
+        "Manual de Agricultura Orgánica - Jairo Restrepo",
+        "Técnicas de Fermentación Aeróbica - EMRO Japan"
+      ],
+      "source": "src/data/biblioteca/index.ts",
+      "created_at": "2026-07-19",
+      "author": "MSc. Kenji Takahashi",
+      "difficulty": "Medio",
+      "description": "Protocolo detallado de preparación del Bokashi en 15 días, con control de temperatura, humedad y volteos.",
+      "date": "10 de Junio de 2026",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/articles/protocolo-de-elaboracion-de-abono-fermentado-bokashi.md",
+      "fullText": "Protocolo de Elaboración de Abono Fermentado Bokashi\n\nEl Bokashi es un método de compostaje fermentativo acelerado de origen japonés, listo en 12-15 días.\n\nINGREDIENTES: 50 kg de salvado de arroz o afrechillo, 50 kg de cascarilla de arroz o carbón molido, 30 kg de tierra negra tamizada, 20 kg de estiércol seco de vaca, 5 kg de melaza de caña, 200 gramos de levadura de pan (Saccharomyces cerevisiae), 2 kg de carbón vegetal molido, agua limpia.\n\nPROCEDIMIENTO DÍA A DÍA:\nDía 1: Mezclar todos los ingredientes secos homogéneamente. Disolver melaza y levadura en 10 litros de agua tibia. Agregar el líquido a la mezcla y humedecer hasta alcanzar 50-60% de humedad (prueba del puño: al apretar la mezcla, debe formarse un terrón que se deshace al tocarlo). Formar una pila de 30-40 cm de altura.\nDías 2-12: Voltear la pila 1-2 veces al día. Monitorear temperatura (meta: 55-65°C). Si supera los 70°C, voltear inmediatamente.\nDías 13-15: Reducir volteos. La temperatura debe estabilizarse a temperatura ambiente. El Bokashi está listo cuando huele a fermento agridulce y tiene aspecto desmenuzable.\nCursos Relacionados\nbokashi-avanzado",
+      "contentHash": "8e85ea9201156321e961ae2db6bf4376b545fcdd670de3dd1f3fc3add6e622a8"
+    },
+    {
+      "id": "modelo-holandes-cea",
+      "type": "document",
+      "title": "Sistemas de Cultivo de Alto Rendimiento en Invernaderos de Holanda",
+      "category": "Artículos",
+      "tags": [
+        "Artículos"
+      ],
+      "downloads": "1250",
+      "related_courses": [
+        "suelo-vivo",
+        "biofertilizantes"
+      ],
+      "sources": [
+        "Wageningen University & Research (WUR) - Greenhouse Horticulture Department",
+        "Autonomous Greenhouse Challenge - Reports on LED and CO2 integration (2024-2026)",
+        "Signify Philips Lighting - Light Recipes for Greenhouse Vegetables"
+      ],
+      "source": "src/data/biblioteca/index.ts",
+      "created_at": "2026-07-19",
+      "author": "Wageningen University & Research (WUR)",
+      "difficulty": "Alto",
+      "description": "Estudio exhaustivo del modelo holandés de cultivo. Analiza la optimización del espectro de luz artificial rojo/azul, el control térmico estabilizado a 27°C y la fertilización carbónica con CO2 para lograr cosechas de hasta 80 kg/m².",
+      "date": "5 de Julio de 2026",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/articles/sistemas-de-cultivo-de-alto-rendimiento-en-invernaderos-de-holanda.md",
+      "fullText": "Sistemas de Cultivo de Alto Rendimiento en Invernaderos de Holanda\n\n=== INTRODUCCIÓN GENERAL AL MODELO HOLANDÉS ===\n\nEl modelo hortícola de los Países Bajos (estilo holandés) es reconocido mundialmente por lograr rendimientos insuperables, como cosechas estables de 80 a 90 kg por metro cuadrado de tomate. Este éxito no se debe meramente al uso de tecnología aislada, sino a la integración sinérgica de factores climáticos y fisiológicos que maximizan la Eficiencia en el Uso de la Radiación y Nutrientes.\n\nLa industria holandesa opera bajo la regla empírica de que, bajo condiciones óptimas, un 1% más de luz equivale directamente a un 1% más de rendimiento potencial. Al controlar artificialmente el microclima, el clima exterior se vuelve irrelevante.\n\n=== 1. LA FISIOLOGÍA DE LA LUZ Y LAS RECETAS LED DINÁMICAS ===\n\nLa eficiencia fotosintética depende drásticamente de la calidad espectral de la luz. El rendimiento cuántico de la fijación de CO₂ presenta un máximo en la región roja y un hombro intermedio en la región azul. Esto se explica por la absorción coordinada de las clorofilas a, b y carotenoides.\n\n• Sinergia Lumínica (85-90% Rojo / 10-15% Azul): El espectro rojo (660 nm) es el motor fotosintético más eficiente por vatio invertido. Sin embargo, la luz azul (450 nm) es indispensable para regular la apertura estomática, controlar el grosor de las hojas y evitar el estiramiento anormal de los tallos (síndrome de evitación de la sombra).\n\n• Iluminación Intercalada (Intra-canopy Lighting): Dado que las tomateras crecen de 4 a 5 metros verticalmente, se colocan líneas de luces LED entre el follaje (interiluminación). Esto evita que el dosel superior sombree las hojas bajas, activando la fotosíntesis en todo el volumen de la planta e incrementando el rendimiento global en un 25%.\n\n• Transiciones de Estado y STN7 Quinasa: El aparato fotosintético regula la energía entre el Fotosistema II (PSII) y el Fotosistema I (PSI) mediante complejos LHCII móviles. Bajo desequilibrios de luz, el pool de plastoquinona (PQ) actúa como sensor. Si el PSII se sobreexcita, PQ se reduce y activa la quinasa STN7, fosforilando proteínas para desplazar LHCII hacia el PSI (Estado 2). Al restablecerse el equilibrio, las fosfatasas TAP38 y PPH1 desfosforilan el complejo, regresando al Estado 1. Estas transiciones aumentan el rendimiento cuántico de fijación de CO₂ entre un 10% y 13% en minutos.\n\n=== 2. CONTROL TÉRMICO ESTABILIZADO A 27°C Y GESTIÓN DEL VPD ===\n\nMantener una temperatura constante de 27°C acelera de forma drástica la velocidad de desarrollo celular y maduración del fruto. Sin embargo, los sistemas LED no emiten radiación infrarroja (calor), por lo que la temperatura foliar óptima se gestiona con tuberías hidrónicas y deshumidificación activa.\n\n• El papel de la Rubisco: La enzima Rubisco funciona como carboxilasa (fijando CO₂) y oxigenasa (desatando la fotorrespiración). A mayores temperaturas, la solubilidad del CO₂ disminuye más rápido que la del O₂, aumentando la fotorrespiración y el consumo energético (lo que puede reducir el rendimiento cuántico neto hasta un 29% a 35°C).\n\n• El Desafío del Déficit de Presión de Vapor (VPD): En un invernadero cerrado a 27°C, la planta transpira masivamente. Si la humedad relativa supera el 85%, la transpiración se detiene, bloqueando el transporte de Calcio y provocando pudrición apical (Blossom End Rot). Se instalan deshumidificadores industriales (como DryGair) que condensan el exceso de vapor, devolviendo aire cálido seco y recuperando agua destilada purificada.\n\n=== 3. FERTILIZACIÓN CARBÓNICA CON CO₂ EN LA BASE DEL DOSEL ===\n\nA 27°C y alta iluminación LED, el CO₂ se agota en minutos. Para evitar que sea el factor limitante, se inyecta de forma constante hasta alcanzar niveles de 800 ppm a 1000 ppm.\n\n• Inyección Localizada: El gas de CO₂ se distribuye localmente por tuberías plásticas microperforadas tendidas justo en la base de cada línea de cultivo. Al ascender de forma homogénea, cruza el área foliar donde los estomas lo absorben directamente antes de que escape.\n\n• Origen de Suministro: El CO₂ proviene de la purificación de los gases de combustión de plantas de cogeneración eléctrica (motores CHP) o tanques criogénicos. Se detiene de inmediato si la ventilación cenital se abre más de un 30%.\n\n=== 4. PLAN OPERATIVO DE REPLICACIÓN DE ALTO RENDIMIENTO ===\n\nPara replicar estas cosechas récord en proyectos locales, es preciso estructurar la producción en tres niveles:\nCANALETAS SUSPENDIDAS Y SUSTRATO INERTE: Cultivar sobre tablas de lana de roca (Rockwool) o fibra de coco en canaletas elevadas a 1 metro de altura. Esto previene patógenos del suelo, controla la temperatura de la raíz y optimiza la recolección de drenaje.\nLAZO CERRADO Y RECIRCULACIÓN: Aplicar fertirriego por goteo automatizado. El drenaje del 30% sobrante es recolectado, desinfectado con ozono o luz UV, reequilibrado nutricionalmente y reinyectado, eliminando pérdidas de fertilizantes.\nDENSIDAD DE TALLOS DINÁMICA: Iniciar con 2.5 tallos/m² y aumentarlo hasta 4.5 o 5.5 tallos/m² permitiendo brotes secundarios a medida que se activa el soporte de iluminación LED invernal, multiplicando la productividad por superficie.\nCursos Relacionados\nsuelo-vivo\nbiofertilizantes",
+      "contentHash": "0ba8437bc0f754f0097e03da3f140dcd5bdee084c7ce5f0355f50ac080958fcc"
+    },
+    {
+      "id": "subtemas-biblioteca",
+      "title": "Subtemas de Biblioteca",
+      "type": "home-dataset",
+      "subtemas": [],
+      "tags": [
+        "biblioteca",
+        "subtemas"
+      ],
+      "role": "home-view",
+      "updated_at": "2026-07-20",
+      "version": 1,
+      "path": "library/content/articles/subtemas-biblioteca.md",
+      "contentHash": "3d416d0df3661408197046e651e1fdd1e8f842e7796a7766487114dadf6d57e3"
+    },
+    {
+      "id": "bokashi-avanzado",
+      "type": "course",
+      "title": "Abonos Fermentados tipo Bokashi",
+      "description": "Domina el arte del compostaje rápido japonés modificado para climas tropicales y templados.",
+      "level": "Intermedio",
+      "category": [
+        "curso"
+      ],
+      "tags": [
+        "agricultura",
+        "orgánica",
+        "Intermedio"
+      ],
+      "modules_count": "3",
+      "source": "src/data/courses/index.ts",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/courses/abonos-fermentados-tipo-bokashi.md",
+      "contentHash": "36770a7a4eae02d1012091051e8a704a8a4bc324f2001ec9ba620367302a5cf2"
+    },
+    {
+      "id": "c4",
+      "type": "course-advanced",
+      "title": "Biofábrica Avanzada y Retención de Nutrientes (Estaciones 4-6)",
+      "number": "4",
+      "objective": "Aprender a potenciar los bioles y asegurar que los nutrientes se queden en el suelo y no se laven con la lluvia.",
+      "category": [
+        "curso-avanzado"
+      ],
+      "tags": [
+        "agricultura",
+        "avanzado"
+      ],
+      "questions_count": "15",
+      "practical_tests_count": "3",
+      "source": "src/data/courses32.ts",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/courses/biofabrica-avanzada-y-retencion-de-nutrientes-estaciones-4-6-avanzado.md",
+      "contentHash": "1f3762f670aa6996fb06c446d6779ca074750917f23bec51550ff5f9b56a3061"
+    },
+    {
+      "id": "c2",
+      "type": "course-advanced",
+      "title": "Biofábrica Estaciones 1-3 (Microorganismos y Activación)",
+      "number": "2",
+      "objective": "Aprender a capturar y reproducir la 'fuerza laboral' gratuita del suelo.",
+      "category": [
+        "curso-avanzado"
+      ],
+      "tags": [
+        "agricultura",
+        "avanzado"
+      ],
+      "questions_count": "15",
+      "practical_tests_count": "3",
+      "source": "src/data/courses32.ts",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/courses/biofabrica-estaciones-1-3-microorganismos-y-activacion-avanzado.md",
+      "contentHash": "90450ad216a0fdde3125f8b947331a804e3250d29bb2a8243e851a058d5428b8"
+    },
+    {
+      "id": "biofertilizantes",
+      "type": "course",
+      "title": "Biofertilizantes y Caldos Minerales",
+      "description": "Crea tus propios bioinsumos líquidos y pastas protectoras de bajo costo utilizando recursos locales de tu finca.",
+      "level": "Principiante",
+      "category": [
+        "curso"
+      ],
+      "tags": [
+        "agricultura",
+        "orgánica",
+        "Principiante"
+      ],
+      "modules_count": "3",
+      "source": "src/data/courses/index.ts",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/courses/biofertilizantes-y-caldos-minerales.md",
+      "contentHash": "cb93f125a0ca654b79f4c9a0de71206110dc03039e3ab9a16954a4ebd616ea46"
+    },
+    {
+      "id": "c32",
+      "type": "course-advanced",
+      "title": "Biología y Control de la Mosca Blanca",
+      "number": "32",
+      "objective": "Comprender por qué la mosca blanca ataca ciertos cultivos y aprender a utilizar métodos físicos, biológicos y nutricionales para eliminar su presencia en la parcela.",
+      "category": [
+        "curso-avanzado"
+      ],
+      "tags": [
+        "agricultura",
+        "avanzado"
+      ],
+      "questions_count": "15",
+      "practical_tests_count": "3",
+      "source": "src/data/courses32.ts",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/courses/biologia-y-control-de-la-mosca-blanca-avanzado.md",
+      "contentHash": "99a735b1fdfe9676437bdf549f7e743277fae00a8f06b3d8758d9c55b71cdc60"
+    },
+    {
+      "id": "c12",
+      "type": "course-advanced",
+      "title": "Biopreparados Especializados y Técnicas de Aplicación",
+      "number": "12",
+      "objective": "Dominar el uso de extractos vegetales (Hidrolatos) y purines para un control preventivo fino y de bajo impacto.",
+      "category": [
+        "curso-avanzado"
+      ],
+      "tags": [
+        "agricultura",
+        "avanzado"
+      ],
+      "questions_count": "15",
+      "practical_tests_count": "3",
+      "source": "src/data/courses32.ts",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/courses/biopreparados-especializados-y-tecnicas-de-aplicacion-avanzado.md",
+      "contentHash": "12cef43de739c7a7e420b968ab11ce059b2c508ca00ac99c7c3a4b1662dc89d6"
+    },
+    {
+      "id": "c9",
+      "type": "course-advanced",
+      "title": "Biopreparados y Protección Avanzada (Caldos y Bioinsumos)",
+      "number": "9",
+      "objective": "Dominar las recetas artesanales de control de plagas y enfermedades sin usar tóxicos químicos.",
+      "category": [
+        "curso-avanzado"
+      ],
+      "tags": [
+        "agricultura",
+        "avanzado"
+      ],
+      "questions_count": "15",
+      "practical_tests_count": "3",
+      "source": "src/data/courses32.ts",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/courses/biopreparados-y-proteccion-avanzada-caldos-y-bioinsumos-avanzado.md",
+      "contentHash": "7e40bab0f056fb398e612607b5c3b641b16d5e571d812fe145629ecbbe901ec6"
+    },
+    {
+      "id": "compostaje-avanzado",
+      "type": "course",
+      "title": "Compostaje Termófilo y Lombricultura",
+      "description": "Técnicas avanzadas de transformación de residuos orgánicos en abonos de alta calidad.",
+      "level": "Intermedio",
+      "category": [
+        "curso"
+      ],
+      "tags": [
+        "agricultura",
+        "orgánica",
+        "Intermedio"
+      ],
+      "modules_count": "3",
+      "source": "src/data/courses/index.ts",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/courses/compostaje-termofilo-y-lombricultura.md",
+      "contentHash": "e9ddffaf0fefd247cd6137301eff114382f2a38f2e370aec2c87ade126067209"
+    },
+    {
+      "id": "c30",
+      "type": "course-advanced",
+      "title": "Constitución Elemental y Arquitectura de la Planta",
+      "number": "30",
+      "objective": "Comprender la formación física y química de los cultivos para priorizar los factores que realmente generan biomasa y rendimiento.",
+      "category": [
+        "curso-avanzado"
+      ],
+      "tags": [
+        "agricultura",
+        "avanzado"
+      ],
+      "questions_count": "15",
+      "practical_tests_count": "3",
+      "source": "src/data/courses32.ts",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/courses/constitucion-elemental-y-arquitectura-de-la-planta-avanzado.md",
+      "contentHash": "36019a915c72ea095ad23ae63583152bd4202899fbdf7e19907c9df7d4a2307d"
+    },
+    {
+      "id": "control-biologico",
+      "type": "course",
+      "title": "Control Biológico de Plagas y Enfermedades",
+      "description": "Estrategias naturales para el manejo de plagas usando depredadores, hongos entomopatógenos y plantas repelentes.",
+      "level": "Intermedio",
+      "category": [
+        "curso"
+      ],
+      "tags": [
+        "agricultura",
+        "orgánica",
+        "Intermedio"
+      ],
+      "modules_count": "4",
+      "source": "src/data/courses/index.ts",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/courses/control-biologico-de-plagas-y-enfermedades.md",
+      "contentHash": "fee11a4be423637296f654b960f4a99af32818e2b740f864fbd978a536c6321c"
+    },
+    {
+      "id": "riego-keyline",
+      "type": "course",
+      "title": "Diseño Hidrológico Keyline",
+      "description": "Captación, infiltración y distribución eficiente del agua en terrenos inclinados.",
+      "level": "Avanzado",
+      "category": [
+        "curso"
+      ],
+      "tags": [
+        "agricultura",
+        "orgánica",
+        "Avanzado"
+      ],
+      "modules_count": "4",
+      "source": "src/data/courses/index.ts",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/courses/diseno-hidrologico-keyline.md",
+      "contentHash": "3cda6bd2f9f46ba19f322b9b1e4e333829025a20df13951afcdb65875c5a89c8"
+    },
+    {
+      "id": "c29",
+      "type": "course-advanced",
+      "title": "El Agua y la Humedad - El Motor de la Productividad",
+      "number": "29",
+      "objective": "Gestionar el agua como un insumo estratégico, comprendiendo cómo la humedad del suelo y la transpiración de las hojas dictan el crecimiento y la sanidad del cultivo.",
+      "category": [
+        "curso-avanzado"
+      ],
+      "tags": [
+        "agricultura",
+        "avanzado"
+      ],
+      "questions_count": "15",
+      "practical_tests_count": "3",
+      "source": "src/data/courses32.ts",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/courses/el-agua-y-la-humedad-el-motor-de-la-productividad-avanzado.md",
+      "contentHash": "a346f5fb0fc7c5287891be2f9f4089954ee1d8e25844c360c3cdc799c02b0955"
+    },
+    {
+      "id": "c28",
+      "type": "course-advanced",
+      "title": "El Frío y las Heladas - Protección y Resiliencia",
+      "number": "28",
+      "objective": "Comprender los mecanismos de daño por bajas temperaturas y aprender a construir una defensa térmica en las plantas para evitar pérdidas totales de cosecha.",
+      "category": [
+        "curso-avanzado"
+      ],
+      "tags": [
+        "agricultura",
+        "avanzado"
+      ],
+      "questions_count": "15",
+      "practical_tests_count": "3",
+      "source": "src/data/courses32.ts",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/courses/el-frio-y-las-heladas-proteccion-y-resiliencia-avanzado.md",
+      "contentHash": "43d0118def663cbfe50026efbc7d83d03336c5988e35096387a35fbb308476c8"
+    },
+    {
+      "id": "c31",
+      "type": "course-advanced",
+      "title": "El Lenguaje de las Plagas - Pulgones y Mosca Blanca",
+      "number": "31",
+      "objective": "Identificar por qué las plagas eligen ciertas plantas y aprender a modificar la química del cultivo para que deje de ser 'atractivo' para ellas.",
+      "category": [
+        "curso-avanzado"
+      ],
+      "tags": [
+        "agricultura",
+        "avanzado"
+      ],
+      "questions_count": "15",
+      "practical_tests_count": "3",
+      "source": "src/data/courses32.ts",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/courses/el-lenguaje-de-las-plagas-pulgones-y-mosca-blanca-avanzado.md",
+      "contentHash": "d57c153751360e318e332289d06cefe412bfd661f65cabb44ff0942f93cdfc70"
+    },
+    {
+      "id": "c26",
+      "type": "course-advanced",
+      "title": "El Nitrógeno - Gestión Inteligente y Fuentes Alternativas",
+      "number": "26",
+      "objective": "Maximizar el aprovechamiento del nitrógeno atmosférico y orgánico, reduciendo las pérdidas económicas y los riesgos de plagas por exceso de fertilización sintética.",
+      "category": [
+        "curso-avanzado"
+      ],
+      "tags": [
+        "agricultura",
+        "avanzado"
+      ],
+      "questions_count": "15",
+      "practical_tests_count": "3",
+      "source": "src/data/courses32.ts",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/courses/el-nitrogeno-gestion-inteligente-y-fuentes-alternativas-avanzado.md",
+      "contentHash": "98f1a7489d6d818b30ed11ee3e476217a8ffbad11e35364c4f934a61aa1c471a"
+    },
+    {
+      "id": "c23",
+      "type": "course-advanced",
+      "title": "Estación 2 - Activación Líquida de Microorganismos (Biol Inicial)",
+      "number": "23",
+      "objective": "Extraer y activar la comunidad microbiana de la Estación 1 en fase líquida para su aplicación inmediata al suelo y follaje, desbloqueando nutrientes acumulados.",
+      "category": [
+        "curso-avanzado"
+      ],
+      "tags": [
+        "agricultura",
+        "avanzado"
+      ],
+      "questions_count": "15",
+      "practical_tests_count": "3",
+      "source": "src/data/courses32.ts",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/courses/estacion-2-activacion-liquida-de-microorganismos-biol-inicial-avanzado.md",
+      "contentHash": "943250cc05d337609fb4f31e0769071d40c7f285c8035bb42bd167fe0a64bc13"
+    },
+    {
+      "id": "c20",
+      "type": "course-advanced",
+      "title": "Estación 3 - Pasto Fermentado o 'Estiércol Falso'",
+      "number": "20",
+      "objective": "Crear un alimento microbiano completo para robustecer la cepa capturada en el bosque, generando microorganismos capaces de mineralizar rocas y nutrir cultivos de alto rendimiento.",
+      "category": [
+        "curso-avanzado"
+      ],
+      "tags": [
+        "agricultura",
+        "avanzado"
+      ],
+      "questions_count": "15",
+      "practical_tests_count": "3",
+      "source": "src/data/courses32.ts",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/courses/estacion-3-pasto-fermentado-o-estiercol-falso-avanzado.md",
+      "contentHash": "828932d67903a0604e7a39beb70e129562d88655fc0ba209ab33814f2cc768a4"
+    },
+    {
+      "id": "c24",
+      "type": "course-advanced",
+      "title": "Estación 4 - Biol de Microorganismos Potenciado",
+      "number": "24",
+      "objective": "Activar en fase líquida la comunidad microbiana robustecida en la Estación 3, obteniendo un bioinsumo con alta concentración de microorganismos, enzimas y nutrientes solubles.",
+      "category": [
+        "curso-avanzado"
+      ],
+      "tags": [
+        "agricultura",
+        "avanzado"
+      ],
+      "questions_count": "15",
+      "practical_tests_count": "3",
+      "source": "src/data/courses32.ts",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/courses/estacion-4-biol-de-microorganismos-potenciado-avanzado.md",
+      "contentHash": "d8b11c379fa90634d198dac19c87f1ba975bb11f3566c6e94c926244649296c8"
+    },
+    {
+      "id": "c21",
+      "type": "course-advanced",
+      "title": "Estación 5 - Multimineral Quelado (Solubilización y Quelación)",
+      "number": "21",
+      "objective": "Transformar rocas y minerales insolubles en un fertilizante líquido de alta asimilación (60 minerales) mediante procesos biológicos, imitando la nutrición natural de la selva.",
+      "category": [
+        "curso-avanzado"
+      ],
+      "tags": [
+        "agricultura",
+        "avanzado"
+      ],
+      "questions_count": "15",
+      "practical_tests_count": "3",
+      "source": "src/data/courses32.ts",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/courses/estacion-5-multimineral-quelado-solubilizacion-y-quelacion-avanzado.md",
+      "contentHash": "d120374420fa3be21cb1a17b7e8195b44e7fcbcb5d9ae0d7f679f8d4edcc698b"
+    },
+    {
+      "id": "c22",
+      "type": "course-advanced",
+      "title": "Estación 6 - Humato de Potasio (El Pegamento Biológico)",
+      "number": "22",
+      "objective": "Extraer ácidos húmicos y fúlvicos para aumentar la retención de nutrientes, evitar el lavado (lixiviación) y mejorar la estructura de cualquier tipo de suelo.",
+      "category": [
+        "curso-avanzado"
+      ],
+      "tags": [
+        "agricultura",
+        "avanzado"
+      ],
+      "questions_count": "15",
+      "practical_tests_count": "3",
+      "source": "src/data/courses32.ts",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/courses/estacion-6-humato-de-potasio-el-pegamento-biologico-avanzado.md",
+      "contentHash": "6da202f01a3dad71f17a074a0f6f4c007e0c9bc9634f10b6fd374adf195c0a00"
+    },
+    {
+      "id": "c18",
+      "type": "course-advanced",
+      "title": "Estaciones 1 y 2 - Reproducción y Activación del Bioma",
+      "number": "18",
+      "objective": "Aprender a multiplicar los microorganismos capturados de forma sólida (Estación 1) y activarlos en forma líquida (Estación 2).",
+      "category": [
+        "curso-avanzado"
+      ],
+      "tags": [
+        "agricultura",
+        "avanzado"
+      ],
+      "questions_count": "15",
+      "practical_tests_count": "3",
+      "source": "src/data/courses32.ts",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/courses/estaciones-1-y-2-reproduccion-y-activacion-del-bioma-avanzado.md",
+      "contentHash": "09ee21c4ac3aa46054ef94600019e41aa156646fb6057d7650590374a0ef33b7"
+    },
+    {
+      "id": "c14",
+      "type": "course-advanced",
+      "title": "Factores Físicos y Biológicos Limitantes",
+      "number": "14",
+      "objective": "Aprender que el 'factor mínimo' no siempre es un fertilizante; puede ser la temperatura, el aire o la vida del suelo.",
+      "category": [
+        "curso-avanzado"
+      ],
+      "tags": [
+        "agricultura",
+        "avanzado"
+      ],
+      "questions_count": "15",
+      "practical_tests_count": "3",
+      "source": "src/data/courses32.ts",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/courses/factores-fisicos-y-biologicos-limitantes-avanzado.md",
+      "contentHash": "18bf7c740e730342e6eab34481d39f278ab2cdde436d21556b5141be5f8ae91a"
+    },
+    {
+      "id": "c10",
+      "type": "course-advanced",
+      "title": "Fisiología de la Resistencia y 'Vacunación' Vegetal",
+      "number": "10",
+      "objective": "Entender cómo activar el sistema inmunológico de las plantas (SAR/ISR) para que se defiendan solas de patógenos y estrés ambiental.",
+      "category": [
+        "curso-avanzado"
+      ],
+      "tags": [
+        "agricultura",
+        "avanzado"
+      ],
+      "questions_count": "15",
+      "practical_tests_count": "3",
+      "source": "src/data/courses32.ts",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/courses/fisiologia-de-la-resistencia-y-vacunacion-vegetal-avanzado.md",
+      "contentHash": "0c62c4b73fab4975e5787ae2608bec57526973b9c8b5996d42d8df4b6942edfc"
+    },
+    {
+      "id": "c1",
+      "type": "course-advanced",
+      "title": "Fundamentos y el 'Reloj' de la Agricultura Orgánica",
+      "number": "1",
+      "objective": "Cambiar la mentalidad del agricultor hacia un enfoque preventivo y basado en el conocimiento.",
+      "category": [
+        "curso-avanzado"
+      ],
+      "tags": [
+        "agricultura",
+        "avanzado"
+      ],
+      "questions_count": "15",
+      "practical_tests_count": "3",
+      "source": "src/data/courses32.ts",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/courses/fundamentos-y-el-reloj-de-la-agricultura-organica-avanzado.md",
+      "contentHash": "c881069c7779873fc618a26a0040c2acce7faa3aac132ce57bddc38865c8ba26"
+    },
+    {
+      "id": "c16",
+      "type": "course-advanced",
+      "title": "Gases Fertilizantes (El Aire que Alimenta)",
+      "number": "16",
+      "objective": "Comprender que el aire es la fuente del 95% del cuerpo de la planta y aprender técnicas para capturar estos gases gratuitos del ambiente y del suelo.",
+      "category": [
+        "curso-avanzado"
+      ],
+      "tags": [
+        "agricultura",
+        "avanzado"
+      ],
+      "questions_count": "15",
+      "practical_tests_count": "3",
+      "source": "src/data/courses32.ts",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/courses/gases-fertilizantes-el-aire-que-alimenta-avanzado.md",
+      "contentHash": "499b90e94878be380b88ed17a9f72dd323c9991384a1989b3bec7dc8810efa06"
+    },
+    {
+      "id": "huertos-urbanos",
+      "type": "course",
+      "title": "Huertos Urbanos y Agricultura Familiar",
+      "description": "Diseño y manejo de huertos en espacios reducidos para la soberanía alimentaria del hogar.",
+      "level": "Principiante",
+      "category": [
+        "curso"
+      ],
+      "tags": [
+        "agricultura",
+        "orgánica",
+        "Principiante"
+      ],
+      "modules_count": "3",
+      "source": "src/data/courses/index.ts",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/courses/huertos-urbanos-y-agricultura-familiar.md",
+      "contentHash": "77edbe4e54c85f37e7caab7e0f7269fc29ca001643e82ca8e3ce21bd1aa0c2ab"
+    },
+    {
+      "id": "c11",
+      "type": "course-advanced",
+      "title": "Ingeniería de Suelos y Carbonos Funcionales (Biochar y CIC)",
+      "number": "11",
+      "objective": "Transformar la estructura química y física del suelo mediante el uso de carbón activado artesanal y el aumento de la Capacidad de Intercambio Catiónico (CIC).",
+      "category": [
+        "curso-avanzado"
+      ],
+      "tags": [
+        "agricultura",
+        "avanzado"
+      ],
+      "questions_count": "15",
+      "practical_tests_count": "3",
+      "source": "src/data/courses32.ts",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/courses/ingenieria-de-suelos-y-carbonos-funcionales-biochar-y-cic-avanzado.md",
+      "contentHash": "3e3a6226e621670658a0754985efbce8fd522c602570576a4c96e417e264a16b"
+    },
+    {
+      "id": "c13",
+      "type": "course-advanced",
+      "title": "La Ley del Mínimo y la 'Despensa' del Suelo",
+      "number": "13",
+      "objective": "Comprender que la productividad no depende de aplicar 'mucho' de algo, sino de identificar y corregir el eslabón más débil de la cadena nutricional.",
+      "category": [
+        "curso-avanzado"
+      ],
+      "tags": [
+        "agricultura",
+        "avanzado"
+      ],
+      "questions_count": "15",
+      "practical_tests_count": "3",
+      "source": "src/data/courses32.ts",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/courses/la-ley-del-minimo-y-la-despensa-del-suelo-avanzado.md",
+      "contentHash": "a29f5c04f939937acfb8da086b6b91d31a8b6d7865b724e8ed6c1291a024f14d"
+    },
+    {
+      "id": "c17",
+      "type": "course-advanced",
+      "title": "Localización y Captura del 'Tesoro del Bosque' (Inóculo MM)",
+      "number": "17",
+      "objective": "Aprender a identificar y extraer los microorganismos benéficos que habitan naturalmente en los ecosistemas locales para llevarlos a la parcela.",
+      "category": [
+        "curso-avanzado"
+      ],
+      "tags": [
+        "agricultura",
+        "avanzado"
+      ],
+      "questions_count": "15",
+      "practical_tests_count": "3",
+      "source": "src/data/courses32.ts",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/courses/localizacion-y-captura-del-tesoro-del-bosque-inoculo-mm-avanzado.md",
+      "contentHash": "1010f3fc8adf7a24369bd4a6ac775da109872996fb6f5fc874cf494997b0a006"
+    },
+    {
+      "id": "c27",
+      "type": "course-advanced",
+      "title": "Manejo del Estrés Térmico y Termorregulación",
+      "number": "27",
+      "objective": "Comprender cómo el exceso de calor paraliza la productividad y aprender técnicas para mantener el cultivo en su zona de confort térmico (27°C).",
+      "category": [
+        "curso-avanzado"
+      ],
+      "tags": [
+        "agricultura",
+        "avanzado"
+      ],
+      "questions_count": "15",
+      "practical_tests_count": "3",
+      "source": "src/data/courses32.ts",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/courses/manejo-del-estres-termico-y-termorregulacion-avanzado.md",
+      "contentHash": "263df04c0cc2570f95a40624c422b1a4f57355f43b06647a6b6cdf5649e33bfb"
+    },
+    {
+      "id": "c3",
+      "type": "course-advanced",
+      "title": "Minerales, Quelatación y Protección (Estaciones 5-8)",
+      "number": "3",
+      "objective": "Nutrir y proteger los cultivos usando minerales solubilizados y caldos artesanales.",
+      "category": [
+        "curso-avanzado"
+      ],
+      "tags": [
+        "agricultura",
+        "avanzado"
+      ],
+      "questions_count": "15",
+      "practical_tests_count": "3",
+      "source": "src/data/courses32.ts",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/courses/minerales-quelatacion-y-proteccion-estaciones-5-8-avanzado.md",
+      "contentHash": "0d1c5045b4bb65630a78362ee2cebdef5d6c8b64dc78ec3bf069f305658d6819"
+    },
+    {
+      "id": "c19",
+      "type": "course-advanced",
+      "title": "Monitoreo Avanzado y Regulación Bio-electroquímica",
+      "number": "19",
+      "objective": "Comprender cómo la energía (electrones), el pH y la conductividad eléctrica gobiernan la productividad real y la salud de las plantas.",
+      "category": [
+        "curso-avanzado"
+      ],
+      "tags": [
+        "agricultura",
+        "avanzado"
+      ],
+      "questions_count": "15",
+      "practical_tests_count": "3",
+      "source": "src/data/courses32.ts",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/courses/monitoreo-avanzado-y-regulacion-bio-electroquimica-avanzado.md",
+      "contentHash": "4c3b11f9a508d7a6f081aa2a6174bcac6bcfecc4a6681aa399df6f07885eec6b"
+    },
+    {
+      "id": "c15",
+      "type": "course-advanced",
+      "title": "Nutrición Carbónica y Lumínica (Los Factores Olvidados)",
+      "number": "15",
+      "objective": "Aprender que los factores mínimos más importantes (Carbono, Hidrógeno y Oxígeno) son gratuitos y se toman del aire y el agua.",
+      "category": [
+        "curso-avanzado"
+      ],
+      "tags": [
+        "agricultura",
+        "avanzado"
+      ],
+      "questions_count": "15",
+      "practical_tests_count": "3",
+      "source": "src/data/courses32.ts",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/courses/nutricion-carbonica-y-luminica-los-factores-olvidados-avanzado.md",
+      "contentHash": "c214174472eb18cbbe890e2e95927f47c676897bf38bcb19f2991277a4821332"
+    },
+    {
+      "id": "c7",
+      "type": "course-advanced",
+      "title": "Nutrición Lumínica, Carbónica y Cuántica",
+      "number": "7",
+      "objective": "Comprender cómo optimizar la captura de energía y CO₂ para que la planta se alimente a sí misma con máxima eficiencia.",
+      "category": [
+        "curso-avanzado"
+      ],
+      "tags": [
+        "agricultura",
+        "avanzado"
+      ],
+      "questions_count": "15",
+      "practical_tests_count": "3",
+      "source": "src/data/courses32.ts",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/courses/nutricion-luminica-carbonica-y-cuantica-avanzado.md",
+      "contentHash": "82ef6988844bade4e36400f8fff801ef670c85858c09a1207496ee6d01e64886"
+    },
+    {
+      "id": "c6",
+      "type": "course-advanced",
+      "title": "Preparación Estratégica y Manejo de Cosecha",
+      "number": "6",
+      "objective": "Dominar el 'empanizado' de semillas, la descompactación del suelo y el manejo post-cosecha.",
+      "category": [
+        "curso-avanzado"
+      ],
+      "tags": [
+        "agricultura",
+        "avanzado"
+      ],
+      "questions_count": "15",
+      "practical_tests_count": "3",
+      "source": "src/data/courses32.ts",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/courses/preparacion-estrategica-y-manejo-de-cosecha-avanzado.md",
+      "contentHash": "77649fae743ff36fa3470a3f3020502ca0e85ba7c307784eded43f558041013a"
+    },
+    {
+      "id": "semillas-criollas",
+      "type": "course",
+      "title": "Producción y Conservación de Semillas Criollas",
+      "description": "Bancos de semillas comunitarios, selección participativa y multiplicación de variedades adaptadas.",
+      "level": "Principiante",
+      "category": [
+        "curso"
+      ],
+      "tags": [
+        "agricultura",
+        "orgánica",
+        "Principiante"
+      ],
+      "modules_count": "3",
+      "source": "src/data/courses/index.ts",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/courses/produccion-y-conservacion-de-semillas-criollas.md",
+      "contentHash": "489c8578f39003a94069c77f9501263419e85af144929df129d55906834b8872"
+    },
+    {
+      "id": "c5",
+      "type": "course-advanced",
+      "title": "Protección de Cultivos y Biocontrol (Estaciones 7-9)",
+      "number": "5",
+      "objective": "Controlar plagas y enfermedades usando enemigos naturales y caldos minerales, sin venenos químicos.",
+      "category": [
+        "curso-avanzado"
+      ],
+      "tags": [
+        "agricultura",
+        "avanzado"
+      ],
+      "questions_count": "15",
+      "practical_tests_count": "3",
+      "source": "src/data/courses32.ts",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/courses/proteccion-de-cultivos-y-biocontrol-estaciones-7-9-avanzado.md",
+      "contentHash": "e5d384cf948eda8507d3557c45283cfc439d178072831c7a71608eba08056fc8"
+    },
+    {
+      "id": "c25",
+      "type": "course-advanced",
+      "title": "Quelatación Biológica y Estación 5 (Nutrición Mineral)",
+      "number": "25",
+      "objective": "Aprender a 'encapsular' minerales usando la energía biológica para evitar que se bloqueen en el suelo y asegurar que la planta los asimile al 100%.",
+      "category": [
+        "curso-avanzado"
+      ],
+      "tags": [
+        "agricultura",
+        "avanzado"
+      ],
+      "questions_count": "15",
+      "practical_tests_count": "3",
+      "source": "src/data/courses32.ts",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/courses/quelatacion-biologica-y-estacion-5-nutricion-mineral-avanzado.md",
+      "contentHash": "92d0dab877831d551f90a78c47f172aecd51a95f1bc7c8cb2a51a6431dfebc71"
+    },
+    {
+      "id": "c8",
+      "type": "course-advanced",
+      "title": "Restauración y Fertilidad del Suelo (Patrimonio Vivo)",
+      "number": "8",
+      "objective": "Aprender a regenerar la estructura y vida del suelo para reducir costos y aumentar la retención de agua.",
+      "category": [
+        "curso-avanzado"
+      ],
+      "tags": [
+        "agricultura",
+        "avanzado"
+      ],
+      "questions_count": "15",
+      "practical_tests_count": "3",
+      "source": "src/data/courses32.ts",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/courses/restauracion-y-fertilidad-del-suelo-patrimonio-vivo-avanzado.md",
+      "contentHash": "f1899a63a98e64930dbb5a66915ba5b20354d105ab83428d90cf223e56f53fa7"
+    },
+    {
+      "id": "agroforesteria",
+      "type": "course",
+      "title": "Sistemas Agroforestales Sintrópicos",
+      "description": "Diseño de bosques comestibles con sucesión ecológica para regenerar suelos y producir alimentos.",
+      "level": "Avanzado",
+      "category": [
+        "curso"
+      ],
+      "tags": [
+        "agricultura",
+        "orgánica",
+        "Avanzado"
+      ],
+      "modules_count": "4",
+      "source": "src/data/courses/index.ts",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/courses/sistemas-agroforestales-sintropicos.md",
+      "contentHash": "97ca96599fe0785c38381b6a3dcde405b7f2fa9208c0891212e23362506176fa"
+    },
+    {
+      "id": "suelo-vivo",
+      "type": "course",
+      "title": "Suelo Vivo: Microbiología y Regeneración",
+      "description": "Aprende a diagnosticar, activar y multiplicar la vida microscópica del suelo para una nutrición vegetal óptima.",
+      "level": "Principiante",
+      "category": [
+        "curso"
+      ],
+      "tags": [
+        "agricultura",
+        "orgánica",
+        "Principiante"
+      ],
+      "modules_count": "4",
+      "source": "src/data/courses/index.ts",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/courses/suelo-vivo-microbiologia-y-regeneracion.md",
+      "contentHash": "91d30eb0a52e80d3fd4ce7d16dab84b3cb09911dc58676a03529f9e4c8eb44e5"
+    },
+    {
+      "id": "glosario-cientifico",
+      "type": "glossary",
+      "title": "Glosario: glosario-cientifico",
+      "category": [
+        "glosario",
+        "glosario-cientifico"
+      ],
+      "tags": [
+        "glosario",
+        "glosario-cientifico"
+      ],
+      "terms_count": "65",
+      "source": "library/metadata/glosario-enriquecido-completo.json",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-12-02",
+      "version": 1,
+      "path": "library/content/glossary/glosario-cientifico.md",
+      "contentHash": "003dd6ebaf3e986602360c4cba30017a4ef5140cb8e93916865520b4553b7985"
+    },
+    {
+      "id": "glosario-clima",
+      "type": "glossary",
+      "title": "Glosario: glosario-clima",
+      "category": [
+        "glosario",
+        "glosario-clima"
+      ],
+      "tags": [
+        "glosario",
+        "glosario-clima"
+      ],
+      "terms_count": "51",
+      "source": "library/metadata/glosario-enriquecido-completo.json",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-12-02",
+      "version": 1,
+      "path": "library/content/glossary/glosario-clima.md",
+      "contentHash": "9888a92d8207fb8ddddbb5c0ae99c0018cbdd4aec4262a94220c718db2eae643"
+    },
+    {
+      "id": "glosario-general",
+      "type": "glossary",
+      "title": "Glosario: glosario-general",
+      "category": [
+        "glosario",
+        "glosario-general"
+      ],
+      "tags": [
+        "glosario",
+        "glosario-general"
+      ],
+      "terms_count": "767",
+      "source": "library/metadata/glosario-enriquecido-completo.json",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-12-02",
+      "version": 1,
+      "path": "library/content/glossary/glosario-general.md",
+      "contentHash": "12fc9369cc476520afe77a1bdb45cef3b860a7b81769347349ad923d60ec591c"
+    },
+    {
+      "id": "glosario-micronutrientes",
+      "type": "glossary",
+      "title": "Glosario: glosario-micronutrientes",
+      "category": [
+        "glosario",
+        "glosario-micronutrientes"
+      ],
+      "tags": [
+        "glosario",
+        "glosario-micronutrientes"
+      ],
+      "terms_count": "161",
+      "source": "library/metadata/glosario-enriquecido-completo.json",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-12-02",
+      "version": 1,
+      "path": "library/content/glossary/glosario-micronutrientes.md",
+      "contentHash": "c84e22c73c12dd82ec4ac134b926318c112ec6873ced40394e48f30f684d7cfd"
+    },
+    {
+      "id": "glosario-riego",
+      "type": "glossary",
+      "title": "Glosario: glosario-riego",
+      "category": [
+        "glosario",
+        "glosario-riego"
+      ],
+      "tags": [
+        "glosario",
+        "glosario-riego"
+      ],
+      "terms_count": "32",
+      "source": "library/metadata/glosario-enriquecido-completo.json",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-12-02",
+      "version": 1,
+      "path": "library/content/glossary/glosario-riego.md",
+      "contentHash": "b0d6801338c6524b8d02c1ad7514d073b8698b8671a4bdf21b9688078e7daac5"
+    },
+    {
+      "id": "glosario-suelos",
+      "type": "glossary",
+      "title": "Glosario: glosario-suelos",
+      "category": [
+        "glosario",
+        "glosario-suelos"
+      ],
+      "tags": [
+        "glosario",
+        "glosario-suelos"
+      ],
+      "terms_count": "307",
+      "source": "library/metadata/glosario-enriquecido-completo.json",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-12-02",
+      "version": 1,
+      "path": "library/content/glossary/glosario-suelos.md",
+      "contentHash": "84f3f7120882744ee374c0c53187593a886007231fb27361cda527df07e6a2ea"
+    },
+    {
+      "id": "home-glosario",
+      "title": "GLOSARIO",
+      "type": "glossary",
+      "glosario": [
+        {
+          "termino": "ORP",
+          "definicion": "Potencial Óxido-Reducción. Mide la carga de electrones (energía) en el suelo. Un suelo sano debe estar reducido (-100 a -300 mV)."
+        },
+        {
+          "termino": "IASS",
+          "definicion": "Índice Agrícola de Sustentabilidad del Suelo. Cuantifica el patrimonio suelo. Un valor de 30-40% es óptimo."
+        },
+        {
+          "termino": "MPASi",
+          "definicion": "Minerales Primarios Amorfos ricos en Silicio. Componen la fracción cultivable del suelo (~4000 ton/ha)."
+        },
+        {
+          "termino": "Biosilicificación",
+          "definicion": "Proceso biológico de conversión de H₄SiO₄ soluble en SiO₂ amorfo (fitolitos) en la planta."
+        },
+        {
+          "termino": "Quelatación",
+          "definicion": "Proceso químico donde un agente orgánico \"encapsula\" un ión mineral protegiéndolo de fijación en el suelo."
+        },
+        {
+          "termino": "Glomalina",
+          "definicion": "Glicoproteína producida por hongos micorrícicos. Actúa como \"pegamento\" biológico estabilizando agregados del suelo."
+        },
+        {
+          "termino": "rH",
+          "definicion": "Coeficiente que integra pH y ORP. rH = ((ORP + 200) / 30) + 2 × pH. Un rH bajo indica estado reducido (rico en energía)."
+        },
+        {
+          "termino": "CICE",
+          "definicion": "Capacidad de Intercambio Catiónico. Capacidad del suelo para retener e intercambiar cationes (Ca²⁺, Mg²⁺, K⁺)."
+        },
+        {
+          "termino": "Vulcanismo",
+          "definicion": "Salida de magma, gases y cenizas hacia la superficie terrestre mediante volcanes. Las cenizas volcánicas contienen numerosos minerales que con el tiempo forman suelos muy productivos."
+        },
+        {
+          "termino": "Roca",
+          "definicion": "Material sólido formado por uno o más minerales. Las rocas constituyen la base de todos los suelos."
+        },
+        {
+          "termino": "Roca Madre",
+          "definicion": "Roca original a partir de la cual se forma el suelo. Con el paso de miles o millones de años se fragmenta y se transforma lentamente. Determina los minerales presentes, la fertilidad potencial, la textura y el color del suelo."
+        },
+        {
+          "termino": "Rocas Ígneas",
+          "definicion": "Se forman cuando el magma se enfría, ya sea dentro de la Tierra o sobre la superficie durante una erupción volcánica. Ej: granito, basalto, andesita. Muchas originan suelos ricos en minerales."
+        },
+        {
+          "termino": "Rocas Sedimentarias",
+          "definicion": "Se forman por acumulación y compactación de sedimentos (arena, arcilla, restos de organismos, fragmentos de otras rocas). Ej: caliza, arenisca, lutita."
+        },
+        {
+          "termino": "Rocas Metamórficas",
+          "definicion": "Rocas que cambiaron su estructura debido a altas temperaturas y presiones. Ej: mármol, pizarra, gneis, cuarcita."
+        },
+        {
+          "termino": "Ciclo de las Rocas",
+          "definicion": "Proceso continuo mediante el cual las rocas pueden transformarse unas en otras durante millones de años. Roca ígnea → sedimento → roca sedimentaria → roca metamórfica → magma → roca ígnea."
+        },
+        {
+          "termino": "Meteorización",
+          "definicion": "Proceso mediante el cual las rocas se rompen y transforman lentamente en partículas más pequeñas. Con el tiempo estas partículas forman el suelo. Puede ser física, química o biológica."
+        },
+        {
+          "termino": "Meteorización Física",
+          "definicion": "La roca se rompe sin cambiar su composición química. Causas: cambios de temperatura, hielo, viento, agua, raíces."
+        },
+        {
+          "termino": "Meteorización Química",
+          "definicion": "Los minerales de la roca reaccionan con el agua, el oxígeno o los ácidos naturales, dando lugar a nuevos minerales."
+        },
+        {
+          "termino": "Meteorización Biológica",
+          "definicion": "Los seres vivos (raíces, hongos, bacterias, líquenes) ayudan a romper las rocas."
+        },
+        {
+          "termino": "Regolito",
+          "definicion": "Capa de material suelto que se forma sobre la roca madre antes de convertirse en suelo. Contiene fragmentos de roca de distintos tamaños."
+        },
+        {
+          "termino": "Suelo",
+          "definicion": "Capa superficial de la Tierra donde crecen las plantas. Está formado por minerales, agua, aire, materia orgánica, microorganismos y pequeños animales. Es uno de los recursos naturales más importantes para la producción de alimentos."
+        },
+        {
+          "termino": "Mineral",
+          "definicion": "Sustancia sólida formada de manera natural por procesos geológicos. Cada mineral posee una composición química y una estructura cristalina propias. Los minerales son la fuente original de la mayoría de los nutrientes del suelo."
+        },
+        {
+          "termino": "Cristal",
+          "definicion": "Forma ordenada en que se acomodan los átomos dentro de un mineral. La estructura cristalina influye en la dureza, resistencia y velocidad con que un mineral libera nutrientes."
+        },
+        {
+          "termino": "Elemento Químico",
+          "definicion": "Sustancia formada por un solo tipo de átomo. Ej: hierro (Fe), calcio (Ca), potasio (K), magnesio (Mg), silicio (Si). Los minerales están formados por distintos elementos químicos."
+        },
+        {
+          "termino": "Silicio",
+          "definicion": "Uno de los elementos más abundantes de la corteza terrestre. Forma parte de numerosos minerales. Fortalece tejidos vegetales y aumenta la resistencia frente al estrés y enfermedades."
+        },
+        {
+          "termino": "Silicatos",
+          "definicion": "Grupo de minerales más abundante del planeta. Están formados principalmente por silicio y oxígeno. Constituyen la mayor parte de los minerales presentes en los suelos agrícolas."
+        },
+        {
+          "termino": "Cuarzo",
+          "definicion": "Mineral formado por dióxido de silicio (SiO₂). Muy duro y resistente a la meteorización. Produce gran parte de la arena del suelo. Aporta estructura física pero libera muy pocos nutrientes."
+        },
+        {
+          "termino": "Feldespatos",
+          "definicion": "Grupo de minerales muy abundantes en rocas ígneas. Contienen potasio, sodio, calcio y silicio. Al descomponerse forman arcillas y liberan nutrientes."
+        },
+        {
+          "termino": "Micas",
+          "definicion": "Minerales que se presentan en láminas muy delgadas. Tipos: moscovita y biotita. Durante la meteorización liberan potasio y ayudan a formar arcillas."
+        },
+        {
+          "termino": "Anfíboles",
+          "definicion": "Minerales ricos en hierro, calcio y magnesio. Se encuentran en rocas ígneas y metamórficas. Contribuyen al suministro natural de nutrientes."
+        },
+        {
+          "termino": "Piroxenos",
+          "definicion": "Minerales oscuros presentes en muchas rocas volcánicas. Al alterarse liberan calcio, magnesio y hierro."
+        },
+        {
+          "termino": "Olivino",
+          "definicion": "Mineral verde rico en magnesio y hierro. Se altera con relativa rapidez. Contribuye a enriquecer suelos volcánicos."
+        },
+        {
+          "termino": "Carbonatos",
+          "definicion": "Minerales que contienen carbono y oxígeno unidos a otros elementos. El más conocido es la calcita. Regulan la acidez del suelo y aportan calcio."
+        },
+        {
+          "termino": "Calcita",
+          "definicion": "Carbonato de calcio natural (CaCO₃). Principal componente de muchas calizas. Se utiliza para corregir suelos ácidos."
+        },
+        {
+          "termino": "Dolomita",
+          "definicion": "Mineral formado por carbonato de calcio y magnesio. Aporta simultáneamente calcio y magnesio al suelo."
+        },
+        {
+          "termino": "Yeso",
+          "definicion": "Mineral formado por sulfato de calcio. Se utiliza para mejorar suelos sódicos y aportar calcio y azufre."
+        },
+        {
+          "termino": "Fosfatos",
+          "definicion": "Minerales que contienen fósforo. Constituyen la principal fuente natural del fósforo utilizado en fertilizantes."
+        },
+        {
+          "termino": "Apatita",
+          "definicion": "Principal mineral fosfatado presente en muchas rocas. Gran parte del fósforo agrícola proviene originalmente de este mineral."
+        },
+        {
+          "termino": "Óxidos",
+          "definicion": "Minerales formados por oxígeno combinado con otros elementos. Ej: hematita, magnetita, goethita. Influyen en el color y comportamiento químico de muchos suelos."
+        },
+        {
+          "termino": "Hematita",
+          "definicion": "Óxido de hierro (Fe₂O₃). Produce colores rojizos intensos. Indica buena presencia de hierro y buen drenaje."
+        },
+        {
+          "termino": "Goethita",
+          "definicion": "Óxido de hierro hidratado. Produce colores amarillos. Muy común en regiones tropicales."
+        },
+        {
+          "termino": "Magnetita",
+          "definicion": "Óxido de hierro con propiedades magnéticas. Forma parte de algunas arenas y rocas volcánicas."
+        },
+        {
+          "termino": "Arcillas",
+          "definicion": "Minerales extremadamente pequeños que se forman durante la alteración de otras rocas. Controlan gran parte de la fertilidad del suelo: retienen agua, calcio, potasio, magnesio, amonio y micronutrientes."
+        },
+        {
+          "termino": "Caolinita",
+          "definicion": "Arcilla muy estable. Retiene poca agua y pocos nutrientes. Frecuente en regiones cálidas y muy lluviosas."
+        },
+        {
+          "termino": "Illita",
+          "definicion": "Arcilla rica en potasio. Posee capacidad media para almacenar nutrientes."
+        },
+        {
+          "termino": "Montmorillonita",
+          "definicion": "Arcilla que puede expandirse al absorber agua y contraerse al secarse. Tiene enorme capacidad para almacenar agua y nutrientes."
+        },
+        {
+          "termino": "Esmectitas",
+          "definicion": "Grupo de arcillas expansivas al que pertenece la montmorillonita. Presentan una de las mayores capacidades de intercambio catiónico."
+        },
+        {
+          "termino": "Vermiculita",
+          "definicion": "Arcilla con elevada capacidad para retener agua. También se utiliza como sustrato en viveros."
+        },
+        {
+          "termino": "Clorita",
+          "definicion": "Arcilla relativamente estable que contiene hierro y magnesio. Frecuente en suelos templados."
+        },
+        {
+          "termino": "Zeolitas",
+          "definicion": "Minerales volcánicos con numerosos poros microscópicos. Funcionan como esponjas que almacenan agua y nutrientes. Se usan para mejorar eficiencia de fertilizantes y riegos."
+        }
+      ],
+      "category": [
+        "inicio"
+      ],
+      "tags": [
+        "glosario",
+        "home"
+      ],
+      "source": "src/data/herramientas.ts",
+      "created_at": "2026-07-19",
+      "role": "home-view",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/glossary/home-glosario.md",
+      "contentHash": "4212d7caf246a777db92bb87c4bafe8f9f2767ea82e4a42c121861f59272f123"
+    },
+    {
+      "id": "inicio",
+      "type": "manual",
+      "title": "Contenido de Inicio",
+      "category": [
+        "inicio",
+        "landing"
+      ],
+      "tags": [
+        "inicio",
+        "hero",
+        "pilares"
+      ],
+      "source": "src/data/inicio.ts",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/manuals/contenido-inicio.md",
+      "contentHash": "5898e65f12378f877f26cdb395d55ca227293819183133a3ecb4f004e4ce5a82"
+    },
+    {
+      "id": "electroconductimetro",
+      "type": "manual",
+      "title": "Cómo usar el Electroconductímetro (CE)",
+      "category": [
+        "instrumento",
+        "medición"
+      ],
+      "tags": [
+        "instrumento",
+        "medición"
+      ],
+      "source": "src/data/herramientas.ts",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/manuals/instrumento-como-usar-el-electroconductimetro-ce.md",
+      "fullText": "Mide la concentración de sales disueltas en el agua o suelo.\n\nRango ideal: 1.5 - 3.0 mS/cm para fertirriego\n\nPasos: Calibra con solución estándar (1.413 mS/cm) Toma una muestra representativa Introduce el electrodo y agita suavemente Lee el valor en mS/cm o μS/cm Compara con los rangos óptimos del cultivo\n\nConsejos: Una CE excesivamente alta indica exceso de sales que puede causar estrés osmótico.",
+      "contentHash": "5f0a6e102e54501bc87891287f7cf8de62724c00272aa009c248a3429fda2f08"
+    },
+    {
+      "id": "orp-medidor",
+      "type": "manual",
+      "title": "Cómo usar el medidor ORP",
+      "category": [
+        "instrumento",
+        "medición"
+      ],
+      "tags": [
+        "instrumento",
+        "medición"
+      ],
+      "source": "src/data/herramientas.ts",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/manuals/instrumento-como-usar-el-medidor-orp.md",
+      "fullText": "Mide la carga de energía (electrones) disponible en el suelo o solución.\n\nRango ideal: -100 a -300 mV (suelo reducido, rico en energía)\n\nPasos: Prepara una muestra de suelo con agua destilada (1:2) Calibra el medidor ORP Introduce el electrodo en la muestra Espera 1-2 minutos hasta estabilización Interpreta: valores negativos = suelo con energía; positivos = oxidado\n\nConsejos: Un ORP negativo indica que el fertilizante tiene electrones disponibles para activar el metabolismo de la planta.",
+      "contentHash": "da53902781975ecb466654ed40b95b6838a9b9339da2860be597ffe6bfa17b9c"
+    },
+    {
+      "id": "ph-metro",
+      "type": "manual",
+      "title": "Cómo usar el pH-metro",
+      "category": [
+        "instrumento",
+        "medición"
+      ],
+      "tags": [
+        "instrumento",
+        "medición"
+      ],
+      "source": "src/data/herramientas.ts",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/manuals/instrumento-como-usar-el-ph-metro.md",
+      "fullText": "Mide la acidez o alcalinidad del agua y suelo.\n\nRango ideal: 5.5 - 6.5 para aplicaciones foliares\n\nPasos: Calibra el equipo con soluciones buffer (pH 4.0 y 7.0) Enjuaga el electrodo con agua destilada Introduce la sonda en la muestra Espera 30 segundos hasta que se estabilice la lectura Ajusta con vinagre (bajar pH) o ceniza (subir pH)\n\nConsejos: El agua alcalina (pH 8.0) neutraliza la asimilación de micronutrientes como hierro y zinc.",
+      "contentHash": "53324bc3abb8c1681ed68fa527486c9378411616b21f2172a64c6779937d72f7"
+    },
+    {
+      "id": "sensor-humedad",
+      "type": "manual",
+      "title": "Sensor de Humedad y Prueba del Puño",
+      "category": [
+        "instrumento",
+        "medición"
+      ],
+      "tags": [
+        "instrumento",
+        "medición"
+      ],
+      "source": "src/data/herramientas.ts",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/manuals/instrumento-sensor-de-humedad-y-prueba-del-puno.md",
+      "fullText": "Determina el contenido de humedad ideal del suelo o compost.\n\nRango ideal: 50% de humedad (prueba del puño)\n\nPasos: Toma un puñado de suelo o compost Aprieta con fuerza durante 5 segundos Abre la mano lentamente Observa: debe formar un terrón que mantiene su forma No debe gotear agua (exceso) ni desmoronarse (déficit)\n\nConsejos: La humedad del 50% es el punto óptimo para la actividad microbiana aeróbica.",
+      "contentHash": "632cf5e0b8fb670692db6cda8eb5de7009a030fb6e8f4017b19ad670417df0db"
+    },
+    {
+      "id": "proceso-carga-conocimiento",
+      "type": "document",
+      "title": "Proceso de carga de conocimiento nuevo",
+      "category": "Manuales",
+      "tags": [
+        "gestion-del-conocimiento",
+        "carga-de-datos",
+        "rag",
+        "procedimiento",
+        "terra"
+      ],
+      "downloads": "0",
+      "related_courses": [],
+      "sources": [
+        "Documentación interna de Agricultura Agroecológica Ancestral"
+      ],
+      "source": "library/content/manuals",
+      "created_at": "2026-12-02",
+      "author": "Equipo Editorial",
+      "difficulty": "Intermedio",
+      "description": "Procedimiento paso a paso para incorporar información nueva y asegurar que Terra y la biblioteca la encuentren y la entreguen al usuario.",
+      "updated_at": "2026-12-05",
+      "version": 2,
+      "path": "library/content/manuals/proceso-carga-conocimiento.md",
+      "fullText": "Proceso de carga de conocimiento nuevo\n\nEste manual explica cómo incorporar información nueva al proyecto para que no se\nquede en un archivo olvidado. El objetivo es que Terra, el asistente, pueda\nencontrarla y entregarla al usuario cuando haga una consulta, y que la biblioteca\nla muestre con el mismo contenido.\nLa regla de oro\n\nCada dato tiene un solo dueño. Todo lo demás son copias derivadas que se\nregeneran con un comando. Nunca se edita un derivado a mano.\nQué ve Terra cuando alguien pregunta\n\nCuando un usuario escribe una pregunta, Terra busca en dos lugares al mismo\ntiempo:\nEl catálogo y los documentos de la biblioteca, por palabra clave.\nLos vectores del RAG, por significado, combinando búsqueda semántica y BM25\n   con un umbral mínimo de 0,3.\n\nDespués redacta la respuesta con Gemini si hay clave configurada. Si no la hay,\nresponde en modo offline con los cinco fragmentos más relevantes.\n\nLa consecuencia práctica es simple: si el dato no está en el catálogo, en el\ngrafo de conocimiento o en los vectores, Terra no lo ve, aunque el archivo exista\nen el disco.\nDónde vive cada dato\nUn término o definición vive en el glosario enriquecido.\nUna pregunta de agricultor vive en las preguntas y respuestas de comunidad.\nUn artículo, manual, ficha o curso vive como documento Markdown y se registra\n  en el catálogo.\nUna receta, un mito, un pilar o una cifra vive en su archivo de datos.\nUna respuesta ya validada por el equipo vive en el archivo de aprendizaje\n  automático.\nLas once etapas\nEtapa 1. Clasificar la información\n\nAntes de escribir nada, decide qué tipo de conocimiento es. De eso depende el\narchivo que se edita y los pasos que siguen. Si dudas, pregúntate qué pregunta\ndel usuario debería responder ese dato.\nEtapa 2. Reunir y validar la fuente\n\nIdentifica autor, fecha y licencia. Si no hay una fuente verificable, el dato no\nentra. Comprueba que no exista ya buscando el título en el catálogo, en el\nglosario y en el grafo. Elimina datos personales: en las preguntas de comunidad\nsolo se cifran el nombre, el contacto y el teléfono; el texto editorial nunca\nlleva nombres, correos ni teléfonos. El idioma es español, con tono claro,\npráctico y cálido, sin promesas médicas.\nEtapa 3. Normalizar el contenido\n\nUsa siempre las mismas convenciones:\nEl identificador va en kebab-case, sin acentos ni espacios, por ejemplo\n  ficha-riego-goteo.\nEl título tiene entre 40 y 90 caracteres y no termina en punto.\nLa descripción tiene entre 120 y 200 caracteres y es una sola frase.\nLas etiquetas son tres a seis, en minúsculas y separadas por guion.\nLa categoría debe existir ya en el catálogo.\nLa dificultad es Principiante, Intermedio, Medio o Avanzado según el tipo.\nEl cuerpo del documento usa un encabezado de nivel dos por sección, párrafos\n  de tres a seis líneas y nada de HTML.\nLos enlaces internos son relativos y nunca quedan muertos.\nEtapa 4. Escribir en el almacén canónico\nGlosario\n\nSe edita únicamente el archivo del glosario enriquecido. Cada entrada lleva\nidentificador, título, definición canónica, definición sencilla, definición\ntécnica, conceptos clave con su identificador, dificultad y ruta de aprendizaje.\n\nDespués se regeneran los derivados con los comandos del proyecto: el export\nligero y los seis documentos Markdown del glosario. El comando de comprobación\ndebe reportar cero cambios.\nComunidad\n\nSe añade la pregunta y la respuesta al archivo de comunidad con identificador,\ntítulo, categoría, etiquetas y contenido. La respuesta se escribe en primera\npersona y con pasos concretos.\n\nNo se añade una fila si el título normalizado ya existe. Si la respuesta es la\nmisma, es un duplicado exacto y el comando de depuración lo colapsa; si aporta\nmatices, se guarda como variante de la pregunta canónica. Después de una carga\nmasiva se ejecuta el comando de deduplicación en seco y, si el informe cuadra,\nse aplica. Conserva una fila canónica, enlaza las respuestas distintas y migra el\ngrafo en el mismo paso: retira los nodos repetidos, une sus etiquetas y\nrelaciones en el canónico y reasigna las relaciones entrantes. Es idempotente.\nDocumentos, manuales, fichas y cursos\n\nSe crea un archivo Markdown en la carpeta que corresponda y se le pone\nfrontmatter con identificador, tipo, título, categoría, etiquetas, fuente, fecha,\nautor, dificultad y descripción. El tipo debe ser uno de los ocho valores\npermitidos por el catálogo. Las etiquetas visibles como Artículo, Guía o\nProtocolo se derivan de la categoría, no del tipo.\nRecetas, mitos, pilares y cifras\n\nCada uno tiene su archivo de datos. En las recetas, el array vive en el\nfrontmatter del documento de recetas; no se edita el catálogo a mano, sino el\ndocumento, y después se regenera el catálogo con npm run catalog:sync. Una\nreceta lleva identificador, título, descripción, ingredientes, pasos, tiempo y\ncategoría. Un mito lleva título, mito, realidad, evidencia y acción. Un pilar\nlleva título, subtítulo, descripción y temas.\nRespuestas aprendidas\n\nSolo se añaden después de una revisión humana. El endpoint de aprendizaje las\nguarda, pero no reindexa: el cambio se ve después de la etapa 7.\nEtapa 5. Registrar en el catálogo\n\nEl catálogo de metadatos ya no se edita a mano: se regenera desde el frontmatter\nde los documentos con npm run catalog:sync. El documento es la fuente; el\ncatálogo copia identificador, tipo, título, categoría, etiquetas, fuente, ruta,\nautor, dificultad y descripción. Además calcula tres datos que permiten saber si\nalgo cambió: el hash del contenido, la fecha de actualización y la versión.\n\nEl campo de texto completo también es una copia derivada del Markdown: no se\nescribe a mano. Se regenera en el mismo paso, quita el frontmatter y el formato y\nsolo se rellena para documentos y manuales con cuerpo real; las portadas se\nomiten a propósito.\n\nReglas del catálogo: el identificador no se repite, la ruta debe existir en el\ndisco y terminar en Markdown o JSON, el tipo debe estar en la lista permitida y\ndebe coincidir con el del frontmatter. Las vistas de portada usan su tipo real y\nse marcan como vistas de inicio; solo los conjuntos de datos puros usan el tipo\nde portada. Los conjuntos de datos no se duplican dentro del catálogo: viven en\nsus archivos canónicos.\nEtapa 6. Enlazar en el grafo de conocimiento\n\nEl grafo es un array de nodos. Cada nodo lleva identificador, tipo, título,\nresumen, contenido, etiquetas, dificultad, categoría y relaciones. Los tipos que\nel RAG reconoce son glosario y comunidad; para documentos se usa el catálogo.\n\nNo se debe regenerar el grafo con el script de unificación para añadir un nodo,\nporque reconstruye el archivo desde el glosario y la comunidad y pierde las\nrelaciones curadas. Se añade el nodo al array existente y se valida la integridad.\nEtapa 7. Reindexar para el RAG\n\nCon ChromaDB en marcha se usa el comando de reindexado de Chroma. Sin Chroma se\nusa el reindexado normal, que reconstruye el archivo de vectores de respaldo.\n\nEl reindexado vacía y reconstruye la colección completa: no es incremental. Los\ntextos se embeben con el modelo local de 768 dimensiones. Si se cambia de modelo,\nhay que cambiar también las variables de entorno y reindexar todo. La carpeta de\ndatos del RAG está fuera de git, así que conviene copiar el archivo de vectores\nantes de reindexar. No se debe usar el indexador de biblioteca, porque duplica el\nglosario y la biblioteca; además ahora está bloqueado y solo se activa con una\nvariable de entorno explícita.\n\nPara cambios pequeños conviene rag:reconcile en lugar del reindexado completo:\ncompara los fragmentos que genera el chunker con los vectores guardados, retira\nlos que ya no existen, embebe solo los nuevos o cambiados y refresca los\nmetadatos que cambiaron sin volver a embeber nada. Se puede interrumpir y\ncontinuar después. Los metadatos de cada fragmento se construyen en un solo\narchivo del código, de modo que el índice y el chunker no se pueden desviar uno\ndel otro: solo llevan campos con fuente real, como la fecha de actualización y\nel autor; no se inventan campos de licencia ni de tipo de medio mientras no haya\nuna fuente que los declare.\nEtapa 8. Regenerar los derivados\n\nEl grafo público se regenera con su comando. Si se tocaron los nodos, primero se\nlimpian las relaciones inválidas, después se deduplica la comunidad y al final se\nrecalculan las comunidades; ese orden importa porque una arista duplicada pesa\ndoble en el cálculo. El sitemap se regenera al compilar para producción; no se\nejecuta suelto salvo que se quieran publicar direcciones nuevas.\nEtapa 9. Verificar\n\nLas puertas automáticas son la comprobación de tipos, los tests de datos, la\ncomprobación de que el catálogo está al día con el frontmatter, la integridad del\ngrafo y la evaluación del RAG cuando se tocaron los vectores. La limpieza de\nrelaciones, la deduplicación de comunidad y el recálculo de comunidades se\ncomprueban primero en seco: deben reportar cero cambios en una segunda pasada. El\nverificador del índice compara los fragmentos que genera el chunker con los\nvectores guardados, incluidos sus metadatos; si hay faltantes, obsoletos, textos\ncambiados o metadatos desfasados, el índice está desfasado aunque el contador\nparezca sano. En ese caso se reconcilia primero, que es rápido, y solo se\nreindexa completo si cambió el modelo o el texto de muchos fragmentos.\n\nLa comprobación manual se hace contra la API: que el ítem aparezca en el\ncatálogo, que la búsqueda por palabra lo encuentre, que la búsqueda unificada del\nencabezado lo devuelva, que la búsqueda semántica lo recupere, que el estado del\nalmacén de vectores sea correcto y que la respuesta completa de Terra lo cite\ncomo fuente.\n\nEl criterio de aceptación es que el término nuevo aparezca en al menos una de\nlas dos búsquedas, la de palabra y la semántica, y que la respuesta de Terra lo\nuse.\nEtapa 10. Publicar y observar\n\nSe hace el commit con un mensaje que indique el tipo y el título. Si hay Chroma\nen producción, se reindexa allí después de desplegar. Durante los quince minutos\nsiguientes se revisan el estado del RAG, la latencia y el contador de respaldo.\nSi el término no aparece, se revisa en este orden: catálogo, nodo, reindexado y\numbral.\nEtapa 11. Revertir\n\nCada almacén se puede restaurar desde git. Los vectores no se revierten solos:\ndespués de revertir hay que reindexar otra vez o restaurar la copia del archivo\nde vectores.\nFormatos de referencia rápida\nFrontmatter mínimo de un documento\n\nLleva identificador estable, tipo permitido, título visible, categoría\nexistente, etiquetas, fuente, fecha de creación, fecha de actualización, versión,\nautor, dificultad y descripción.\nCuándo usar el texto completo\n\nSi solo se quiere que Terra encuentre el documento por título o descripción, no\nhace falta. Si se quiere que responda con detalles, pasos o cifras del cuerpo,\nel texto completo es obligatorio y debe ir en texto plano, sin Markdown.\nTamaño y fragmentación\n\nLos textos largos se parten por párrafos y cada fragmento hereda un sufijo con\nsu número. Un documento de diez mil caracteres genera varios vectores, y eso es\nnormal. No conviene repetir el mismo texto en la descripción y en el texto\ncompleto, porque el indexador concatena ambos.\nErrores frecuentes\nEl ítem aparece en la interfaz pero Terra no lo cita: falta el nodo o no se\n  reindexó.\nTerra solo usa el título del documento: falta el texto completo en el\n  catálogo.\nLos tests de datos fallan por el conteo de términos: se editó el glosario sin\n  regenerar los documentos derivados.\nLa integridad del grafo reporta huérfanos: hay un nodo sin relaciones o una\n  relación rota.\nLa búsqueda no encuentra un sinónimo: el corpus no contiene ese término; hay\n  que añadirlo a las etiquetas o al glosario.\nEl reindexado tarda mucho: se ejecutó sin Chroma y volvió a embeber todo el\n  corpus.\nChecklist de una carga\nTipo de conocimiento identificado.\nFuente, autor, licencia y duplicados comprobados.\nIdentificador, título, descripción, etiquetas y categoría normalizados.\nDato escrito en el almacén canónico.\nÍtem registrado en el catálogo, si aplica.\nNodo y relaciones añadidos, si aplica.\nRAG reindexado.\nGrafo público regenerado, si aplica.\nComprobación de tipos, tests de datos y endpoints verificados.\nCommit y observación.\nPlan de reversión anotado.\nReferencia técnica\n\nLa versión completa, con rutas de archivo, ejemplos JSON y comandos exactos,\nestá en la documentación de arquitectura del proyecto, en el documento del\nproceso de carga de conocimiento. Este manual es la versión publicada para\nconsulta y para que Terra pueda explicar el procedimiento al usuario.",
+      "contentHash": "0546d0d250c0948a44f1f2a09b23bf8ca957bd8473eedf396e76755ff658d323"
+    },
+    {
+      "id": "caldo-sulfocalcico",
+      "type": "recipe",
+      "title": "Caldo Sulfocálcico",
+      "category": [
+        "receta",
+        "bioinsumo"
+      ],
+      "tags": [
+        "receta",
+        "bioinsumo"
+      ],
+      "source": "src/data/herramientas.ts",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/recipes/caldo-sulfocalcico.md",
+      "contentHash": "de1127a5944054894a76556b9a59690d81c5cf4833f47058cff0b1fb6f0385c9"
+    },
+    {
+      "id": "empanizado-semillas",
+      "type": "recipe",
+      "title": "Empanizado de Semillas",
+      "category": [
+        "receta",
+        "bioinsumo"
+      ],
+      "tags": [
+        "receta",
+        "bioinsumo"
+      ],
+      "source": "src/data/herramientas.ts",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/recipes/empanizado-de-semillas.md",
+      "contentHash": "2966529b793299b38f1bdf0703b6d73c0273490f2275a1d823d0ce0e75ed3062"
+    },
+    {
+      "id": "home-recetas",
+      "title": "RECETAS",
+      "type": "recipe",
+      "recetas": [
+        {
+          "id": "biol-2",
+          "titulo": "Microorganismos Benéficos (Estación 2)",
+          "descripcion": "Cultivo líquido de microorganismos para aplicaciones al suelo y foliar.",
+          "ingredientes": [
+            "5 kg de MM sólidos",
+            "190 L de agua (sin cloro)",
+            "4 kg de azúcar o melaza"
+          ],
+          "pasos": [
+            "Llena el tambor con 190 L de agua",
+            "Agrega 4 kg de azúcar y agita",
+            "Cuelga el saco con 5 kg de MM sólidos",
+            "Agita 10 min y tapa con tela",
+            "Agita mañana y tarde por 10 min durante 8 días",
+            "Día 9: LISTO PARA USAR"
+          ],
+          "tiempo": "8 días",
+          "categoria": "Bioinsumos",
+          "icono": "🧫"
+        },
+        {
+          "id": "caldo-sulfocalcico",
+          "titulo": "Caldo Sulfocálcico",
+          "descripcion": "Fungicida, acaricida e insecticida orgánico.",
+          "ingredientes": [
+            "100 L de agua",
+            "20 kg de azufre en polvo",
+            "10 kg de cal"
+          ],
+          "pasos": [
+            "Mezcla azufre y cal en seco",
+            "Hierve el agua",
+            "Añade la mezcla lentamente, agitando",
+            "Cocina hasta color rojo vinotinto (20-30 min)",
+            "Deja reposar y enfriar",
+            "Guarda en recipientes opacos"
+          ],
+          "tiempo": "1 hora",
+          "categoria": "Caldos Minerales",
+          "icono": "🧪"
+        },
+        {
+          "id": "empanizado-semillas",
+          "titulo": "Empanizado de Semillas",
+          "descripcion": "Tratamiento biológico y mineral para germinación uniforme.",
+          "ingredientes": [
+            "Estación 6",
+            "Estación 5",
+            "Estación 2",
+            "Melaza o azúcar",
+            "Roca fosfórica fina"
+          ],
+          "pasos": [
+            "Mezcla partes iguales de Estaciones 6, 5 y 2",
+            "Agrega melaza o azúcar",
+            "Remoja las semillas",
+            "Espolvorea con roca fosfórica",
+            "Seca a la sombra por 24 h",
+            "¡Siembra inmediatamente!"
+          ],
+          "tiempo": "24 horas",
+          "categoria": "Tratamiento de Semillas",
+          "icono": "🌱"
+        }
+      ],
+      "category": [
+        "inicio"
+      ],
+      "tags": [
+        "recetas",
+        "home"
+      ],
+      "source": "src/data/herramientas.ts",
+      "created_at": "2026-07-19",
+      "role": "home-view",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/recipes/home-recetas.md",
+      "contentHash": "6e003b6dc144a491fd9a3b97852e812ce381fbc7d8b57e7fa0d3fc8335d04834"
+    },
+    {
+      "id": "biol-2",
+      "type": "recipe",
+      "title": "Microorganismos Benéficos (Estación 2)",
+      "category": [
+        "receta",
+        "bioinsumo"
+      ],
+      "tags": [
+        "receta",
+        "bioinsumo"
+      ],
+      "source": "src/data/herramientas.ts",
+      "created_at": "2026-07-19",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/recipes/microorganismos-beneficos-estacion-2.md",
+      "contentHash": "53a30409cea68643ffaa85c92530791e71453d3b17f66e5cc08488404b03e635"
+    },
+    {
+      "id": "casos-exito",
+      "title": "CASOS_EXITO",
+      "type": "research",
+      "casos_exito": [
+        {
+          "id": "uabcs",
+          "titulo": "UABCS: 5 Espigas por Planta",
+          "descripcion": "La Universidad Autónoma de Baja California Sur aplicó el modelo Utopía al maíz.",
+          "icono": "🌽",
+          "cultivo": "Maíz",
+          "ubicacion": "Baja California Sur, México",
+          "resultados": [
+            "5 espigas por planta (vs. 1-2 convencional)",
+            "20 hileras por espiga (vs. 12-14)",
+            "41 granos por hilera (vs. 30-35)",
+            "8.7-11 toneladas/ha (vs. 4-6)"
+          ]
+        },
+        {
+          "id": "sumant-kumar",
+          "titulo": "Sumant Kumar: Récord Mundial",
+          "descripcion": "En Bihar, India, logró el récord mundial usando SRI.",
+          "icono": "🌾",
+          "cultivo": "Arroz",
+          "ubicacion": "Bihar, India",
+          "resultados": [
+            "22.4 toneladas/ha (vs. 4-8)",
+            "5 kg de semilla/ha (vs. 35-40)",
+            "50% menos agua",
+            "34.4 macollos/planta (vs. 19.4)"
+          ]
+        },
+        {
+          "id": "valle-cauca",
+          "titulo": "Valle del Cauca: 50% Menos Costos",
+          "descripcion": "Agricultores del Valle del Cauca redujeron costos con el modelo Utopía.",
+          "icono": "🇨🇴",
+          "cultivo": "Variados",
+          "ubicacion": "Valle del Cauca, Colombia",
+          "resultados": [
+            "40-50% menos costos de producción",
+            "Suelo regenerado",
+            "Mayor resiliencia a plagas",
+            "Cosechas más abundantes"
+          ]
+        }
+      ],
+      "category": [
+        "inicio"
+      ],
+      "tags": [
+        "casos-exito",
+        "home"
+      ],
+      "source": "src/data/herramientas.ts",
+      "created_at": "2026-07-19",
+      "role": "home-view",
+      "updated_at": "2026-07-19",
+      "version": 1,
+      "path": "library/content/research/casos-exito.md",
+      "contentHash": "380c4e4abc1d6b573cb290aedead94e6c578022d505f51e7290d1074f0956fb9"
+    },
+    {
+      "id": "community-posts",
+      "title": "Community Posts",
+      "type": "home-dataset",
+      "community_posts": [],
+      "tags": [
+        "comunidad",
+        "qa"
+      ],
+      "role": "home-view",
+      "updated_at": "2026-07-20",
+      "version": 1,
+      "path": "library/content/research/community-posts.md",
+      "contentHash": "04d582f1a4bbbd44c7200dce0c13cf1bccff3ed0691355f4012c9dcc530e8a1e"
+    },
+    {
+      "id": "instituciones-estudiantes",
+      "title": "Instituciones y Estudiantes",
+      "type": "home-dataset",
+      "instituciones_estudiantes": [],
+      "tags": [
+        "academia",
+        "instituciones"
+      ],
+      "role": "home-view",
+      "updated_at": "2026-07-20",
+      "version": 1,
+      "path": "library/content/research/instituciones-estudiantes.md",
+      "contentHash": "17e570138ccc4f72587a43fa444c05be8ceee45c23e959c5034b7524c5b937e9"
+    },
+    {
+      "id": "glosario-completo",
+      "type": "glossary",
+      "title": "Glosario Completo",
+      "path": "library/metadata/glosario-completo.json",
+      "tags": [
+        "glosario",
+        "completo"
+      ],
+      "terms_count": 1383,
+      "derived": true,
+      "canonical_path": "library/metadata/glosario-enriquecido-completo.json",
+      "contentHash": "63a2945dcdebac11b8b9bead5775182f96b0a118dd4ab84cfbf916acc66042ca",
+      "updated_at": "2026-12-02",
+      "version": 1
+    }
+  ]
+}

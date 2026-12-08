@@ -1,0 +1,296 @@
+---
+id: "proceso-carga-conocimiento"
+type: "document"
+title: "Proceso de carga de conocimiento nuevo"
+category: "Manuales"
+tags:
+  - "gestion-del-conocimiento"
+  - "carga-de-datos"
+  - "rag"
+  - "procedimiento"
+  - "terra"
+downloads: "0"
+related_courses: []
+sources:
+  - "Documentación interna de Agricultura Agroecológica Ancestral"
+source: "library/content/manuals"
+created_at: "2026-12-02"
+author: "Equipo Editorial"
+difficulty: "Intermedio"
+description: "Procedimiento paso a paso para incorporar información nueva y asegurar que Terra y la biblioteca la encuentren y la entreguen al usuario."
+updated_at: "2026-12-05"
+version: 2
+---
+
+# Proceso de carga de conocimiento nuevo
+
+Este manual explica cómo incorporar información nueva al proyecto para que no se
+quede en un archivo olvidado. El objetivo es que Terra, el asistente, pueda
+encontrarla y entregarla al usuario cuando haga una consulta, y que la biblioteca
+la muestre con el mismo contenido.
+
+## La regla de oro
+
+Cada dato tiene un solo dueño. Todo lo demás son copias derivadas que se
+regeneran con un comando. Nunca se edita un derivado a mano.
+
+## 1. Qué ve Terra cuando alguien pregunta
+
+Cuando un usuario escribe una pregunta, Terra busca en dos lugares al mismo
+tiempo:
+
+1. El catálogo y los documentos de la biblioteca, por palabra clave.
+2. Los vectores del RAG, por significado, combinando búsqueda semántica y BM25
+   con un umbral mínimo de 0,3.
+
+Después redacta la respuesta con Gemini si hay clave configurada. Si no la hay,
+responde en modo offline con los cinco fragmentos más relevantes.
+
+La consecuencia práctica es simple: si el dato no está en el catálogo, en el
+grafo de conocimiento o en los vectores, Terra no lo ve, aunque el archivo exista
+en el disco.
+
+## 2. Dónde vive cada dato
+
+- Un término o definición vive en el glosario enriquecido.
+- Una pregunta de agricultor vive en las preguntas y respuestas de comunidad.
+- Un artículo, manual, ficha o curso vive como documento Markdown y se registra
+  en el catálogo.
+- Una receta, un mito, un pilar o una cifra vive en su archivo de datos.
+- Una respuesta ya validada por el equipo vive en el archivo de aprendizaje
+  automático.
+
+## 3. Las once etapas
+
+### Etapa 1. Clasificar la información
+
+Antes de escribir nada, decide qué tipo de conocimiento es. De eso depende el
+archivo que se edita y los pasos que siguen. Si dudas, pregúntate qué pregunta
+del usuario debería responder ese dato.
+
+### Etapa 2. Reunir y validar la fuente
+
+Identifica autor, fecha y licencia. Si no hay una fuente verificable, el dato no
+entra. Comprueba que no exista ya buscando el título en el catálogo, en el
+glosario y en el grafo. Elimina datos personales: en las preguntas de comunidad
+solo se cifran el nombre, el contacto y el teléfono; el texto editorial nunca
+lleva nombres, correos ni teléfonos. El idioma es español, con tono claro,
+práctico y cálido, sin promesas médicas.
+
+### Etapa 3. Normalizar el contenido
+
+Usa siempre las mismas convenciones:
+
+- El identificador va en kebab-case, sin acentos ni espacios, por ejemplo
+  `ficha-riego-goteo`.
+- El título tiene entre 40 y 90 caracteres y no termina en punto.
+- La descripción tiene entre 120 y 200 caracteres y es una sola frase.
+- Las etiquetas son tres a seis, en minúsculas y separadas por guion.
+- La categoría debe existir ya en el catálogo.
+- La dificultad es Principiante, Intermedio, Medio o Avanzado según el tipo.
+- El cuerpo del documento usa un encabezado de nivel dos por sección, párrafos
+  de tres a seis líneas y nada de HTML.
+- Los enlaces internos son relativos y nunca quedan muertos.
+
+### Etapa 4. Escribir en el almacén canónico
+
+#### Glosario
+
+Se edita únicamente el archivo del glosario enriquecido. Cada entrada lleva
+identificador, título, definición canónica, definición sencilla, definición
+técnica, conceptos clave con su identificador, dificultad y ruta de aprendizaje.
+
+Después se regeneran los derivados con los comandos del proyecto: el export
+ligero y los seis documentos Markdown del glosario. El comando de comprobación
+debe reportar cero cambios.
+
+#### Comunidad
+
+Se añade la pregunta y la respuesta al archivo de comunidad con identificador,
+título, categoría, etiquetas y contenido. La respuesta se escribe en primera
+persona y con pasos concretos.
+
+No se añade una fila si el título normalizado ya existe. Si la respuesta es la
+misma, es un duplicado exacto y el comando de depuración lo colapsa; si aporta
+matices, se guarda como variante de la pregunta canónica. Después de una carga
+masiva se ejecuta el comando de deduplicación en seco y, si el informe cuadra,
+se aplica. Conserva una fila canónica, enlaza las respuestas distintas y migra el
+grafo en el mismo paso: retira los nodos repetidos, une sus etiquetas y
+relaciones en el canónico y reasigna las relaciones entrantes. Es idempotente.
+
+#### Documentos, manuales, fichas y cursos
+
+Se crea un archivo Markdown en la carpeta que corresponda y se le pone
+frontmatter con identificador, tipo, título, categoría, etiquetas, fuente, fecha,
+autor, dificultad y descripción. El tipo debe ser uno de los ocho valores
+permitidos por el catálogo. Las etiquetas visibles como Artículo, Guía o
+Protocolo se derivan de la categoría, no del tipo.
+
+#### Recetas, mitos, pilares y cifras
+
+Cada uno tiene su archivo de datos. En las recetas, el array vive en el
+frontmatter del documento de recetas; no se edita el catálogo a mano, sino el
+documento, y después se regenera el catálogo con `npm run catalog:sync`. Una
+receta lleva identificador, título, descripción, ingredientes, pasos, tiempo y
+categoría. Un mito lleva título, mito, realidad, evidencia y acción. Un pilar
+lleva título, subtítulo, descripción y temas.
+
+#### Respuestas aprendidas
+
+Solo se añaden después de una revisión humana. El endpoint de aprendizaje las
+guarda, pero no reindexa: el cambio se ve después de la etapa 7.
+
+### Etapa 5. Registrar en el catálogo
+
+El catálogo de metadatos ya no se edita a mano: se regenera desde el frontmatter
+de los documentos con `npm run catalog:sync`. El documento es la fuente; el
+catálogo copia identificador, tipo, título, categoría, etiquetas, fuente, ruta,
+autor, dificultad y descripción. Además calcula tres datos que permiten saber si
+algo cambió: el hash del contenido, la fecha de actualización y la versión.
+
+El campo de texto completo también es una copia derivada del Markdown: no se
+escribe a mano. Se regenera en el mismo paso, quita el frontmatter y el formato y
+solo se rellena para documentos y manuales con cuerpo real; las portadas se
+omiten a propósito.
+
+Reglas del catálogo: el identificador no se repite, la ruta debe existir en el
+disco y terminar en Markdown o JSON, el tipo debe estar en la lista permitida y
+debe coincidir con el del frontmatter. Las vistas de portada usan su tipo real y
+se marcan como vistas de inicio; solo los conjuntos de datos puros usan el tipo
+de portada. Los conjuntos de datos no se duplican dentro del catálogo: viven en
+sus archivos canónicos.
+
+### Etapa 6. Enlazar en el grafo de conocimiento
+
+El grafo es un array de nodos. Cada nodo lleva identificador, tipo, título,
+resumen, contenido, etiquetas, dificultad, categoría y relaciones. Los tipos que
+el RAG reconoce son glosario y comunidad; para documentos se usa el catálogo.
+
+No se debe regenerar el grafo con el script de unificación para añadir un nodo,
+porque reconstruye el archivo desde el glosario y la comunidad y pierde las
+relaciones curadas. Se añade el nodo al array existente y se valida la integridad.
+
+### Etapa 7. Reindexar para el RAG
+
+Con ChromaDB en marcha se usa el comando de reindexado de Chroma. Sin Chroma se
+usa el reindexado normal, que reconstruye el archivo de vectores de respaldo.
+
+El reindexado vacía y reconstruye la colección completa: no es incremental. Los
+textos se embeben con el modelo local de 768 dimensiones. Si se cambia de modelo,
+hay que cambiar también las variables de entorno y reindexar todo. La carpeta de
+datos del RAG está fuera de git, así que conviene copiar el archivo de vectores
+antes de reindexar. No se debe usar el indexador de biblioteca, porque duplica el
+glosario y la biblioteca; además ahora está bloqueado y solo se activa con una
+variable de entorno explícita.
+
+Para cambios pequeños conviene `rag:reconcile` en lugar del reindexado completo:
+compara los fragmentos que genera el chunker con los vectores guardados, retira
+los que ya no existen, embebe solo los nuevos o cambiados y refresca los
+metadatos que cambiaron sin volver a embeber nada. Se puede interrumpir y
+continuar después. Los metadatos de cada fragmento se construyen en un solo
+archivo del código, de modo que el índice y el chunker no se pueden desviar uno
+del otro: solo llevan campos con fuente real, como la fecha de actualización y
+el autor; no se inventan campos de licencia ni de tipo de medio mientras no haya
+una fuente que los declare.
+
+### Etapa 8. Regenerar los derivados
+
+El grafo público se regenera con su comando. Si se tocaron los nodos, primero se
+limpian las relaciones inválidas, después se deduplica la comunidad y al final se
+recalculan las comunidades; ese orden importa porque una arista duplicada pesa
+doble en el cálculo. El sitemap se regenera al compilar para producción; no se
+ejecuta suelto salvo que se quieran publicar direcciones nuevas.
+
+### Etapa 9. Verificar
+
+Las puertas automáticas son la comprobación de tipos, los tests de datos, la
+comprobación de que el catálogo está al día con el frontmatter, la integridad del
+grafo y la evaluación del RAG cuando se tocaron los vectores. La limpieza de
+relaciones, la deduplicación de comunidad y el recálculo de comunidades se
+comprueban primero en seco: deben reportar cero cambios en una segunda pasada. El
+verificador del índice compara los fragmentos que genera el chunker con los
+vectores guardados, incluidos sus metadatos; si hay faltantes, obsoletos, textos
+cambiados o metadatos desfasados, el índice está desfasado aunque el contador
+parezca sano. En ese caso se reconcilia primero, que es rápido, y solo se
+reindexa completo si cambió el modelo o el texto de muchos fragmentos.
+
+La comprobación manual se hace contra la API: que el ítem aparezca en el
+catálogo, que la búsqueda por palabra lo encuentre, que la búsqueda unificada del
+encabezado lo devuelva, que la búsqueda semántica lo recupere, que el estado del
+almacén de vectores sea correcto y que la respuesta completa de Terra lo cite
+como fuente.
+
+El criterio de aceptación es que el término nuevo aparezca en al menos una de
+las dos búsquedas, la de palabra y la semántica, y que la respuesta de Terra lo
+use.
+
+### Etapa 10. Publicar y observar
+
+Se hace el commit con un mensaje que indique el tipo y el título. Si hay Chroma
+en producción, se reindexa allí después de desplegar. Durante los quince minutos
+siguientes se revisan el estado del RAG, la latencia y el contador de respaldo.
+Si el término no aparece, se revisa en este orden: catálogo, nodo, reindexado y
+umbral.
+
+### Etapa 11. Revertir
+
+Cada almacén se puede restaurar desde git. Los vectores no se revierten solos:
+después de revertir hay que reindexar otra vez o restaurar la copia del archivo
+de vectores.
+
+## 4. Formatos de referencia rápida
+
+### Frontmatter mínimo de un documento
+
+Lleva identificador estable, tipo permitido, título visible, categoría
+existente, etiquetas, fuente, fecha de creación, fecha de actualización, versión,
+autor, dificultad y descripción.
+
+### Cuándo usar el texto completo
+
+Si solo se quiere que Terra encuentre el documento por título o descripción, no
+hace falta. Si se quiere que responda con detalles, pasos o cifras del cuerpo,
+el texto completo es obligatorio y debe ir en texto plano, sin Markdown.
+
+### Tamaño y fragmentación
+
+Los textos largos se parten por párrafos y cada fragmento hereda un sufijo con
+su número. Un documento de diez mil caracteres genera varios vectores, y eso es
+normal. No conviene repetir el mismo texto en la descripción y en el texto
+completo, porque el indexador concatena ambos.
+
+## 5. Errores frecuentes
+
+- El ítem aparece en la interfaz pero Terra no lo cita: falta el nodo o no se
+  reindexó.
+- Terra solo usa el título del documento: falta el texto completo en el
+  catálogo.
+- Los tests de datos fallan por el conteo de términos: se editó el glosario sin
+  regenerar los documentos derivados.
+- La integridad del grafo reporta huérfanos: hay un nodo sin relaciones o una
+  relación rota.
+- La búsqueda no encuentra un sinónimo: el corpus no contiene ese término; hay
+  que añadirlo a las etiquetas o al glosario.
+- El reindexado tarda mucho: se ejecutó sin Chroma y volvió a embeber todo el
+  corpus.
+
+## 6. Checklist de una carga
+
+1. Tipo de conocimiento identificado.
+2. Fuente, autor, licencia y duplicados comprobados.
+3. Identificador, título, descripción, etiquetas y categoría normalizados.
+4. Dato escrito en el almacén canónico.
+5. Ítem registrado en el catálogo, si aplica.
+6. Nodo y relaciones añadidos, si aplica.
+7. RAG reindexado.
+8. Grafo público regenerado, si aplica.
+9. Comprobación de tipos, tests de datos y endpoints verificados.
+10. Commit y observación.
+11. Plan de reversión anotado.
+
+## 7. Referencia técnica
+
+La versión completa, con rutas de archivo, ejemplos JSON y comandos exactos,
+está en la documentación de arquitectura del proyecto, en el documento del
+proceso de carga de conocimiento. Este manual es la versión publicada para
+consulta y para que Terra pueda explicar el procedimiento al usuario.

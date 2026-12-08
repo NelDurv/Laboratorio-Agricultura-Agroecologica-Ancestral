@@ -1,0 +1,92 @@
+[
+  {
+    "id": "mito-1",
+    "titulo": "Las plantas comen tierra",
+    "mito": "\"Las plantas se alimentan de la tierra.\"",
+    "realidad": "La planta NO come tierra. Se construye a partir del AIRE y del AGUA.",
+    "evidencia": "Experimento de Van Helmont (1624): un sauce creció 85 kg y la tierra solo perdió 56 gramos.",
+    "accion": "El 95% de tu cosecha es GRATIS. Enfócate en optimizar la fotosíntesis.",
+    "icono": "🌱",
+    "color": "#2d5a27"
+  },
+  {
+    "id": "mito-2",
+    "titulo": "Más fertilizante = más producción",
+    "mito": "\"Cuanto más NPK, más cosecha.\"",
+    "realidad": "El 80% del fertilizante se pierde. La Ley del Mínimo limita la producción.",
+    "evidencia": "Ley del Mínimo (Liebig): el nutriente menos disponible es el que limita.",
+    "accion": "Identifica el factor más limitante y optimízalo.",
+    "icono": "💰",
+    "color": "#C49B6C"
+  },
+  {
+    "id": "mito-3",
+    "titulo": "El suelo es solo un soporte",
+    "mito": "\"El suelo es solo soporte físico.\"",
+    "realidad": "El suelo es un ORGANISMO VIVO con millones de microorganismos.",
+    "evidencia": "En 1 gramo de suelo fértil hay 100-500 millones de bacterias.",
+    "accion": "Gestiona el suelo como el patrimonio más valioso.",
+    "icono": "🌍",
+    "color": "#4a7a43"
+  },
+  {
+    "id": "mito-4",
+    "titulo": "La M.O. solo sirve para nutrientes",
+    "mito": "\"Si pones suficiente fertilizante, no necesitas materia orgánica.\"",
+    "realidad": "La materia orgánica es el MOTOR del suelo vivo.",
+    "evidencia": "1% de materia orgánica = 144,000 litros de agua por hectárea.",
+    "accion": "Reincorpora todos los residuos de cosecha.",
+    "icono": "💧",
+    "color": "#8B6F47"
+  },
+  {
+    "id": "mito-5",
+    "titulo": "La agricultura orgánica produce menos",
+    "mito": "\"La orgánica produce menos que la convencional.\"",
+    "realidad": "La orgánica de última generación produce MÁS con MENOS insumos.",
+    "evidencia": "UABCS: 5 espigas/planta; Sumant Kumar: 22.4 t/ha de arroz.",
+    "accion": "Aplica el protocolo de 100 días.",
+    "icono": "📈",
+    "color": "#1A3A5C"
+  },
+  {
+    "id": "mito-6",
+    "titulo": "El pH es el indicador más importante",
+    "mito": "\"Si el pH no está en el rango correcto, los nutrientes no están disponibles.\"",
+    "realidad": "El ORP mide la ENERGÍA del suelo y es más importante que el pH.",
+    "evidencia": "Un suelo con pH perfecto pero oxidado consume la energía de la planta.",
+    "accion": "Mide el ORP de tu suelo y aplícale bioles.",
+    "icono": "⚡",
+    "color": "#D4A853"
+  },
+  {
+    "id": "mito-7",
+    "titulo": "Las cabañuelas predicen el clima",
+    "mito": "\"Los primeros 12 días de enero predicen el clima.\"",
+    "realidad": "No tienen sustento científico. Probabilidad del 30%.",
+    "evidencia": "Los meteorólogos confirman correlación casual.",
+    "accion": "La mejor predicción es un suelo que retiene agua.",
+    "icono": "🌤️",
+    "color": "#6B8C6B"
+  },
+  {
+    "id": "mito-8",
+    "titulo": "La milpa de dos puntas es sagrada",
+    "mito": "\"La milpa con dos puntas es una figura sagrada.\"",
+    "realidad": "Una planta con dos espigas es resultado de buena nutrición.",
+    "evidencia": "Fósforo, zinc, silicio y micronutrientes determinan el número de espigas.",
+    "accion": "Aprende a nutrir el suelo.",
+    "icono": "🌽",
+    "color": "#C49B6C"
+  },
+  {
+    "id": "mito-9",
+    "titulo": "Las gotas de rocío queman las plantas",
+    "mito": "\"Las gotas actúan como lentes, quemando las plantas.\"",
+    "realidad": "Las gotas NO queman las hojas. El problema son los hongos.",
+    "evidencia": "El efecto lupa no concentra suficiente energía.",
+    "accion": "Aplica silicio para fortalecer la planta.",
+    "icono": "💦",
+    "color": "#4A7A8C"
+  }
+]

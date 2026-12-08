@@ -1,0 +1,30 @@
+[
+  { "id": "en-01", "query": "How is bokashi fermented manure made?", "expected_type": "course", "relevant_ids": ["course__bokashi-avanzado", "bib__protocolo-bocashi"] },
+  { "id": "en-02", "query": "I want to make biofertilizers and mineral broths", "expected_type": "course", "relevant_ids": ["course__biofertilizantes"] },
+  { "id": "en-03", "query": "Thermophilic composting and vermiculture", "expected_type": "course", "relevant_ids": ["course__compostaje-avanzado", "bib__ficha-compostaje-domestico"] },
+  { "id": "en-04", "query": "Biological pest and disease management", "expected_type": "course", "relevant_ids": ["course__control-biologico"] },
+  { "id": "en-05", "query": "Keyline hydrological design for water harvesting", "expected_type": "course", "relevant_ids": ["course__riego-keyline"] },
+  { "id": "en-06", "query": "Urban gardens and family farming", "expected_type": "course", "relevant_ids": ["course__huertos-urbanos"] },
+  { "id": "en-07", "query": "Heirloom seed conservation", "expected_type": "course", "relevant_ids": ["course__semillas-criollas"] },
+  { "id": "en-08", "query": "Syntropic agroforestry systems", "expected_type": "course", "relevant_ids": ["course__agroforesteria"] },
+  { "id": "en-09", "query": "Soil microbiology and regeneration of living soil", "expected_type": "course", "relevant_ids": ["course__suelo-vivo", "pilar__suelo-vivo"] },
+
+  { "id": "en-10", "query": "How to activate mountain microorganisms in the biofactory", "expected_type": "course32", "relevant_ids": ["course32__c2", "bib__protocolo-microorganismos-montana"] },
+  { "id": "en-11", "query": "Whitefly control", "expected_type": "course32", "relevant_ids": ["course32__c32"] },
+  { "id": "en-12", "query": "Frost and cold protection", "expected_type": "course32", "relevant_ids": ["course32__c28"] },
+  { "id": "en-13", "query": "Nitrogen management with alternative sources", "expected_type": "course32", "relevant_ids": ["course32__c26"] },
+  { "id": "en-14", "query": "Biochar and cation exchange capacity", "expected_type": "course32", "relevant_ids": ["course32__c11"] },
+
+  { "id": "en-16", "query": "Drip irrigation design for a family farm", "expected_type": "biblioteca", "relevant_ids": ["bib__ficha-riego-goteo"] },
+  { "id": "en-18", "query": "Identifying pests and natural enemies", "expected_type": "biblioteca", "relevant_ids": ["bib__guia-identificacion-plagas"] },
+  { "id": "en-20", "query": "Preparation of calcium polysulfide broth", "expected_type": "biblioteca", "relevant_ids": ["bib__ficha-caldo-sulfocalcico", "rec__caldo-sulfocalcico"] },
+
+  { "id": "en-23", "query": "Do plants eat soil?", "expected_type": "mito", "relevant_ids": ["mito__mito-1"] },
+  { "id": "en-24", "query": "Does more fertilizer mean more production?", "expected_type": "mito", "relevant_ids": ["mito__mito-2"] },
+
+  { "id": "en-32", "query": "What is photosynthesis?", "expected_type": "glosario", "relevant_ids": ["kn__glosario:fotosntesis"] },
+  { "id": "en-33", "query": "Explain plant transpiration", "expected_type": "glosario", "relevant_ids": ["kn__glosario:transpiracin-vegetal"] },
+  { "id": "en-34", "query": "What are phytohormones?", "expected_type": "glosario", "relevant_ids": ["kn__glosario:hormonas-vegetales-fitohormonas"] },
+  { "id": "en-38", "query": "Abiotic stress in crops", "expected_type": "glosario", "relevant_ids": ["kn__glosario:estrs-abitico"] },
+  { "id": "en-40", "query": "Microbial inoculants and mycorrhizae", "expected_type": "glosario", "relevant_ids": ["kn__glosario:inoculantes-microbianos", "kn__glosario:micorrizas"] }
+]

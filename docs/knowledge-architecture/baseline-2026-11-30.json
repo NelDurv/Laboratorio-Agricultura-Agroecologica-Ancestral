@@ -1,0 +1,98 @@
+{
+  "generatedAt": "2026-12-01T01:07:24.253Z",
+  "purpose": "Linea base de F0: conteos, hashes y benchmark RAG antes de consolidar fuentes.",
+  "branch": "improve/rag-quality",
+  "commit": "062c195",
+  "sourceInventory": "02-duplication-inventory.json",
+  "counts": {
+    "contentFiles": 71,
+    "contentWithoutId": 13,
+    "catalogItems": 72,
+    "catalogUniqueIds": 67,
+    "catalogNullIds": 6,
+    "glossaryUniqueTerms": 1383,
+    "glossaryRepresentations": 6,
+    "glossaryEntriesTotal": 7660,
+    "communityUniqueTitles": 2468,
+    "communityRepresentations": 2,
+    "communityRowsTotal": 5868,
+    "graphNodes": 4446,
+    "graphUniqueIds": 4317,
+    "graphRelations": 35467,
+    "graphUniqueUndirectedEdges": 23154,
+    "ragChunks": 5492,
+    "ragExactDuplicateChunks": 361,
+    "mediaFiles": 0
+  },
+  "hashes": {
+    "rag_data/vectors.json": {
+      "sha256": "a234470993482ae81d3c324142b297181d0e3f234b494d7b1013403bddfad14f",
+      "bytes": 97111710
+    },
+    "library/metadata/index.json": {
+      "sha256": "b38e3a72aa9c37ef5f796aaeba005f7884e02d651b1f777e4d6306b6f0e63726",
+      "bytes": 682788
+    },
+    "library/metadata/glosario-enriquecido-completo.json": {
+      "sha256": "241a1be591633f5a19f5e975c5f74c3df0e77a2aa1c281464825237913df6448",
+      "bytes": 2872727
+    },
+    "library/metadata/glosario-completo.json": {
+      "sha256": "74573921aef93019ce41135894dca260e8b9d4bcd0c135c7e0c8674445e90579",
+      "bytes": 549587
+    },
+    "library/metadata/comunidad-qa.json": {
+      "sha256": "938daa22d1b817c799efe92fa4d1b8404b9f7947abefa059ae76d7943e4a5883",
+      "bytes": 1660395
+    },
+    "library/metadata/knowledge-nodes.json": {
+      "sha256": "9c291930f9c34235ec15f933f9e17bae0f9599e3e0b1dcc10b1e58b113b6e227",
+      "bytes": 12151554
+    },
+    "library/metadata/mitos.json": {
+      "sha256": "d579cedaff783f1a7b95eb29b8615c3259f3a5d3f67e322443442f79c8724e42",
+      "bytes": 3826
+    },
+    "library/metadata/pilares.json": {
+      "sha256": "2956d1957742e2eddc2f56f66cee856022855413248fe824df3a9d0a3ef5a787",
+      "bytes": 4267
+    },
+    "library/metadata/numeros-clave.json": {
+      "sha256": "f0408412a6b79f1977f73556457abe71ea2b379790b60d904cb09c35450283ed",
+      "bytes": 724
+    },
+    "library/metadata/hero.json": {
+      "sha256": "0802666dbd79307b66eb9244be5ddd4b3846bd0367e272161c174b9de54fb25d",
+      "bytes": 277
+    }
+  },
+  "ragBaseline": {
+    "benchmark": {
+      "queriesES": 40,
+      "queriesEN": 24
+    },
+    "mrr": {
+      "esDense": 0.831,
+      "esHybridRRF": 0.825,
+      "enAdaptive": 0.696
+    },
+    "gate": {
+      "esMin": 0.811,
+      "enMin": 0.676,
+      "note": "tolerancia -0.02 sobre la linea base"
+    },
+    "evidence": [
+      "rag_data/eval-en.txt",
+      "rag_data/eval-multilingual-e5-small.log"
+    ],
+    "legacyGolden": {
+      "queries": 100,
+      "mrr": 0.668,
+      "comparable": false
+    }
+  },
+  "knownPreExistingIssues": [
+    "ChromaDB no disponible en el equipo de desarrollo: el RAG corre en fallback JSON.",
+    "/api/rag/answer en modo offline sin GEMINI_API_KEY."
+  ]
+}

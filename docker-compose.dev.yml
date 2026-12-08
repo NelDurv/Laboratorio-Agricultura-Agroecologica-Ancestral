@@ -1,0 +1,95 @@
+version: '3.8'
+
+services:
+  frontend-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: agricultura-frontend-dev
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/dist
+    environment:
+      - NODE_ENV=development
+      - DISABLE_HMR=false
+      - VITE_API_URL=http://localhost:3001
+    command: npm run dev -- --host 0.0.0.0
+    depends_on:
+      - backend-dev
+    networks:
+      - agricultura-network
+
+  backend-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: agricultura-backend-dev
+    ports:
+      - "3001:3001"
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - ./rag_data:/app/rag_data
+      - ./library:/app/library
+      - ./logs:/app/logs
+    environment:
+      - NODE_ENV=development
+      - PORT=3001
+      - API_PORT=3001
+      - CORS_ORIGIN=http://localhost:3000
+      - CHROMA_URL=http://chromadb:8000
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - LOG_LEVEL=debug
+    depends_on:
+      chromadb:
+        condition: service_healthy
+    command: npm run api:dev
+    networks:
+      - agricultura-network
+
+  chromadb:
+    image: chromadb/chroma:0.5.5
+    container_name: agricultura-chromadb-dev
+    ports:
+      # Solo loopback: el backend-dev lo alcanza por la red de Docker.
+      - "127.0.0.1:8000:8000"
+    environment:
+      - ALLOW_RESET=TRUE
+      - ANONYMIZED_TELEMETRY=FALSE
+    volumes:
+      - ./chroma_data:/chroma/chroma
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/heartbeat"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - agricultura-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: agricultura-redis-dev
+    ports:
+      # Solo loopback: Redis de desarrollo no debe escuchar en la LAN.
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - ./redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    networks:
+      - agricultura-network
+
+networks:
+  agricultura-network:
+    driver: bridge
+
+volumes:
+  chroma_data:
+  redis_data:

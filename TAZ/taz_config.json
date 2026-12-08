@@ -1,0 +1,416 @@
+{
+  "version": "2.6.7",
+  "tipo": "base",
+  "fecha_creacion": "2026-07-19",
+  "ultima_actualizacion": "2026-12-08",
+  "proyectos_absorbidos": 1,
+  "stats": {
+    "patrones": 25,
+    "bugs_registrados": 60,
+    "bugs_resueltos": 60,
+    "lecciones": 27,
+    "decisiones_documentadas": 30
+  },
+  "estructura": {
+    "version_schema": "1.0",
+    "archivos_requeridos": [
+      "TAZ.md",
+      "patrones.md",
+      "bugs.md",
+      "arquitectura.md",
+      "lecciones.md"
+    ],
+    "archivos_opcionales": [
+      "README.md",
+      "taz_config.json"
+    ],
+    "carpetas": [
+      "proyectos/",
+      "indices/"
+    ]
+  },
+  "confianza": {
+    "escala": "0.0 - 1.0",
+    "golden_threshold": 0.9,
+    "alta_threshold": 0.7,
+    "media_threshold": 0.4
+  },
+  "changelog": [
+    {
+      "version": "2.6.7",
+      "fecha": "2026-12-08",
+      "cambios": [
+        "F6: rag:library bloqueado salvo ALLOW_LIBRARY_INDEXER=1; cada parte __pN embebe embeddingText + parte y los 1.050 duplicados de embedding bajan a 0",
+        "rag:verify compara ahora IDs, textos y metadatos; rag:reconcile refresca los metadatos sin reembeber (4.902 desfasados a 0, 0 reembebidos)",
+        "Metadatos con fuente real en server/rag/stored-metadata.ts: updated_at en 113 chunks y author en 57; license y mediaType no se anaden porque 0 fuentes los traen",
+        "Benchmark: ES 0.861 (gate 0.811 cumplido) y EN 0.667 (gate 0.676 no cumplido); medido igual con vectors-pre-f6.json y vectors-pre-f5.json, asi que no es regresion de F6 y no hay rollback",
+        "Indice 5.089/5.089 consistente, test:data 74/74, suite 323/323, lint:types limpio, catalog:check sin cambios y /api/rag/status con 5.089 vectores",
+        "Bug 60, patron P-025, leccion 27 y decision D-030"
+      ],
+      "tipo": "datos"
+    },
+    {
+      "version": "2.6.6",
+      "fecha": "2026-12-05",
+      "cambios": [
+        "F5: 73 items del catalogo con id, contentHash SHA-256 del cuerpo, updated_at y version; 13 .md recuperan identidad y glosario-completo se sintetiza desde su canonico",
+        "Las 4 discrepancias de tipo se resuelven con type real + role home-view; los 3 titulos divergentes se alinean con el catalogo",
+        "scripts/sync-catalog.ts reconstruye index.json desde frontmatter y datasets (catalog:sync / catalog:check); export-glossary-markdown y sync-library-fulltext dejan de escribir el indice",
+        "El test de catalogo recalcula el hash y compara el frontmatter; test:data 66/66, suite 322/322, lint:types limpio, graph:integrity 0 rotas y API con 73 items",
+        "Bug 59, patron P-024, leccion 26 y decision D-029"
+      ],
+      "tipo": "datos"
+    },
+    {
+      "version": "2.6.5",
+      "fecha": "2026-12-04",
+      "cambios": [
+        "community:dedupe colapsa 351 duplicados exactos y enlaza 115 variantes en 81 grupos: 2.934 a 2.468 preguntas canónicas",
+        "Migración del grafo: 4.317 a 3.851 nodos y 33.737 a 29.916 relaciones; absorbe etiquetas y aristas de los nodos retirados y reasigna las entrantes",
+        "El nodo canónico indexa la respuesta canónica más las variantes; comunidad-qa.json expone variants para la UI",
+        "Comunidades 14 a 9 (modularidad 0.5738) y 1 huérfano residual; RAG de 5.551 a 5.089 chunks (84 reembebidos, 468 retirados y 15 reembebidos por el manual actualizado) y MRR 0.861",
+        "Test de datos comunidad-qa (66/66) y suite completa 314/314; bug 58, lección 25 y decisión D-028"
+      ],
+      "tipo": "datos"
+    },
+    {
+      "version": "2.6.4",
+      "fecha": "2026-12-04",
+      "cambios": [
+        "graph:clean retira 121 auto-relaciones y 474 pares (id, type) duplicados de knowledge-nodes.json sin regenerar: 34.332 a 33.737 relaciones",
+        "Segunda pasada idempotente con 0 cambios; conserva la mayor strength cuando hay copias",
+        "Comunidades recalculadas: 80 a 14, modularidad 0.5737 y 0/4.317 nodos sin communityLabel",
+        "graph:communities admite --dry-run y --file; agrupa miembros una sola vez en vez de O(n2)",
+        "Tests de datos contra auto-relaciones y duplicados (test:data 58/58); bug 57, leccion 24 y decision D-027"
+      ],
+      "tipo": "datos"
+    },
+    {
+      "version": "2.6.3",
+      "fecha": "2026-12-04",
+      "cambios": [
+        "F4: el grafo publico elimina 14 auto-aristas nacidas de etiquetas repetidas con distinta capitalizacion; 16.706 a 16.729 aristas",
+        "strength obligatorio en KnowledgeRelationship: 1 en relaciones curadas y Jaccard completo de etiquetas en inferidas (16.729/16.729 en rango)",
+        "entriesToNodes deduplica nodos por id; 1.467/1.467 ids unicos",
+        "Tests de invariantes en graph-build.test.ts y sobre el artefacto en graph-integrity.data.test.ts; test:data 56/56",
+        "Bug 56, patron P-022, leccion 23 y decision D-026; pendiente limpiar knowledge-nodes.json (121 auto-relaciones, 484 duplicadas)"
+      ],
+      "tipo": "datos"
+    },
+    {
+      "version": "2.6.2",
+      "fecha": "2026-12-03",
+      "cambios": [
+        "library:fulltext deriva fullText de los .md: 10 documentos y 5 manuales dejan de ser invisibles al RAG",
+        "El chunker indexa manuales con cuerpo y omite portadas; 5.521 a 5.551 vectores",
+        "rag:reconcile reconcilia el indice sin reindexado completo; rag:verify confirma 0 faltantes y 0 obsoletos",
+        "test de catalogo: documento o manual con cuerpo real exige fullText (test:data 51/51)",
+        "Decision D-025 y leccion 22; MRR 0.830 sin regresion"
+      ],
+      "tipo": "datos"
+    },
+    {
+      "version": "2.6.1",
+      "fecha": "2026-12-03",
+      "cambios": [
+        "Auditoria del indice RAG: 5.521 chunks canonicos frente a 5.511 vectores; 5 entradas obsoletas retiradas y 46 fragmentos reembebidos (faltantes o con texto cambiado)",
+        "Grafo publico regenerado: 1.463 nodos; el manual del proceso aparece como nodo tipo manual",
+        "Leccion 21: el indice vectorial se desfasa en silencio; comparar IDs y textos contra chunkAllContent()",
+        "test:data 50/50 y test:rag MRR 0.830 (mejor 0.855), sin regresion frente a la linea base 0.811"
+      ],
+      "tipo": "datos"
+    },
+    {
+      "version": "2.6.0",
+      "fecha": "2026-12-02",
+      "cambios": [
+        "Proceso de carga de conocimiento documentado en docs/knowledge-architecture/04-proceso-carga-conocimiento.md: 11 etapas (0-10), mapa de almacenes, formatos por tipo y puertas de verificacion",
+        "Regla operativa: Terra solo ve lo que esta en index.json, knowledge-nodes.json o los vectores; un .md sin registrar es invisible para el RAG",
+        "Tres errores caros advertidos: editar derivados a mano, regenerar nodos con unify-knowledge-nodes.ts y reindexar sin copia de vectors.json",
+        "Decision D-024 registrada en decisiones.md",
+        "Manual publicado en library/content/manuals/proceso-carga-conocimiento.md, registrado en index.json con fullText y 19 chunks vectorizados; visible en /api/rag/search y citado por /api/knowledge/ask"
+      ],
+      "tipo": "documentacion"
+    },
+    {
+      "version": "2.5.0",
+      "fecha": "2026-12-01",
+      "cambios": [
+        "F2 glosario: canonico colapsado de 1.512 a 1.383 filas (116 grupos, 0 duplicados); glosario-completo.json pasa a export derivado",
+        "Divergencias editoriales de 6 terminos exportadas completas para revision humana",
+        "knowledge-nodes.json deduplicado por id a 1.383 nodos de glosario conservando relaciones: 4.317 nodos, 0 huerfanos",
+        "F2.5 resuelto: los 6 .md se regeneran desde el canonico (1.562 a 1.383 encabezados) conservando las 50 ricas; 179 filas retiradas respaldadas en docs/knowledge-architecture/archive/glosario-md-2026-12-01.json"
+      ]
+    },
+    {
+      "version": "2.4.1",
+      "fecha": "2026-12-01",
+      "cambios": [
+        "Buscador del header: /api/search/unified implementado sobre el KnowledgeEngine con mapper puro (scores normalizados, dedupe por titulo, filtro de ruido y de confianza RAG)",
+        "Bug 55: un score NaN del engine anulaba Math.max y dejaba a cero todos los porcentajes; el dropdown se vaciaba (p. ej. q=ORP). Se ignoran scores no finitos al calcular el maximo",
+        "El glosario de /recursos recibe el termino del buscador sin dejar la seccion vacia cuando no esta en la lista curada"
+      ]
+    },
+    {
+      "version": "2.4.0",
+      "fecha": "2026-11-29",
+      "cambios": [
+        "Revision de relevancia del RAG por idioma: corpus 100% espanol, modelo denso bge-base-en-v1.5 (768d) y BM25 espanol en la fusion",
+        "Bug 50: el golden del RAG apuntaba a un corpus legacy (1/100 ids existentes) y fijaba all-MiniLM-L6-v2 384d contra vectores de 768d -> benchmark nuevo de 40 consultas verificadas",
+        "Bug 51: applyBoosting multiplicativo hundia el MRR de 0.855 a 0.155 -> eliminado; hibrido 0.5 denso + 0.5 BM25",
+        "Bug 52: orden por RRF y score ponderado desalineados (30% antes que 53%) -> orden y score salen de la misma fusion",
+        "Bug 53: preguntas duplicadas de comunidad ocupaban el top-K -> dedupe por titulo normalizado (MRR 0.830, Hit@10 97.5%)",
+        "Espanol: MRR 0.855 denso -> 0.830 hibrido con dedupe; 'bocashi paso a paso' devuelve primero el protocolo de Bokashi (0.50) y el curso (0.46)",
+        "Ingles: el denso acierta (MRR 0.619) pero el BM25 espanol solo aporta cognados y lo baja a 0.486; con peso adaptativo 0.8/0.2 vuelve a 0.696",
+        "Benchmark en ingles scripts/fixtures/rag-benchmark-en.json (24 consultas); el default de test:rag sigue siendo el espanol",
+        "Tests: 247 (41 archivos); rag-hybrid con tokenizacion espanola, BM25, erratas, RRF, dedupe y filtros",
+        "Verificado: tsc limpio, 247/247 tests, build 200.27 KB gzip; API real en fallback JSON (Chroma no disponible)",
+        "Patrones 19 (fusion denso+BM25 con criterio unico), 20 (medir antes de cambiar el modelo) y 21 (peso segun idioma); decisiones D-019, D-020 y D-021"
+      ],
+      "tipo": "rag-relevancia"
+    },
+    {
+      "version": "2.3.0",
+      "fecha": "2026-11-22",
+      "cambios": [
+        "Revision con consola del navegador: 404, logo/favicon, navbar, deep links, a11y y relevancia del asistente",
+        "404: NotFoundSection con h1, Route path=* y resolveRouteMeta() con titulo 'Pagina no encontrada'",
+        "Logo/favicon generados con sharp desde inca.png (public/Inca.png 256x256 y favicon.png 64x64); titulo/description de index.html corregidos",
+        "Navbar responsive: nav en lg, menu hamburguesa accesible, buscador como Link y 'Abrir asistente' conectado a toggleChat",
+        "Deep links: /biblioteca/:docId abre el modal y sincroniza la URL; /campus/:courseId redirige a /academia/:courseId",
+        "Bug 40: /academia/:id reventaba porque los metadatos no traen modules -> GET /api/knowledge/courses con catalogo normalizado y getAcademiaCourses()",
+        "Bug 41: c4-c32 solo traen questions/practicalTests -> se convierten en modulos; 41/41 cursos con lecciones",
+        "Bug 43: busqueda del grafo palabra a palabra con distancia <=1 y stopwords paso/pasos/favor; 'bocashi' encuentra Bokashi",
+        "Bug 44: reranker conserva el ranking cuando el spread de scores es < 0.01 (la pipeline devolvia 1.0 y el logit real era negativo)",
+        "A11y: un h1 por vista, role=switch en Ahorro de Datos, aria-label en flechas/buscadores y targets >= 24 px",
+        "Comunidad: cleanQaText() elimina ** de las tarjetas y el contador muestra 'Cargando...' en vez de 0",
+        "Tests: 221 -> 238 (40 archivos); graph-search, route-meta, course-catalog y el guard del reranker",
+        "Verificado en navegador: 0 errores de consola, sin overflow a 1000 px, hamburguesa con 6 enlaces, 404 con navbar/footer, modal de biblioteca y aula de suelo-vivo con 4 modulos",
+        "Verificado: tsc limpio, 238/238 tests, eslint 0 errores (313 avisos) y build 200,27 KB gzip",
+        "Patrones 17 (normalizar en el servidor) y 18 (fuzzy por palabra); decisiones D-016 a D-018",
+        "Deuda abierta: relevancia del RAG del servidor con bge-base-en (ingles) sin reindexar; /api/rag/answer en modo offline sin GEMINI_API_KEY"
+      ],
+      "tipo": "revision-navegador"
+    },
+    {
+      "version": "2.2.0",
+      "fecha": "2026-11-19",
+      "cambios": [
+        "Etapa 6 de remediacion P1-P4 aplicada: calidad verificable y robustez",
+        "Q-18: ErrorBoundary exterior para proveedores y boundary por ruta con resetKey en App.tsx",
+        "N-29/Q-17: MessageQueue enqueue recibe AbortSignal, cancelPending aborta la tarea en curso; contadores en useRef y 'layer-<id>' sin contador de modulo",
+        "Q-13: feedbackStats en estado y recalculado solo al enviar feedback",
+        "Q-12/Q-14: tests de messageQueue, memoryManager y storage.setDebounced (fake timers)",
+        "H-06/F-02: UIContext con readRaw/writeRaw/readFlag sin window y toggle de layout con aria-pressed",
+        "N-33/N-28: respuesta con fallback {stage,reason} y evento engine:fallback; appBridge ya devuelve null sin window",
+        "N-30/N-31/N-32: umbral de huerfanos < 2 %, TAZ valida version/archivos/decisiones y golden-mapping vive en shared/",
+        "Q-09/N-57: eslint con needs: [test]; chroma_data y redis_data como volumenes con nombre y sin ./logs",
+        "N-48: shared/louvain.ts con suma de grados por comunidad, agregacion multinivel y modularidad real; bug 39 y lecciones 17-18",
+        "Tests: 186 -> 221 (37 archivos); core-runtime, louvain, ui-ssr, app-boundary y response-composer",
+        "Verificado: lint 0 errores (308 avisos), 221/221 tests, test:data 24/24, cobertura sobre umbral (31,98 % stmts) y build 199,14 KB gzip",
+        "Auditoria: 119 entradas -> 109 cerradas, 2 parciales, 6 vigentes, 2 no verificables",
+        "Patrones 15 (cancelacion real) y 16 (Louvain multinivel) y decision D-015 (volumenes con nombre)"
+      ],
+      "tipo": "remediacion"
+    },
+    {
+      "version": "2.1.0",
+      "fecha": "2026-11-18",
+      "cambios": [
+        "Etapa 5 de remediacion P1-P4 aplicada: deuda residual P1/P3/P4",
+        "B-05: server/rag/telemetry.ts (rag_chroma_fallback_total{reason} y rag_chroma_available) y activateFallback() en chroma-client; query/add/count degradan a JSON sin 500",
+        "N-39: getLibraryData() memoizado y clearLibraryCache(); el indice ya no se lee al importar y los tres flujos de reindex invalidan la cache",
+        "N-43/N-44: reranker con import dinamico de @xenova/transformers, withTimeout de 15 s y readScore() sin ?? 0",
+        "N-47/D-14: finally en withSpan/traced y cabeceras X-Trace-ID/X-Span-ID solo con EXPOSE_TRACE_HEADERS=true",
+        "N-49/N-50: scripts/graph-serialize.ts elimina _normTags/_categories/_derivedTags y graph-integrity.json usa nombre fijo con generatedAt",
+        "D-12/D-08: LOG_FILE opcional con rotacion por tamano (LOG_MAX_BYTES) y rag-eval con timeout-minutes 60",
+        "F-09/N-10: src/utils/motion.ts, media query prefers-reduced-motion y eliminacion de utilidades CSS duplicadas",
+        "Reconciliados como cerrados N-15, D-07 y D-15 (el codigo ya cumplia)",
+        "Tests: 152 -> 186 (32 archivos); rag-telemetry, rag-reranker, rag-chunker-lazy, graph-serialize, log-rotation, motion, front-hardening y ops-config",
+        "Verificado: lint 0 errores (309 avisos), 186/186 tests, test:data 20/20, cobertura 29,77 % stmts / 31,15 % lines, build 198,75 KB gzip",
+        "Auditoria: 119 entradas -> 93 cerradas, 3 parciales, 21 vigentes, 2 no verificables",
+        "Patron 14 (degradacion observable), bugs 35-38, leccion 16 (fallback silencioso) y decision D-014 (logs opt-in con rotacion)"
+      ],
+      "tipo": "remediacion"
+    },
+    {
+      "version": "2.0.0",
+      "fecha": "2026-11-18",
+      "cambios": [
+        "Etapa 4 de remediacion P1-P4 aplicada: RAG, SEO y operacion",
+        "N-37/N-38: server/rag/timeout.ts con withTimeout/TimeoutError; Gemini con config.abortSignal (20 s) y Chroma con 8 s por operacion",
+        "N-40/N-41/N-42: server/rag/text.ts con slugifyId (slug + SHA-1 de 8 hex) y chunkText compartido; chunker y library-indexer usan una sola implementacion",
+        "N-45: histogramas Prometheus reales (_bucket acumulados, +Inf, _sum, _count, un TYPE por metrica, sin timestamps, reset/registerBuckets)",
+        "N-46: tracing con AsyncLocalStorage (getCurrentSpan, runWithSpan), spans hijos automaticos y endSpan idempotente",
+        "N-61/N-62/N-63: og:image 1200x630 (public/og-default.jpg), JSON-LD unico (Organization/WebSite estaticos, BreadcrumbList/WebPage por ruta) y Twitter Cards con name",
+        "D-04/D-05/D-06: permissions contents:read, packages:write solo en docker, concurrency por workflow+ref, trigger tags v* y docker/deploy solo en main o tags",
+        "Tests: 110 -> 152 (24 archivos); rag-timeout, rag-text, observability, seo-jsonld y ci-hardening",
+        "Verificado: lint 0 errores (305 avisos), 152/152 tests, test:data 20/20, cobertura 29,70 % stmts / 31,09 % lines, build 198,69 KB gzip",
+        "Auditoria: 119 entradas -> 65 cerradas, 3 parciales, 49 vigentes, 2 no verificables",
+        "Patrones 12 (timeouts con AbortController) y 13 (JSON-LD estatico + dinamico por ruta); bugs 32-34; leccion 15 (histograma sin _bucket)"
+      ],
+      "tipo": "remediacion"
+    },
+    {
+      "version": "1.9.0",
+      "fecha": "2026-11-17",
+      "cambios": [
+        "Etapa 3 de remediacion P1-P4 aplicada: calidad y motor",
+        "Q-03/Q-04: ESLint ejecutable (lint:types + lint:eslint), jsx-a11y como warn en .tsx y job eslint en CI; 0 errores",
+        "Q-06/Q-07/Q-08: umbrales de cobertura (29/18/23/30) con job coverage, test:data por patron (*.data.test.ts) y job test-data",
+        "N-22: playwright.config.ts con webServer en array (API 3001 + front 3000) y CI sin sleeps ni arranques manuales",
+        "N-23/N-24: topics sin duplicados y cache de respuesta que guarda/restaura el intent con el status correcto",
+        "N-25/N-26/N-27: buildEdges con relacion shared-tag y ventana acotada; library.service con cache positiva, negativa y dedupe en vuelo",
+        "Q-15/Q-16: clarificationFlow.ts como fuente unica (max 3 preguntas) y trimMessages con tope de 60 mensajes conservando la bienvenida",
+        "Tests: 84 -> 110 (19 archivos); graph-build, clarification-flow, messages, goal-processor, library-service y brain-context",
+        "Verificado: lint:types limpio, eslint 0 errores (304 avisos, tope 400), 110/110 tests, test:data 20/20, cobertura sobre umbral y build 198,82 KB gzip",
+        "Patron 11 (cache de red), bug 31 (cache mentia sobre intent) y leccion 14 (la cobertura es un trinquete)"
+      ],
+      "tipo": "remediacion"
+    },
+    {
+      "version": "1.8.0",
+      "fecha": "2026-11-17",
+      "cambios": [
+        "Etapa 2 de remediacion P1-P4 aplicada: front end y accesibilidad",
+        "N-01/N-02/N-09/N-11: tema unico en UIContext (clase dark-mode, clave agricultura-antigua-a11y, migracion de darkMode); dropdown duplicado retirado de Navbar y un solo AccessibilityToolbar en Layout",
+        "F-10/N-18/N-19: ErrorBoundary en capas y chat de ambos layouts, sin error.message y con resetKey",
+        "F-04/H-01/H-04/N-08: ARIA en Sidebar, ConversationPanel y toolbar (aria-label, aria-current, aria-expanded, aria-pressed, role=log)",
+        "F-05/N-17: overlays moviles con <dialog> nativo (Modal) y focus trap; useMediaQuery para montarlos solo cuando tocan",
+        "F-08/F-11/F-06/N-06: h-dvh, footer legible fuera del scroll y aria-label en botones flotantes",
+        "N-14/N-13/N-12/N-20: ResourceLayer con useResourceData (useState, loading/error, reintento) y sin arrays de modulo",
+        "N-07/F-03: appBridge.ts con registro y cleanup del abridor de recursos; navegacion por setNavigator del contexto",
+        "Tests: 74 -> 84 (ui-a11y.test.tsx y resource-layer.test.tsx)",
+        "Verificado: lint, 84/84 tests, build 198,35 KB gzip, smoke en navegador con una sola clave de storage y sin errores de UI"
+      ],
+      "tipo": "remediacion"
+    },
+    {
+      "version": "1.7.0",
+      "fecha": "2026-11-17",
+      "cambios": [
+        "Etapa 1 de remediacion P1-P4 aplicada: bloqueantes de release cerrados",
+        "N-36: planResume puro + 7 tests; reindex-batched ya no cuenta dos veces el progreso",
+        "N-35: cosineSimilarity valida dimensiones y generateEmbedding lanza en vez de avisar; 6 tests",
+        "N-55/N-56: Chroma y Redis sin ports, ALLOW_RESET=FALSE, REDIS_PASSWORD obligatoria",
+        "N-58/N-59: CSP en Nginx (solo en / y assets) y cabeceras repetidas para no romper herencia",
+        "D-13/D-11: /api/metrics exige x-api-key en produccion; shutdown con server.close y timeout de 10 s",
+        "N-64/N-68/N-69: dominio unico SITE_URL, sitemap.xml generado en postbuild y robots.txt corregido",
+        "N-21/N-70/N-54: Swagger generado desde API_ENDPOINTS, compose sin version y sin CORS_ORIGIN duplicado",
+        "Tests: 53 -> 74 (reindex-progress, similarity, site-config, swagger-manifest)",
+        "Verificado: lint, 74/74 tests, build 196,59 KB gzip, /api/status=20 endpoints, /api/docs=200, metrics 401/200"
+      ],
+      "tipo": "remediacion"
+    },
+    {
+      "version": "1.6.0",
+      "fecha": "2026-11-17",
+      "cambios": [
+        "Revision de estado de los 6 documentos de auditoria (P0-P4 + consolidado v2) contra el codigo actual -> docs/audit/REVISION-P1-P4-2026-11-17.md",
+        "P0 confirmado como cerrado (25/25) segun P0-VERIFICACION-2026-11-15.md secciones 7-8",
+        "P1-P4: 118 entradas revisadas -> 12 cerradas, 9 parciales, 95 vigentes, 2 no verificables",
+        "Cerrados desde la auditoria: F-16 (build), G-03/G-05 (768d y 5.492 vectores), N-51/N-52/N-53 (Docker y env), N-60/D-10 (trust proxy), N-65 (imports prerender), N-67 (agrovoc), D-01/D-03 (CI)",
+        "Bloqueantes reales restantes: N-55/N-56 (Chroma y Redis expuestos), N-58 (Nginx sin CSP), N-36 (reindex corrompe progreso)",
+        "Esfuerzo pendiente recalculado: ~64 h (antes ~71 h para P1-P4)",
+        "Correcciones al consolidado v2: P0 obsoleto en seccion 3, Dockerfiles ya existen, N-67 cerrado, conteo real de vectores 5.492"
+      ],
+      "tipo": "auditoria"
+    },
+    {
+      "version": "1.5.0",
+      "fecha": "2026-11-15",
+      "cambios": [
+        "Bloques B y C del plan de remediacion aplicados y verificados en ejecucion",
+        "N-02: golden-dataset.test.ts reescrito (100 queries, ids gold-NNN, familias compatibles) y App.test.tsx corregido -> 53 tests en verde (7 archivos)",
+        "N-03: agrovocRouter montado en /api/agrovoc y manifiesto de /api/status reescrito con los 19 endpoints reales",
+        "Bloque B: rate limiting real (429 + Retry-After), Zod con max() en /learn, /community-question y /answer, body >100 KB -> 413, cache por mtime del export, contencion path.relative en /document/:id",
+        "Bloque C: gate de calidad RAG con umbrales por env, ci.yml con docker en needs de deploy-staging/notify, CSP sin unsafe-* en produccion, manualChunks + target es2022 (403 KB -> 196 KB gzip)",
+        "Bug 19: Dockerfile.backend ejecutaba server/index.js inexistente -> tsx en dependencies y CMD con server/index.ts",
+        "Bug 20: bundle inicial de 403 KB gzip por Chakra UI no usado -> retirado; framer-motion -> motion/react",
+        "Bug 21: mojibake al editar fuentes desde PowerShell (cp1252 sin BOM) -> 93 lineas corruptas, restauradas con git checkout",
+        "Bug 22: scripts/prerender.ts importaba Chakra/styled-components sin usarlos -> lint roto al podar node_modules; imports muertos eliminados",
+        "npm audit: 33 vulnerabilidades (3 critical) -> 8 (0 critical) con audit fix y vitest 4.1.12; quedan @xenova/transformers (solo fix por downgrade) y swagger-jsdoc (dev)",
+        "Leccion 12: PowerShell 5.1 no es un editor de UTF-8 (usar la herramienta de edicion o [IO.File]::WriteAllText)",
+        "Decision D-009: middleware de seguridad centralizado (auth, rate-limit, Zod) en server/middleware/",
+        "Pendiente: test:ragas requiere descargar el modelo de embeddings"
+      ],
+      "tipo": "seguridad"
+    },
+    {
+      "version": "1.4.0",
+      "fecha": "2026-11-15",
+      "cambios": [
+        "Verificacion del informe P0-SECURITY-REVIEW: 16 hallazgos confirmados, 5 nuevos (docs/audit/P0-VERIFICACION-2026-11-15.md)",
+        "Bug 14: bypass de auth en /reindex y /learn (requireApiKey no exportado) -> middleware en server/middleware/auth.ts + test de regresion",
+        "Bug 15: require() en ESM en getEngine() -> /api/knowledge/status y /search devolvian 500",
+        "Bug 16: /learn borraba el historico si auto-learned.json no parseaba (catch vacio)",
+        "Bug 17: scryptSync en hot path -> clave derivada cacheada",
+        "Bug 18: falta trust proxy -> rate limits compartian bucket detras de nginx",
+        "Fail-fast en produccion para DATA_ENCRYPTION_KEY y GEMINI_API_KEY",
+        "Eliminado log a ruta absoluta de Windows en /api/knowledge/ask (usar logger Pino)",
+        "Leccion 11: catch vacio alrededor de JSON.parse destruye datos",
+        "Pendiente: golden-dataset.test.ts desactualizado (4 tests en rojo), endpoints de /api/status no montados, bundle 403 KB gzip"
+      ],
+      "tipo": "seguridad"
+    },
+    {
+      "version": "1.3.0",
+      "fecha": "2026-07-31",
+      "cambios": [
+        "Tema visual v2.6: 7 fondos bg-scientific-* + paletas @theme (steel, jade, cabernet, eco, ocra, lila) con luces cristalinas (:is() compartido)",
+        "Formulario nueva pregunta en Comunidad: POST /api/knowledge/community-question + QuestionForm",
+        "Persistencia de preguntas en rag_data/user-questions.json (sin BOM en Windows)",
+        "Heroes a plena visibilidad (imagen sin opacidad + overlay transparente) en 7 paginas",
+        "Bug: imagen hero Campus con 404 -> reemplazada por centro educativo antiguo (HTTP 200)",
+        "Patron 8: fondos tematicos cientificos con @theme + :is() — Alta 0.85",
+        "Patron 9: verificar HTTP 200 de imagenes externas antes de usarlas — Golden 0.90",
+        "Leccion 10: URL de imagen vista puede devolver 404 despues",
+        "README e INFORME_TECNICO actualizados a v2.6.0",
+        "Commits fcac70b y 22fb621 pusheados a origin/feature/knowledge-os"
+      ],
+      "tipo": "rediseno-visual"
+    },
+    {
+      "version": "1.2.0",
+      "fecha": "2026-07-28",
+      "cambios": [
+        "Bug 12: regex raw string \\\\n no coincide — documentado",
+        "Bug 13: UnicodeEncodeError en PowerShell con Python — documentado",
+        "Patron 6: PYTHONIOENCODING para Unicode en Windows — Golden 0.95",
+        "Patron 7: regex raw string \\\\n vs \\n en Python — Golden 1.0",
+        "Leccion 8: PYTHONIOENCODING para Unicode en Windows PowerShell",
+        "Leccion 9: \\\\n vs \\n en raw strings de regex Python",
+        "Extraccion completa: Documentos A y B generados desde CONOCIMIENTO_COMPLETO.md",
+        "Output: agricultural_knowledge/docs/ (11KB + 6.7KB)"
+      ],
+      "tipo": "extraccion"
+    },
+    {
+      "version": "1.1.0",
+      "fecha": "2026-07-19",
+      "cambios": [
+        "Estructura inicial TAZ: manifiesto, 5 patrones, 11 bugs, 6 decisiones, 6 lecciones, proyecto Agricultura Antigua absorbido"
+      ],
+      "tipo": "creacion"
+    },
+    {
+      "version": "1.1.0",
+      "fecha": "2026-07-19",
+      "cambios": [
+        "Activación TAZ: TAZ.md creado, AGENTS.md integrado con referencias TAZ, taz_config.json actualizado"
+      ],
+      "tipo": "activacion"
+    },
+    {
+      "version": "1.0.0",
+      "fecha": "2026-07-21",
+      "cambios": [
+        "Glosario 1512/1512 enriquecido completado: merge de retry+full → glosario-enriquecido-completo.json",
+        "Lección 7 agregada: normalización de IDs debe ser idéntica entre scripts",
+        "Limpieza de checkpoints y archivos intermedios",
+        "DeepSeek API desactivada al finalizar sesión"
+      ],
+      "tipo": "enriquecimiento"
+    }
+  ]
+}

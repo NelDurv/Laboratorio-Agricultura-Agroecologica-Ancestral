@@ -1,0 +1,802 @@
+[
+  {
+    "id": "gold-001",
+    "query": "¿Qué es la agricultura agroecológica?",
+    "expected_type": "glosario",
+    "expected_tags": ["agroecología", "definición"],
+    "relevant_ids": ["glosario-agroecologia", "kn__agroecologia"],
+    "keywords": ["agroecológica", "agroecología", "definición", "qué es"]
+  },
+  {
+    "id": "gold-002",
+    "query": "¿Cómo preparar biofertilizante bocashi?",
+    "expected_type": "receta",
+    "expected_tags": ["biofertilizante", "bocashi", "preparación"],
+    "relevant_ids": ["rec__bocashi", "kn__biofertilizante-bocashi"],
+    "keywords": ["biofertilizante", "bocashi", "preparar", "preparación"]
+  },
+  {
+    "id": "gold-003",
+    "query": "Principios de la agroecología según Altieri",
+    "expected_type": "glosario",
+    "expected_tags": ["principios", "altieri", "agroecología"],
+    "relevant_ids": ["glosario-principios-agroecologicos", "kn__principios-agroecologicos-altieri"],
+    "keywords": ["principios", "altieri", "agroecología"]
+  },
+  {
+    "id": "gold-004",
+    "query": "Manejo integrado de plagas en cultivos de maíz",
+    "expected_type": "comunidad",
+    "expected_tags": ["plagas", "maíz", "manejo integrado"],
+    "relevant_ids": ["kn__manejo-integrado-plagas-maiz", "course32__manejo-plagas"],
+    "keywords": ["manejo", "integrado", "plagas", "maíz", "maiz"]
+  },
+  {
+    "id": "gold-005",
+    "query": "¿Qué es la rotación de cultivos y sus beneficios?",
+    "expected_type": "glosario",
+    "expected_tags": ["rotación", "cultivos", "beneficios"],
+    "relevant_ids": ["glosario-rotacion-cultivos", "kn__rotacion-cultivos"],
+    "keywords": ["rotación", "rotacion", "cultivos", "beneficios"]
+  },
+  {
+    "id": "gold-006",
+    "query": "Cómo hacer compostaje vermicompost",
+    "expected_type": "receta",
+    "expected_tags": ["compostaje", "vermicompost", "lombrices"],
+    "relevant_ids": ["rec__vermicompost", "kn__vermicompostaje"],
+    "keywords": ["compostaje", "vermicompost", "lombrices", "hacer"]
+  },
+  {
+    "id": "gold-007",
+    "query": "Diferencia entre agricultura orgánica y agroecológica",
+    "expected_type": "glosario",
+    "expected_tags": ["orgánica", "agroecológica", "diferencia"],
+    "relevant_ids": ["glosario-agricultura-organica", "glosario-agroecologia", "kn__diferencia-organico-agroecologico"],
+    "keywords": ["diferencia", "orgánica", "organica", "agroecológica", "agroecologica"]
+  },
+  {
+    "id": "gold-008",
+    "query": "Curso de biofábrica: módulo de microorganismos de montaña",
+    "expected_type": "course32",
+    "expected_tags": ["biofábrica", "microorganismos", "montaña"],
+    "relevant_ids": ["course32__biofabrica-microorganismos-montana"],
+    "keywords": ["biofábrica", "biofabrica", "microorganismos", "montaña", "montana"]
+  },
+  {
+    "id": "gold-009",
+    "query": "Documento sobre conservación de suelos en la biblioteca",
+    "expected_type": "biblioteca",
+    "expected_tags": ["suelos", "conservación", "erosión"],
+    "relevant_ids": ["bib__conservacion-suelos", "kn__conservacion-suelos"],
+    "keywords": ["conservación", "conservacion", "suelos", "erosión", "erosion", "biblioteca"]
+  },
+  {
+    "id": "gold-010",
+    "query": "Mito: la agroecología no alimenta al mundo",
+    "expected_type": "mito",
+    "expected_tags": ["mito", "alimentación", "rendimiento"],
+    "relevant_ids": ["mito__agroecologia-no-alimenta", "kn__mito-rendimiento-agroecologico"],
+    "keywords": ["mito", "agroecología", "agroecologica", "alimenta", "mundo", "rendimiento"]
+  },
+  {
+    "id": "gold-011",
+    "query": "Pilares de la soberanía alimentaria",
+    "expected_type": "pilar",
+    "expected_tags": ["soberanía", "alimentaria", "pilares"],
+    "relevant_ids": ["pilar__soberania-alimentaria", "kn__pilares-soberania-alimentaria"],
+    "keywords": ["pilares", "soberanía", "soberania", "alimentaria"]
+  },
+  {
+    "id": "gold-012",
+    "query": "Preparación de caldo sulfocálcico para hongos",
+    "expected_type": "receta",
+    "expected_tags": ["caldo sulfocálcico", "hongos", "fungicida"],
+    "relevant_ids": ["rec__caldo-sulfocalcico", "kn__caldo-sulfocalcico"],
+    "keywords": ["caldo", "sulfocálcico", "sulfocalcico", "hongos", "fungicida"]
+  },
+  {
+    "id": "gold-013",
+    "query": "¿Qué son los bioinsumos y para qué sirven?",
+    "expected_type": "glosario",
+    "expected_tags": ["bioinsumos", "definición", "función"],
+    "relevant_ids": ["glosario-bioinsumos", "kn__bioinsumos"],
+    "keywords": ["bioinsumos", "qué son", "sirven", "función", "funcion"]
+  },
+  {
+    "id": "gold-014",
+    "query": "Curso avanzado de nutrición vegetal orgánica",
+    "expected_type": "course32",
+    "expected_tags": ["nutrición", "vegetal", "orgánica"],
+    "relevant_ids": ["course32__nutricion-vegetal-organica"],
+    "keywords": ["nutrición", "nutricion", "vegetal", "orgánica", "organica", "curso"]
+  },
+  {
+    "id": "gold-015",
+    "query": "Experiencia de agricultor: transición a agroecología en café",
+    "expected_type": "comunidad",
+    "expected_tags": ["experiencia", "transición", "café", "caso éxito"],
+    "relevant_ids": ["kn__transicion-cafe-agroecologico", "course32__transicion-cafe"],
+    "keywords": ["experiencia", "agricultor", "transición", "transicion", "agroecología", "agroecologica", "café", "cafe", "caso", "éxito", "exito"]
+  },
+  {
+    "id": "gold-016",
+    "query": "Uso de roca fosfórica en suelos ácidos",
+    "expected_type": "comunidad",
+    "expected_tags": ["roca fosfórica", "suelos ácidos", "fósforo"],
+    "relevant_ids": ["kn__roca-fosforica-suelos-acidos"],
+    "keywords": ["roca", "fosfórica", "fosforica", "suelos", "ácidos", "acidos", "fósforo", "fosforo"]
+  },
+  {
+    "id": "gold-017",
+    "query": "Diseño de sistemas agroforestales para clima tropical",
+    "expected_type": "course32",
+    "expected_tags": ["agroforestería", "tropical", "diseño"],
+    "relevant_ids": ["course32__agroforesteria-tropical"],
+    "keywords": ["diseño", "diseno", "agroforestales", "agroforestería", "agroforesteria", "tropical", "clima"]
+  },
+  {
+    "id": "gold-018",
+    "query": "Guía de identificación de insectos benéficos",
+    "expected_type": "biblioteca",
+    "expected_tags": ["insectos benéficos", "identificación", "control biológico"],
+    "relevant_ids": ["bib__insectos-beneficos", "kn__insectos-beneficos-control-biologico"],
+    "keywords": ["guía", "guia", "identificación", "identificacion", "insectos", "benéficos", "beneficos", "control", "biológico", "biologico"]
+  },
+  {
+    "id": "gold-019",
+    "query": "Manejo de malezas sin herbicidas",
+    "expected_type": "comunidad",
+    "expected_tags": ["malezas", "herbicidas", "manejo mecánico"],
+    "relevant_ids": ["kn__manejo-malezas-sin-herbicidas", "course32__manejo-malezas"],
+    "keywords": ["manejo", "malezas", "herbicidas", "mecánico", "mecanico", "sin"]
+  },
+  {
+    "id": "gold-020",
+    "query": "Indicadores de calidad de suelo en agroecología",
+    "expected_type": "glosario",
+    "expected_tags": ["indicadores", "calidad suelo", "agroecología"],
+    "relevant_ids": ["glosario-indicadores-calidad-suelo", "kn__indicadores-calidad-suelo"],
+    "keywords": ["indicadores", "calidad", "suelo", "agroecología", "agroecologica"]
+  },
+  {
+    "id": "gold-021",
+    "query": "Receta de biofertilizante líquido de estiércol",
+    "expected_type": "receta",
+    "expected_tags": ["biofertilizante líquido", "estiércol", "nitrógeno"],
+    "relevant_ids": ["rec__biofertilizante-liquido-estiercol"],
+    "keywords": ["biofertilizante", "líquido", "liquido", "estiércol", "estiercol", "nitrógeno", "nitrogeno"]
+  },
+  {
+    "id": "gold-022",
+    "query": "Curso de semillas criollas y conservación",
+    "expected_type": "course32",
+    "expected_tags": ["semillas criollas", "conservación", "biodiversidad"],
+    "relevant_ids": ["course32__semillas-criollas"],
+    "keywords": ["semillas", "criollas", "conservación", "conservacion", "biodiversidad", "curso"]
+  },
+  {
+    "id": "gold-023",
+    "query": "Mito: los bioinsumos son más caros que químicos",
+    "expected_type": "mito",
+    "expected_tags": ["mito", "costo", "bioinsumos vs químicos"],
+    "relevant_ids": ["mito__bioinsumos-caros", "kn__mito-costo-bioinsumos"],
+    "keywords": ["mito", "bioinsumos", "caros", "costo", "químicos", "quimicos", "más", "mas"]
+  },
+  {
+    "id": "gold-024",
+    "query": "Pilar: agrobiodiversidad y resiliencia climática",
+    "expected_type": "pilar",
+    "expected_tags": ["agrobiodiversidad", "resiliencia", "climática"],
+    "relevant_ids": ["pilar__agrobiodiversidad-resiliencia"],
+    "keywords": ["pilar", "agrobiodiversidad", "resiliencia", "climática", "climatica"]
+  },
+  {
+    "id": "gold-025",
+    "query": "Documento técnico: manejo de agua de lluvia",
+    "expected_type": "biblioteca",
+    "expected_tags": ["agua de lluvia", "cosecha", "riego"],
+    "relevant_ids": ["bib__cosecha-agua-lluvia", "kn__cosecha-agua-lluvia"],
+    "keywords": ["manejo", "agua", "lluvia", "cosecha", "riego", "documento", "técnico", "tecnico"]
+  },
+  {
+    "id": "gold-026",
+    "query": "Control biológico de gorgojo del maíz",
+    "expected_type": "comunidad",
+    "expected_tags": ["gorgojo", "maíz", "control biológico", "parasitoides"],
+    "relevant_ids": ["kn__control-biologico-gorgojo-maiz"],
+    "keywords": ["control", "biológico", "biologico", "gorgojo", "maíz", "maiz", "parasitoides"]
+  },
+  {
+    "id": "gold-027",
+    "query": "¿Qué es la agricultura sintrópica?",
+    "expected_type": "glosario",
+    "expected_tags": ["sintrópica", "agricultura", "sistemas sucesionales"],
+    "relevant_ids": ["glosario-agricultura-sintropica", "kn__agricultura-sintropica"],
+    "keywords": ["qué es", "agricultura", "sintrópica", "sintropica", "sucesionales"]
+  },
+  {
+    "id": "gold-028",
+    "query": "Preparación de extracto de ortiga como bioestimulante",
+    "expected_type": "receta",
+    "expected_tags": ["ortiga", "bioestimulante", "extracto"],
+    "relevant_ids": ["rec__extracto-ortiga", "kn__extracto-ortiga-bioestimulante"],
+    "keywords": ["preparación", "preparacion", "extracto", "ortiga", "bioestimulante"]
+  },
+  {
+    "id": "gold-029",
+    "query": "Curso: diseño de huertos familiares agroecológicos",
+    "expected_type": "course32",
+    "expected_tags": ["huertos familiares", "diseño", "autoconsumo"],
+    "relevant_ids": ["course32__huerto-familiar-agroecologico"],
+    "keywords": ["diseño", "diseno", "huertos", "familiares", "agroecológicos", "agroecologicos", "autoconsumo", "curso"]
+  },
+  {
+    "id": "gold-030",
+    "query": "Experiencia: recuperación de suelo degradado con cultivos de cobertura",
+    "expected_type": "comunidad",
+    "expected_tags": ["recuperación suelo", "cultivos cobertura", "degradado"],
+    "relevant_ids": ["kn__recuperacion-suelo-cultivos-cobertura"],
+    "keywords": ["experiencia", "recuperación", "recuperacion", "suelo", "degradado", "cultivos", "cobertura"]
+  },
+  {
+    "id": "gold-031",
+    "query": "Manejo agroecólico de la roya del café",
+    "expected_type": "comunidad",
+    "expected_tags": ["roya", "café", "hongo", "manejo"],
+    "relevant_ids": ["kn__roya-cafe-manejo-agroecologico", "course32__roya-cafe"],
+    "keywords": ["manejo", "agroecólico", "agroecologico", "roya", "café", "cafe", "hongo"]
+  },
+  {
+    "id": "gold-032",
+    "query": "Principio de reciprocidad en sistemas agroecológicos",
+    "expected_type": "glosario",
+    "expected_tags": ["reciprocidad", "principio", "sistemas"],
+    "relevant_ids": ["glosario-principio-reciprocidad", "kn__principio-reciprocidad-agroecologico"],
+    "keywords": ["principio", "reciprocidad", "sistemas", "agroecológicos", "agroecologicos"]
+  },
+  {
+    "id": "gold-033",
+    "query": "Biofertilizante sólido: supermagro preparación",
+    "expected_type": "receta",
+    "expected_tags": ["supermagro", "biofertilizante sólido", "preparación"],
+    "relevant_ids": ["rec__supermagro", "kn__supermagro"],
+    "keywords": ["biofertilizante", "sólido", "solido", "supermagro", "preparación", "preparacion"]
+  },
+  {
+    "id": "gold-034",
+    "query": "Curso avanzado: certificación participativa agroecológica",
+    "expected_type": "course32",
+    "expected_tags": ["certificación", "participativa", "agroecológica"],
+    "relevant_ids": ["course32__certificacion-participativa"],
+    "keywords": ["curso", "avanzado", "certificación", "certificacion", "participativa", "agroecológica", "agroecologica"]
+  },
+  {
+    "id": "gold-035",
+    "query": "Documento: agrobiodiversidad en sistemas tradicionales andinos",
+    "expected_type": "biblioteca",
+    "expected_tags": ["agrobiodiversidad", "andinos", "tradicionales"],
+    "relevant_ids": ["bib__agrobiodiversidad-andina", "kn__agrobiodiversidad-sistemas-andinos"],
+    "keywords": ["documento", "agrobiodiversidad", "andinos", "tradicionales", "sistemas"]
+  },
+  {
+    "id": "gold-036",
+    "query": "Mito: la agroecología es solo para pequeños productores",
+    "expected_type": "mito",
+    "expected_tags": ["mito", "escala", "pequeños productores"],
+    "relevant_ids": ["mito__agroecologia-pequenos-productores", "kn__mito-escala-agroecologica"],
+    "keywords": ["mito", "agroecología", "agroecologica", "pequeños", "pequenos", "productores", "escala", "solo"]
+  },
+  {
+    "id": "gold-037",
+    "query": "Pilar: cosmovisión y saberes ancestrales",
+    "expected_type": "pilar",
+    "expected_tags": ["cosmovisión", "ancestrales", "saberes"],
+    "relevant_ids": ["pilar__cosmovision-saberes-ancestrales"],
+    "keywords": ["pilar", "cosmovisión", "cosmovision", "ancestrales", "saberes"]
+  },
+  {
+    "id": "gold-038",
+    "query": "Uso de zeolita en suelos agrícolas",
+    "expected_type": "comunidad",
+    "expected_tags": ["zeolita", "suelos", "retención nutrientes"],
+    "relevant_ids": ["kn__zeolita-suelos-agricolas"],
+    "keywords": ["zeolita", "suelos", "agrícolas", "agricolas", "retención", "retencion", "nutrientes"]
+  },
+  {
+    "id": "gold-039",
+    "query": "Diseño de corredores biológicos en fincas cafetaleras",
+    "expected_type": "course32",
+    "expected_tags": ["corredores biológicos", "café", "biodiversidad"],
+    "relevant_ids": ["course32__corredores-biologicos-cafe"],
+    "keywords": ["diseño", "diseno", "corredores", "biológicos", "biologicos", "fincas", "cafeteras", "café", "cafe", "biodiversidad"]
+  },
+  {
+    "id": "gold-040",
+    "query": "Guía de compostaje termófilo para patógenos",
+    "expected_type": "biblioteca",
+    "expected_tags": ["compostaje termófilo", "patógenos", "temperatura"],
+    "relevant_ids": ["bib__compostaje-termofilo", "kn__compostaje-termofilo-patogenos"],
+    "keywords": ["guía", "guia", "compostaje", "termófilo", "termofilo", "patógenos", "patogenos", "temperatura"]
+  },
+  {
+    "id": "gold-041",
+    "query": "Consorcio maíz-frijol-calabaza: milpa tradicional",
+    "expected_type": "comunidad",
+    "expected_tags": ["milpa", "consorcio", "maíz", "frijol", "calabaza"],
+    "relevant_ids": ["kn__milpa-consorcio-maiz-frijol-calabaza"],
+    "keywords": ["consorcio", "maíz", "maiz", "frijol", "calabaza", "milpa", "tradicional"]
+  },
+  {
+    "id": "gold-042",
+    "query": "¿Qué es la agricultura biodinámica?",
+    "expected_type": "glosario",
+    "expected_tags": ["biodinámica", "agricultura", "preparados"],
+    "relevant_ids": ["glosario-agricultura-biodinamica", "kn__agricultura-biodinamica"],
+    "keywords": ["qué es", "agricultura", "biodinámica", "biodinamica", "preparados"]
+  },
+  {
+    "id": "gold-043",
+    "query": "Preparado 500: cuerno estercolero biodinámico",
+    "expected_type": "receta",
+    "expected_tags": ["preparado 500", "cuerno estercolero", "biodinámico"],
+    "relevant_ids": ["rec__preparado-500", "kn__preparado-500-cueron-estercolero"],
+    "keywords": ["preparado", "500", "cuerno", "estercolero", "biodinámico", "biodinamico"]
+  },
+  {
+    "id": "gold-044",
+    "query": "Curso: agroecología y cambio climático",
+    "expected_type": "course32",
+    "expected_tags": ["cambio climático", "adaptación", "mitigación"],
+    "relevant_ids": ["course32__agroecologia-cambio-climatico"],
+    "keywords": ["curso", "agroecología", "agroecologica", "cambio", "climático", "climatico", "adaptación", "adaptacion", "mitigación", "mitigacion"]
+  },
+  {
+    "id": "gold-045",
+    "query": "Experiencia: mercado campesino y circuitos cortos",
+    "expected_type": "comunidad",
+    "expected_tags": ["mercado campesino", "circuitos cortos", "comercialización"],
+    "relevant_ids": ["kn__mercado-campesino-circuitos-cortos"],
+    "keywords": ["experiencia", "mercado", "campesino", "circuitos", "cortos", "comercialización", "comercializacion"]
+  },
+  {
+    "id": "gold-046",
+    "query": "Indicadores de salud de suelo: lombrices y macrofauna",
+    "expected_type": "glosario",
+    "expected_tags": ["lombrices", "macrofauna", "salud suelo"],
+    "relevant_ids": ["glosario-lombrices-salud-suelo", "kn__lombrices-indicadores-salud-suelo"],
+    "keywords": ["indicadores", "salud", "suelo", "lombrices", "macrofauna"]
+  },
+  {
+    "id": "gold-047",
+    "query": "Manejo de suelos salinos con agroecología",
+    "expected_type": "comunidad",
+    "expected_tags": ["suelos salinos", "salinidad", "agroecología"],
+    "relevant_ids": ["kn__manejo-suelos-salinos-agroecologico"],
+    "keywords": ["manejo", "suelos", "salinos", "salinidad", "agroecología", "agroecologica"]
+  },
+  {
+    "id": "gold-048",
+    "query": "Documento: sistemas agroforestales de cacao",
+    "expected_type": "biblioteca",
+    "expected_tags": ["cacao", "agroforestería", "sombrío"],
+    "relevant_ids": ["bib__agroforesteria-cacao", "kn__sistemas-agroforestales-cacao"],
+    "keywords": ["documento", "sistemas", "agroforestales", "cacao", "agroforestería", "agroforesteria", "sombrío", "sombrio"]
+  },
+  {
+    "id": "gold-049",
+    "query": "Mito: los abonos verdes roban nitrógeno al cultivo",
+    "expected_type": "mito",
+    "expected_tags": ["abonos verdes", "nitrógeno", "mito"],
+    "relevant_ids": ["mito__abonos-verdes-nitrogeno", "kn__mito-abonos-verdes-roban-nitrogeno"],
+    "keywords": ["mito", "abonos", "verdes", "roban", "nitrógeno", "nitrogeno", "cultivo"]
+  },
+  {
+    "id": "gold-050",
+    "query": "Pilar: economía solidaria y comercio justo",
+    "expected_type": "pilar",
+    "expected_tags": ["economía solidaria", "comercio justo", "pilar"],
+    "relevant_ids": ["pilar__economia-solidaria-comercio-justo"],
+    "keywords": ["pilar", "economía", "economia", "solidaria", "comercio", "justo"]
+  },
+  {
+    "id": "gold-051",
+    "query": "¿Cómo medir la conductividad eléctrica del suelo?",
+    "expected_type": "glosario",
+    "expected_tags": ["conductividad eléctrica", "suelo", "salinidad", "medición"],
+    "relevant_ids": ["glosario-conductividad-electrica", "kn__conductividad-electrica-suelo"],
+    "keywords": ["cómo medir", "conductividad", "eléctrica", "electrica", "suelo", "salinidad", "ce"]
+  },
+  {
+    "id": "gold-052",
+    "query": "Preparación de té de compost aerado",
+    "expected_type": "receta",
+    "expected_tags": ["té de compost", "compost aerado", "microorganismos", "aeración"],
+    "relevant_ids": ["rec__te-compost-aerado", "kn__te-compost-aerado"],
+    "keywords": ["preparación", "preparacion", "té", "te", "compost", "aerado", "aeración", "aeracion", "microorganismos"]
+  },
+  {
+    "id": "gold-053",
+    "query": "Manejo de trips en cultivos de cebolla",
+    "expected_type": "comunidad",
+    "expected_tags": ["trips", "cebolla", "allium", "thrips", "manejo integrado"],
+    "relevant_ids": ["kn__manejo-trips-cebolla", "course32__manejo-plagas-allium"],
+    "keywords": ["manejo", "trips", "thrips", "cebolla", "allium", "plaga", "integrado"]
+  },
+  {
+    "id": "gold-054",
+    "query": "Curso: diseño de sistemas de riego por goteo",
+    "expected_type": "course32",
+    "expected_tags": ["riego por goteo", "diseño", "eficiencia hídrica", "automatización"],
+    "relevant_ids": ["course32__riego-goteo-diseno"],
+    "keywords": ["curso", "diseño", "diseno", "riego", "goteo", "eficiencia", "hídrica", "hidrica", "automatización", "automatizacion"]
+  },
+  {
+    "id": "gold-055",
+    "query": "Documento: guía de observación de fauna auxiliar",
+    "expected_type": "biblioteca",
+    "expected_tags": ["fauna auxiliar", "observación", "insectos benéficos", "biodiversidad funcional"],
+    "relevant_ids": ["bib__fauna-auxiliar", "kn__guia-fauna-auxiliar"],
+    "keywords": ["documento", "guía", "guia", "observación", "observacion", "fauna", "auxiliar", "insectos", "benéficos", "beneficos", "biodiversidad"]
+  },
+  {
+    "id": "gold-056",
+    "query": "Mito: la rotación de cultivos reduce el rendimiento",
+    "expected_type": "mito",
+    "expected_tags": ["rotación de cultivos", "rendimiento", "mito", "productividad"],
+    "relevant_ids": ["mito__rotacion-reduce-rendimiento", "kn__mito-rotacion-rendimiento"],
+    "keywords": ["mito", "rotación", "rotacion", "cultivos", "reduce", "rendimiento", "productividad"]
+  },
+  {
+    "id": "gold-057",
+    "query": "Pilar: equidad de género en la agricultura familiar",
+    "expected_type": "pilar",
+    "expected_tags": ["equidad de género", "genero", "mujeres rurales", "agricultura familiar"],
+    "relevant_ids": ["pilar__equidad-genero", "kn__pilar-equidad-genero-agricultura"],
+    "keywords": ["pilar", "equidad", "género", "genero", "mujeres", "rurales", "agricultura", "familiar"]
+  },
+  {
+    "id": "gold-058",
+    "query": "Uso de biochar en suelos ácidos tropicales",
+    "expected_type": "comunidad",
+    "expected_tags": ["biochar", "suelos ácidos", "ácidos", "carbono", "secuestro", "tropical"],
+    "relevant_ids": ["kn__biochar-suelos-acidos", "course32__biochar-mejora-suelos"],
+    "keywords": ["uso", "biochar", "suelos", "ácidos", "acidos", "carbono", "secuestro", "tropical", "mejora"]
+  },
+  {
+    "id": "gold-059",
+    "query": "Diseño de barreras vivas cortaviento",
+    "expected_type": "course32",
+    "expected_tags": ["barreras vivas", "cortaviento", "agroforestería", "protección", "erosión eólica"],
+    "relevant_ids": ["course32__barreras-vivas-cortaviento"],
+    "keywords": ["diseño", "diseno", "barreras", "vivas", "cortaviento", "agroforestería", "agroforesteria", "protección", "proteccion", "erosión", "erosion", "eólica", "eolica"]
+  },
+  {
+    "id": "gold-060",
+    "query": "Guía de elaboración de abonos verdes de invierno",
+    "expected_type": "biblioteca",
+    "expected_tags": ["abonos verdes", "invierno", "cultivos de cobertura", "nitrógeno", "materia orgánica"],
+    "relevant_ids": ["bib__abonos-verdes-invierno", "kn__abonos-verdes-invierno"],
+    "keywords": ["guía", "guia", "elaboración", "elaboracion", "abonos", "verdes", "invierno", "cultivos", "cobertura", "nitrógeno", "nitrogeno", "materia", "orgánica", "organica"]
+  },
+  {
+    "id": "gold-061",
+    "query": "¿Qué es la capacidad de intercambio catiónico (CIC)?",
+    "expected_type": "glosario",
+    "expected_tags": ["CIC", "capacidad intercambio catiónico", "cationes", "suelo", "fertilidad"],
+    "relevant_ids": ["glosario-cic", "kn__capacidad-intercambio-cationico"],
+    "keywords": ["qué es", "capacidad", "intercambio", "catiónico", "cationico", "CIC", "cationes", "suelo", "fertilidad"]
+  },
+  {
+    "id": "gold-062",
+    "query": "Preparado biodinámico 501: sílice de cuerno",
+    "expected_type": "receta",
+    "expected_tags": ["preparado 501", "sílice de cuerno", "cuerno", "biodinámico", "luz", "fotosíntesis"],
+    "relevant_ids": ["rec__preparado-501", "kn__preparado-501-silice-cuerno"],
+    "keywords": ["preparado", "501", "sílice", "silice", "cuerno", "biodinámico", "biodinamico", "luz", "fotosíntesis", "fotosintesis"]
+  },
+  {
+    "id": "gold-063",
+    "query": "Control de nemátodos con mostaza biofumigante",
+    "expected_type": "comunidad",
+    "expected_tags": ["nemátodos", "nematodos", "mostaza", "biofumigación", "biofumigacion", "brasicáceas", "brasicaceas"],
+    "relevant_ids": ["kn__control-nematodos-mostaza", "course32__biofumigacion-nematodos"],
+    "keywords": ["control", "nemátodos", "nematodos", "mostaza", "biofumigación", "biofumigacion", "brasicáceas", "brasicaceas"]
+  },
+  {
+    "id": "gold-064",
+    "query": "Curso: agroecología urbana y periurbana",
+    "expected_type": "course32",
+    "expected_tags": ["agroecología urbana", "urbana", "periurbana", "huertos urbanos", "seguridad alimentaria"],
+    "relevant_ids": ["course32__agroecologia-urbana"],
+    "keywords": ["curso", "agroecología", "agroecologica", "urbana", "periurbana", "huertos", "urbanos", "seguridad", "alimentaria"]
+  },
+  {
+    "id": "gold-065",
+    "query": "Documento: manejo integrado de residuos agrícolares",
+    "expected_type": "biblioteca",
+    "expected_tags": ["residuos agrícolares", "agricolares", "compostaje", "economía circular", "valorización"],
+    "relevant_ids": ["bib__residuos-agricolas", "kn__manejo-residuos-agricolas"],
+    "keywords": ["documento", "manejo", "integrado", "residuos", "agrícolares", "agricolares", "compostaje", "economía", "economia", "circular", "valorización", "valorizacion"]
+  },
+  {
+    "id": "gold-066",
+    "query": "Mito: los fertilizantes orgánicos son siempre mejores que químicos",
+    "expected_type": "mito",
+    "expected_tags": ["fertilizantes orgánicos", "orgánicos", "químicos", "quimicos", "mito", "comparación"],
+    "relevant_ids": ["mito__organicos-mejores-que-quimicos", "kn__mito-fertilizantes-organicos-vs-quimicos"],
+    "keywords": ["mito", "fertilizantes", "orgánicos", "organicos", "químicos", "quimicos", "siempre", "mejores", "comparación", "comparacion"]
+  },
+  {
+    "id": "gold-067",
+    "query": "Pilar: gobernanza comunitaria de territorios",
+    "expected_type": "pilar",
+    "expected_tags": ["gobernanza", "comunitaria", "territorios", "autogestión", "participación"],
+    "relevant_ids": ["pilar__gobernanza-comunitaria", "kn__pilar-gobernanza-territorios"],
+    "keywords": ["pilar", "gobernanza", "comunitaria", "territorios", "autogestión", "autogestion", "participación", "participacion"]
+  },
+  {
+    "id": "gold-068",
+    "query": "Manejo de Phytophthora en cultivos de papa",
+    "expected_type": "comunidad",
+    "expected_tags": ["Phytophthora", "papa", "patata", "tizon tardío", "tizon", "oomiceto", "hongo"],
+    "relevant_ids": ["kn__phytophthora-papa", "course32__tizon-tardio-papa"],
+    "keywords": ["manejo", "Phytophthora", "papa", "patata", "tizon", "tardío", "tardio", "oomiceto", "hongo", "enfermedad"]
+  },
+  {
+    "id": "gold-069",
+    "query": "Diseño de sistemas silvopastoriles para ganadería dual",
+    "expected_type": "course32",
+    "expected_tags": ["silvopastoril", "ganadería", "dual", "árboles", "forraje", "sombra", "bienestar animal"],
+    "relevant_ids": ["course32__silvopastoril-ganaderia"],
+    "keywords": ["diseño", "diseno", "sistemas", "silvopastoriles", "silvopastoril", "ganadería", "ganaderia", "dual", "árboles", "arboles", "forraje", "sombra", "bienestar", "animal"]
+  },
+  {
+    "id": "gold-070",
+    "query": "Guía de monitoreo de polinizadores en fincas agroecológicas",
+    "expected_type": "biblioteca",
+    "expected_tags": ["monitoreo", "polinizadores", "abejas", "abejas nativas", "servicios ecosistémicos"],
+    "relevant_ids": ["bib__monitoreo-polinizadores", "kn__guia-polinizadores-agroecologicas"],
+    "keywords": ["guía", "guia", "monitoreo", "polinizadores", "abejas", "nativas", "servicios", "ecosistémicos", "ecosistemicos", "fincas", "agroecológicas", "agroecologicas"]
+  },
+  {
+    "id": "gold-071",
+    "query": "¿Qué es la alelopatía y cómo afecta a los cultivos?",
+    "expected_type": "glosario",
+    "expected_tags": ["alelopatía", "alelopatia", "compuestos alelopáticos", "interferencia", "malezas"],
+    "relevant_ids": ["glosario-alelopatia", "kn__alelopatia-cultivos"],
+    "keywords": ["qué es", "alelopatía", "alelopatia", "compuestos", "alelopáticos", "alelopaticos", "afecta", "cultivos", "malezas"]
+  },
+  {
+    "id": "gold-072",
+    "query": "Biofertilizante: azotobacter y azospirillum en caña de azúcar",
+    "expected_type": "receta",
+    "expected_tags": ["azotobacter", "azospirillum", "caña de azúcar", "caña", "azucar", "nitrógeno", "fijación"],
+    "relevant_ids": ["rec__azotobacter-azospirillum-cana", "kn__biofertilizante-cana-azucar"],
+    "keywords": ["biofertilizante", "azotobacter", "azospirillum", "caña", "cana", "azúcar", "azucar", "nitrógeno", "nitrogeno", "fijación", "fijacion"]
+  },
+  {
+    "id": "gold-073",
+    "query": "Experiencia: transición agroecológica en café de especialidad",
+    "expected_type": "comunidad",
+    "expected_tags": ["transición", "transicion", "café", "cafe", "especialidad", "calidad", "precio premium"],
+    "relevant_ids": ["kn__transicion-cafe-especialidad", "course32__cafe-especialidad-agroecologico"],
+    "keywords": ["experiencia", "transición", "transicion", "agroecológica", "agroecologica", "café", "cafe", "especialidad", "calidad", "precio", "premium"]
+  },
+  {
+    "id": "gold-074",
+    "query": "Uso de zeolita y bentonita en suelos arenosos",
+    "expected_type": "comunidad",
+    "expected_tags": ["zeolita", "bentonita", "suelos arenosos", "arenosos", "retención agua", "retencion", "cationes"],
+    "relevant_ids": ["kn__zeolita-bentonita-arenosos", "course32__mejora-suelos-arenosos"],
+    "keywords": ["uso", "zeolita", "bentonita", "suelos", "arenosos", "retención", "retencion", "agua", "cationes"]
+  },
+  {
+    "id": "gold-075",
+    "query": "Curso: manejo de cuencas hidrográficas en fincas cafeteras",
+    "expected_type": "course32",
+    "expected_tags": ["cuenca hidrográfica", "hidrografica", "cafetera", "café", "agua", "bosque", "protección"],
+    "relevant_ids": ["course32__cuenca-hidrografica-cafe"],
+    "keywords": ["curso", "manejo", "cuenca", "hidrográfica", "hidrografica", "cafetera", "café", "cafe", "agua", "bosque", "protección", "proteccion"]
+  },
+  {
+    "id": "gold-076",
+    "query": "Documento: agrobiodiversidad de tubérculos andinos",
+    "expected_type": "biblioteca",
+    "expected_tags": ["agrobiodiversidad", "tubérculos", "tuberculos", "andinos", "papa", "oca", "mashua", "ulluco"],
+    "relevant_ids": ["bib__agrobiodiversidad-tuberculos-andinos", "kn__tuberculos-andinos-agrobiodiversidad"],
+    "keywords": ["documento", "agrobiodiversidad", "tubérculos", "tuberculos", "andinos", "papa", "oca", "mashua", "ulluco", "biodiversidad"]
+  },
+  {
+    "id": "gold-077",
+    "query": "Mito: la agroforestería compite con los cultivos por agua",
+    "expected_type": "mito",
+    "expected_tags": ["agroforestería", "agroforesteria", "compite", "agua", "competencia", "raíces", "raices"],
+    "relevant_ids": ["mito__agroforesteria-compite-agua", "kn__mito-agroforesteria-agua"],
+    "keywords": ["mito", "agroforestería", "agroforesteria", "compite", "competencia", "agua", "raíces", "raices", "cultivos"]
+  },
+  {
+    "id": "gold-078",
+    "query": "Pilar: resiliencia climática mediante diversificación",
+    "expected_type": "pilar",
+    "expected_tags": ["resiliencia", "climática", "climatica", "diversificación", "diversificacion", "adaptación", "adaptacion"],
+    "relevant_ids": ["pilar__resiliencia-diversificacion", "kn__pilar-resiliencia-climatica-diversificacion"],
+    "keywords": ["pilar", "resiliencia", "climática", "climatica", "diversificación", "diversificacion", "adaptación", "adaptacion", "cambio", "climático", "climatico"]
+  },
+  {
+    "id": "gold-079",
+    "query": "Control de mosca blanca (Bemisia tabaci) con hongos entomopatógenos",
+    "expected_type": "comunidad",
+    "expected_tags": ["mosca blanca", "Bemisia tabaci", "hongos entomopatógenos", "entomopatógenos", "Beauveria", "Metarhizium"],
+    "relevant_ids": ["kn__mosca-blanca-hongos", "course32__control-bemisia-hongos"],
+    "keywords": ["control", "mosca", "blanca", "Bemisia", "tabaci", "hongos", "entomopatógenos", "entomopatogenos", "Beauveria", "Metarhizium", "biológico", "biologico"]
+  },
+  {
+    "id": "gold-080",
+    "query": "Diseño de huertos escolares agroecológicos",
+    "expected_type": "course32",
+    "expected_tags": ["huerto escolar", "escolar", "educación", "educacion", "niños", "ninos", "pedagogía", "pedagogia", "agroecología"],
+    "relevant_ids": ["course32__huerto-escolar-agroecologico"],
+    "keywords": ["diseño", "diseno", "huertos", "escolares", "escolar", "educación", "educacion", "niños", "ninos", "pedagogía", "pedagogia", "agroecológica", "agroecologica"]
+  },
+  {
+    "id": "gold-081",
+    "query": "Guía de identificación de enfermedades de semilla",
+    "expected_type": "biblioteca",
+    "expected_tags": ["enfermedades de semilla", "semilla", "patógenos", "patogenos", "tratamiento", "sanidad vegetal"],
+    "relevant_ids": ["bib__enfermedades-semilla", "kn__guia-enfermedades-semilla"],
+    "keywords": ["guía", "guia", "identificación", "identificacion", "enfermedades", "semilla", "patógenos", "patogenos", "tratamiento", "sanidad", "vegetal"]
+  },
+  {
+    "id": "gold-082",
+    "query": "¿Qué es la materia orgánica del suelo y cómo aumentarla?",
+    "expected_type": "glosario",
+    "expected_tags": ["materia orgánica", "materia organica", "suelo", "humus", "carbono orgánico", "carbono", "aumentar"],
+    "relevant_ids": ["glosario-materia-organica", "kn__materia-organica-suelo-aumentar"],
+    "keywords": ["qué es", "materia", "orgánica", "organica", "suelo", "humus", "carbono", "orgánico", "organico", "aumentar", "cómo", "como"]
+  },
+  {
+    "id": "gold-083",
+    "query": "Preparado: caldo bordelés para control de mildiu",
+    "expected_type": "receta",
+    "expected_tags": ["caldo bordelés", "bordelés", "burdeos", "mildiu", "cobre", "cal", "fungicida", "preventivo"],
+    "relevant_ids": ["rec__caldo-bordeles", "kn__caldo-bordeles-mildiu"],
+    "keywords": ["preparado", "caldo", "bordelés", "bordeles", "burdeos", "mildiu", "cobre", "cal", "fungicida", "preventivo"]
+  },
+  {
+    "id": "gold-084",
+    "query": "Experiencia: mercado de trueque y semillas criollas",
+    "expected_type": "comunidad",
+    "expected_tags": ["trueque", "semillas criollas", "intercambio", "economía solidaria", "economia", "soberanía semillas", "soberania"],
+    "relevant_ids": ["kn__mercado-trueque-semillas", "course32__trueque-semillas-criollas"],
+    "keywords": ["experiencia", "mercado", "trueque", "semillas", "criollas", "intercambio", "economía", "economia", "solidaria", "soberanía", "soberania"]
+  },
+  {
+    "id": "gold-085",
+    "query": "Manejo de suelos salinos con halófitas forrajeras",
+    "expected_type": "comunidad",
+    "expected_tags": ["suelos salinos", "salinos", "halófitas", "halofitas", "forrajeras", "tolerancia sal", "pastoreo"],
+    "relevant_ids": ["kn__halofitas-suelos-salinos", "course32__halofitas-forrajeras"],
+    "keywords": ["manejo", "suelos", "salinos", "halófitas", "halofitas", "forrajeras", "tolerancia", "sal", "pastoreo"]
+  },
+  {
+    "id": "gold-086",
+    "query": "Curso: certificación orgánica participativa (SPG)",
+    "expected_type": "course32",
+    "expected_tags": ["certificación orgánica", "certificacion", "participativa", "SPG", "sistemas participativos", "garantía"],
+    "relevant_ids": ["course32__certificacion-orgánica-participativa"],
+    "keywords": ["curso", "certificación", "certificacion", "orgánica", "organica", "participativa", "SPG", "sistemas", "participativos", "garantía", "garantia"]
+  },
+  {
+    "id": "gold-087",
+    "query": "Documento: rol de las micorrizas en la nutrición fosfatada",
+    "expected_type": "biblioteca",
+    "expected_tags": ["micorrizas", "micorriza", "fósforo", "fosforo", "nutrición", "nutricion", "simbiosis", "hongos arbusculares"],
+    "relevant_ids": ["bib__micorrizas-fosforo", "kn__micorrizas-nutricion-fosforo"],
+    "keywords": ["documento", "rol", "micorrizas", "micorriza", "fósforo", "fosforo", "nutrición", "nutricion", "simbiosis", "hongos", "arbusculares"]
+  },
+  {
+    "id": "gold-088",
+    "query": "Mito: el compostaje genera malos olores y atrae plagas",
+    "expected_type": "mito",
+    "expected_tags": ["compostaje", "malos olores", "olores", "plagas", "moscas", "roedores", "mito", "gestión"],
+    "relevant_ids": ["mito__compostaje-olores-plagas", "kn__mito-compostaje-olores"],
+    "keywords": ["mito", "compostaje", "malos", "olores", "plagas", "moscas", "roedores", "gestión", "gestion"]
+  },
+  {
+    "id": "gold-089",
+    "query": "Pilar: soberanía tecnológica y conocimiento abierto",
+    "expected_type": "pilar",
+    "expected_tags": ["soberanía tecnológica", "tecnológica", "tecnologica", "conocimiento abierto", "open source", "software libre"],
+    "relevant_ids": ["pilar__soberania-tecnologica", "kn__pilar-soberania-tecnologica-abierto"],
+    "keywords": ["pilar", "soberanía", "soberania", "tecnológica", "tecnologica", "conocimiento", "abierto", "open", "source", "software", "libre"]
+  },
+  {
+    "id": "gold-090",
+    "query": "Control biológico de gorgojo del frijol (Acanthoscelides obtectus)",
+    "expected_type": "comunidad",
+    "expected_tags": ["gorgojo", "frijol", "Acanthoscelides obtectus", "parasitoides", "avispas", "almacenamiento"],
+    "relevant_ids": ["kn__gorgojo-frijol-control", "course32__gorgojo-frijol-almacen"],
+    "keywords": ["control", "biológico", "biologico", "gorgojo", "frijol", "Acanthoscelides", "obtectus", "parasitoides", "avispas", "almacenamiento", "postcosecha"]
+  },
+  {
+    "id": "gold-091",
+    "query": "Diseño de sistemas agroforestales de cacao bajo sombra diversificada",
+    "expected_type": "course32",
+    "expected_tags": ["cacao", "agroforestería", "agroforesteria", "sombra", "diversificada", "biodiversidad", "certificación"],
+    "relevant_ids": ["course32__cacao-sombra-diversificada"],
+    "keywords": ["diseño", "diseno", "sistemas", "agroforestales", "cacao", "sombra", "diversificada", "biodiversidad", "certificación", "certificacion"]
+  },
+  {
+    "id": "gold-092",
+    "query": "Guía de elaboración de biofertilizantes líquidos anaeróbicos",
+    "expected_type": "biblioteca",
+    "expected_tags": ["biofertilizantes líquidos", "liquidos", "anaeróbicos", "anaerobicos", "fermentación", "fermentacion", "lactobacilos"],
+    "relevant_ids": ["bib__biofertilizantes-liquidos-anaerobicos", "kn__biofertilizantes-liquidos-anaerobicos"],
+    "keywords": ["guía", "guia", "elaboración", "elaboracion", "biofertilizantes", "líquidos", "liquidos", "anaeróbicos", "anaerobicos", "fermentación", "fermentacion", "lactobacilos"]
+  },
+  {
+    "id": "gold-093",
+    "query": "¿Qué es el punto de marchitez permanente (PMP)?",
+    "expected_type": "glosario",
+    "expected_tags": ["PMP", "punto marchitez", "marchitez permanente", "agua disponible", "suelo", "tensión", "tension"],
+    "relevant_ids": ["glosario-pmp", "kn__punto-marchitez-permanente"],
+    "keywords": ["qué es", "punto", "marchitez", "permanente", "PMP", "agua", "disponible", "suelo", "tensión", "tension", "1500 kPa"]
+  },
+  {
+    "id": "gold-094",
+    "query": "Preparado: extracto fermentado de ajo y chile para repelente",
+    "expected_type": "receta",
+    "expected_tags": ["extracto fermentado", "ajo", "chile", "repelente", "insecticida", "casero", "biológico"],
+    "relevant_ids": ["rec__extracto-ajo-chile", "kn__extracto-fermentado-ajo-chile"],
+    "keywords": ["preparado", "extracto", "fermentado", "ajo", "chile", "repelente", "insecticida", "casero", "biológico", "biologico"]
+  },
+  {
+    "id": "gold-095",
+    "query": "Experiencia: recuperación de suelos mineros con leguminosas",
+    "expected_type": "comunidad",
+    "expected_tags": ["recuperación", "recuperacion", "suelos mineros", "mineros", "leguminosas", "fitorremediación", "fitorremediacion"],
+    "relevant_ids": ["kn__recuperacion-suelos-mineros", "course32__fitorremediacion-mineria"],
+    "keywords": ["experiencia", "recuperación", "recuperacion", "suelos", "mineros", "leguminosas", "fitorremediación", "fitorremediacion", "minería", "mineria"]
+  },
+  {
+    "id": "gold-096",
+    "query": "Uso de inoculantes de Azotobacter en maíz y trigo",
+    "expected_type": "comunidad",
+    "expected_tags": ["Azotobacter", "inoculantes", "maíz", "maiz", "trigo", "nitrógeno", "fijación biológica", "biológica"],
+    "relevant_ids": ["kn__azotobacter-maiz-trigo", "course32__inoculantes-azotobacter-cereales"],
+    "keywords": ["uso", "inoculantes", "Azotobacter", "maíz", "maiz", "trigo", "nitrógeno", "nitrogeno", "fijación", "fijacion", "biológica", "biologica"]
+  },
+  {
+    "id": "gold-097",
+    "query": "Curso: agricultura sintrópica - sucesión y estratificación",
+    "expected_type": "course32",
+    "expected_tags": ["agricultura sintrópica", "sintropica", "sucesión", "sucesion", "estratificación", "estratificacion", "consorcio", "podas"],
+    "relevant_ids": ["course32__agricultura-sintropica-sucesion"],
+    "keywords": ["curso", "agricultura", "sintrópica", "sintropica", "sucesión", "sucesion", "estratificación", "estratificacion", "consorcio", "podas", "poda"]
+  },
+  {
+    "id": "gold-098",
+    "query": "Guía de diseño de biofábricas comunitarias de bajo costo",
+    "expected_type": "biblioteca",
+    "expected_tags": ["biofábrica", "biofabrica", "comunitaria", "bajo costo", "bajo", "costo", "autonomía", "autonomia", "insumos"],
+    "relevant_ids": ["bib__biofabrica-comunitaria-bajo-costo", "kn__biofabrica-diseno-bajo-costo"],
+    "keywords": ["guía", "guia", "diseño", "diseno", "biofábrica", "biofabrica", "comunitaria", "bajo", "costo", "autonomía", "autonomia", "insumos"]
+  },
+  {
+    "id": "gold-099",
+    "query": "Mito: la agricultura de conservación requiere más herbicidas",
+    "expected_type": "mito",
+    "expected_tags": ["agricultura de conservación", "conservación", "conservacion", "herbicidas", "siembra directa", "cobertura", "mito"],
+    "relevant_ids": ["mito__conservacion-mas-herbicidas", "kn__mito-agricultura-conservacion-herbicidas"],
+    "keywords": ["mito", "agricultura", "conservación", "conservacion", "requiere", "más", "mas", "herbicidas", "siembra", "directa", "cobertura"]
+  },
+  {
+    "id": "gold-100",
+    "query": "Pilar: educación agroecológica intergeneracional",
+    "expected_type": "pilar",
+    "expected_tags": ["educación agroecológica", "educacion", "agroecológica", "agroecologica", "intergeneracional", "saberes", "ancestrales", "jóvenes", "jovenes"],
+    "relevant_ids": ["pilar__educacion-agroecologica-intergeneracional", "kn__pilar-educacion-intergeneracional"],
+    "keywords": ["pilar", "educación", "educacion", "agroecológica", "agroecologica", "intergeneracional", "saberes", "ancestrales", "jóvenes", "jovenes", "transmisión", "transmision"]
+  }
+]

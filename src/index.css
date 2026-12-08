@@ -1,0 +1,648 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap');
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════════
+   PALETA — AMANECER DE ESPERANZA
+   ═══════════════════════════════════════════════════════════════ */
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: Baskerville, "Baskerville Old Face", "Cormorant Garamond", Georgia, serif;
+  --font-mono: "Fira Code", ui-monospace, monospace;
+
+  /* Cálidos — Luz del amanecer */
+  --color-sunset: #E8743B;        /* Naranja atardecer (PRINCIPAL) */
+  --color-amber: #F4A261;         /* Naranja suave */
+  --color-dawn: #E76F51;          /* Rosa amanecer */
+  --color-terracotta: #C65D3A;    /* Terracota profundo */
+
+  /* Tierra — Raíces */
+  --color-earth: #6B4423;         /* Tierra cálida (texto) */
+  --color-clay: #B5651D;          /* Barro dorado */
+  --color-sand: #D4A373;          /* Arena cálida */
+
+  /* Luz — Claridad */
+  --color-cream: #FDF6EC;         /* Crema cálido (fondo principal) */
+  --color-bone: #FFFAF3;          /* Blanco hueso */
+  --color-gold: #E9B44C;          /* Dorado sol */
+
+  /* Verde — Vida (acentos secundarios) */
+  --color-forest: #3D5A3E;        /* Verde profundo */
+  --color-sprout: #6B8E4E;        /* Verde brote */
+  --color-water: #5B7B8A;         /* Agua (mantener) */
+  --color-wheat: #D4B896;         /* Trigo (mantener) */
+
+  /* Zafiro — Sabiduría del cielo (fondo de inicio) */
+  --color-sapphire: #1642A6;       /* Azul zafiro profundo */
+  --color-sapphire-light: #3E6BD4; /* Azul zafiro claro */
+  --color-sapphire-deep: #0B2A6B;  /* Azul zafiro oscuro */
+  --color-sapphire-mist: #DCE6F9;  /* Niebla azul (texto claro) */
+
+  /* Acero — Azul grisáceo científico */
+  --color-steel: #55677D;          /* Azul grisáceo medio */
+  --color-steel-light: #8FA5BC;    /* Azul grisáceo claro */
+  --color-steel-deep: #2B3646;     /* Azul grisáceo oscuro */
+  --color-steel-mist: #D8E1EC;     /* Niebla acero (texto claro) */
+  --color-steel-ice: #EDF3FA;      /* Hielo cristalino */
+
+  /* Esmeralda — Verde clara / Beige arena oscuro (Campus) */
+  --color-jade: #7FB69A;           /* Verde esmeralda claro */
+  --color-jade-light: #A8D5BE;     /* Verde esmeralda muy claro */
+  --color-jade-deep: #2E6B52;      /* Verde esmeralda profundo */
+  --color-dune: #C2A17A;           /* Beige arena medio */
+  --color-dune-dark: #9C7B56;      /* Beige arena oscuro */
+  --color-dune-deep: #6B513A;      /* Arena profundo */
+  --color-dune-mist: #F2E8D9;      /* Niebla arena (texto claro) */
+
+  /* Cabernet — Rojo vino / Beige arena gris (Biblioteca) */
+  --color-cabernet: #722F37;        /* Rojo vino medio */
+  --color-cabernet-light: #9A4A55;  /* Vino claro */
+  --color-cabernet-deep: #4A1A24;   /* Vino oscuro */
+  --color-cabernet-mist: #F0E4E4;   /* Rosado pálido (texto claro) */
+  --color-grainsand: #B8AEA3;       /* Arena gris */
+  --color-grainsand-light: #C9C0B5; /* Arena gris claro */
+  --color-grainsand-deep: #8C8277;  /* Arena gris medio */
+
+  /* Eco — Verde Jade / Ocre / Arcilla / Marfil (Recursos) */
+  --color-eco: #00A86B;             /* Verde jade vibrante con matiz azulado */
+  --color-eco-light: #3FC69A;       /* Verde jade claro menta */
+  --color-eco-deep: #007A4D;        /* Verde jade profundo */
+  --color-ocre: #C6923C;            /* Amarillo ocre dorado y terroso */
+  --color-ocre-light: #D9A85A;      /* Ocre luminoso */
+  --color-clay: #9E6B47;            /* Marrón arcilla */
+  --color-clay-deep: #7A4E33;       /* Arcilla profundo */
+  --color-ivory: #F7F5F0;           /* Marfil suave y claro */
+
+  /* Ocra — Ocre / Lapislázuli / Hueso / Topo (Preguntas Frecuentes) */
+  --color-ocra: #CC7722;            /* Ocre amarillo tierra dominante */
+  --color-ocra-light: #E89B4E;      /* Ocre luminoso */
+  --color-ocra-deep: #A85E14;       /* Ocre profundo */
+  --color-lapis: #26619C;           /* Azul lapislázuli de contraste */
+  --color-lapis-deep: #1B4A77;      /* Lapislázuli profundo */
+  --color-hueso: #F5F5DC;           /* Blanco hueso / arena neutro */
+  --color-topo: #4A3B32;            /* Marrón topo de peso visual */
+
+  /* Lila — Morado / Menta / Azul (Instituciones) */
+  --color-lila: #927FF8;            /* Morado base */
+  --color-lila-light: #AFA3FB;      /* Morado claro */
+  --color-lila-deep: #6B56E8;       /* Morado profundo */
+  --color-menta: #48C6B7;           /* Verde menta */
+  --color-laguna: #3898DB;          /* Azul celeste profundo */
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   GRADIENTES PRINCIPALES — AMANECER
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Gradiente principal: atardecer cálido */
+.gradient-sunset {
+  background: linear-gradient(135deg, #E8743B, #E76F51);
+}
+
+/* Gradiente suave: amanecer dorado */
+.gradient-dawn {
+  background: linear-gradient(135deg, #F4A261, #E9B44C);
+}
+
+/* Gradiente profundo: terracota a tierra */
+.gradient-earth {
+  background: linear-gradient(135deg, #C65D3A, #6B4423);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MESH GRADIENTS — AMANECER SOBRE CAMPOS
+   ═══════════════════════════════════════════════════════════════ */
+
+.mesh-gradient-sunrise {
+  background:
+    radial-gradient(at 20% 30%, #E8743B 0px, transparent 50%),
+    radial-gradient(at 80% 70%, #E9B44C 0px, transparent 50%),
+    radial-gradient(at 50% 50%, #E76F51 0px, transparent 50%);
+}
+
+.mesh-gradient-warm {
+  background:
+    radial-gradient(at 30% 40%, #F4A261 0px, transparent 50%),
+    radial-gradient(at 70% 60%, #E9B44C 0px, transparent 50%),
+    radial-gradient(at 50% 80%, #E8743B 0px, transparent 50%);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   TEXTO GRADIENTE — LUZ DEL AMANECER
+   ═══════════════════════════════════════════════════════════════ */
+
+.text-gradient {
+  background: linear-gradient(135deg, #E8743B, #E9B44C);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-warm {
+  background: linear-gradient(135deg, #E76F51, #F4A261);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   BORDE GRADIENTE — MARCOS CÁLIDOS
+   ═══════════════════════════════════════════════════════════════ */
+
+.border-gradient {
+  position: relative;
+  background: linear-gradient(var(--color-cream), var(--color-cream)) padding-box,
+              linear-gradient(135deg, #E8743B, #E9B44C, #E76F51) border-box;
+  border: 2px solid transparent;
+}
+
+/* ===== DARK MODE ===== */
+html.dark-mode {
+  --color-bg-body: #1A1614;
+  --color-bg-surface: #2A2420;
+  --color-bg-card: #2A2420;
+  --color-text-primary: #EDE8E0;
+  --color-text-secondary: #B0A090;
+  --color-border-light: #3D352E;
+  --color-border-medium: #4D443C;
+}
+
+html.dark-mode body {
+  background-color: var(--color-bg-body);
+  color: var(--color-text-primary);
+}
+
+/* Scrollbar */
+.scrollbar-none::-webkit-scrollbar { display: none; }
+.scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
+
+body {
+  background-color: var(--color-bg-body);
+  color: var(--color-text-primary);
+  font-family: "Inter", sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.machu-card {
+  background: var(--color-bg-card);
+  padding: 2.5rem 2rem;
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(44, 36, 32, 0.06);
+  border-bottom: 3px solid var(--color-wheat);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.machu-card:hover {
+  box-shadow: 0 8px 24px rgba(44, 36, 32, 0.08);
+  transform: translateY(-2px);
+}
+
+.machu-btn {
+  display: inline-block;
+  padding: 10px 22px;
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  background: var(--color-wheat);
+  color: #2C2420;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  border-radius: 8px;
+}
+
+.machu-btn:hover {
+  background: var(--color-forest);
+  color: #FFFFFF;
+}
+
+input[type="range"] { cursor: pointer; }
+
+html.a11y-underline-links a {
+  text-decoration: underline !important;
+  text-underline-offset: 2px;
+}
+
+/* Dark mode overrides for Tailwind utility classes */
+html.dark-mode .bg-white { background-color: var(--color-bg-card) !important; }
+html.dark-mode .bg-stone-50 { background-color: #2A2420 !important; }
+html.dark-mode .bg-stone-100 { background-color: #322C28 !important; }
+html.dark-mode .bg-stone-200 { background-color: #3D352E !important; }
+html.dark-mode .text-stone-900 { color: var(--color-text-primary) !important; }
+html.dark-mode .text-stone-800 { color: #E0D8CC !important; }
+html.dark-mode .text-stone-700 { color: #CDC4B8 !important; }
+html.dark-mode .text-stone-600 { color: #B0A090 !important; }
+html.dark-mode .text-stone-500 { color: #B0A090 !important; }
+html.dark-mode .text-stone-400 { color: #756858 !important; }
+html.dark-mode .border-stone-200 { border-color: var(--color-border-light) !important; }
+html.dark-mode .border-stone-100 { border-color: #3D352E !important; }
+html.dark-mode .shadow-sm { box-shadow: 0 1px 3px rgba(0,0,0,0.3) !important; }
+html.dark-mode .shadow-md { box-shadow: 0 4px 6px rgba(0,0,0,0.4) !important; }
+
+div[data-data-saver="true"] *,
+div[data-data-saver="true"] *::before,
+div[data-data-saver="true"] *::after {
+  animation-delay: 0s !important;
+  animation-duration: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-delay: 0s !important;
+  transition-duration: 0s !important;
+  transition-property: none !important;
+  scroll-behavior: auto !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   EFECTOS 3D Y PROFUNDIDAD — Agricultura Ancestral 2026
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Sombras multicapa para sensación 3D real */
+.shadow-3d-sm {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.05),
+    0 2px 4px rgba(0, 0, 0, 0.03),
+    0 4px 8px rgba(0, 0, 0, 0.02);
+}
+
+.shadow-3d-md {
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.08),
+    0 4px 8px rgba(0, 0, 0, 0.06),
+    0 8px 16px rgba(0, 0, 0, 0.04),
+    0 16px 32px rgba(0, 0, 0, 0.02);
+}
+
+.shadow-3d-lg {
+  box-shadow:
+    0 4px 8px rgba(0, 0, 0, 0.1),
+    0 8px 16px rgba(0, 0, 0, 0.08),
+    0 16px 32px rgba(0, 0, 0, 0.06),
+    0 32px 64px rgba(0, 0, 0, 0.04);
+}
+
+/* Glassmorphism avanzado con profundidad */
+.glass-3d {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.glass-3d-dark {
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Gradientes mesh orgánicos — Amanecer sobre campos */
+.mesh-gradient-ancestral {
+  background:
+    radial-gradient(at 20% 30%, #E8743B 0px, transparent 50%),
+    radial-gradient(at 80% 70%, #E9B44C 0px, transparent 50%),
+    radial-gradient(at 50% 50%, #E76F51 0px, transparent 50%);
+}
+
+/* Efecto hover con elevación 3D */
+.hover-lift {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow:
+    0 12px 24px rgba(0, 0, 0, 0.15),
+    0 24px 48px rgba(0, 0, 0, 0.1);
+}
+
+/* Efecto de brillo sutil en hover */
+.shine-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+.shine-effect::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  transition: left 0.5s;
+}
+
+.shine-effect:hover::before {
+  left: 100%;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   BORDES CÁLIDOS — Coherencia tarjetas ↔ títulos
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Card principal: glass + border cálido + sombra 3D + hover */
+.card-warm {
+  position: relative;
+  background: 
+    linear-gradient(rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.75)) padding-box,
+    linear-gradient(135deg, #E8743B, #E9B44C, #E76F51) border-box;
+  border: 2px solid transparent;
+  backdrop-filter: blur(20px) saturate(180%);
+  border-radius: 1rem;
+  box-shadow:
+    0 4px 8px rgba(232, 116, 59, 0.06),
+    0 8px 24px rgba(232, 116, 59, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-warm:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow:
+    0 12px 24px rgba(232, 116, 59, 0.12),
+    0 24px 48px rgba(232, 116, 59, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+/* Variante sutil (items secundarios, sugerencias) */
+.border-warm-soft {
+  position: relative;
+  background: 
+    linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)) padding-box,
+    linear-gradient(135deg, rgba(232, 116, 59, 0.4), rgba(233, 180, 76, 0.4)) border-box;
+  border: 1.5px solid transparent;
+}
+
+/* Variante sobre glass puro (stats, badges) */
+.border-warm-glass {
+  position: relative;
+  background: 
+    linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)) padding-box,
+    linear-gradient(135deg, #E8743B, #E9B44C, #E76F51) border-box;
+  border: 2px solid transparent;
+  backdrop-filter: blur(20px) saturate(180%);
+  box-shadow:
+    0 8px 32px rgba(232, 116, 59, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+/* Dark mode */
+html.dark-mode .card-warm {
+  background: 
+    linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)) padding-box,
+    linear-gradient(135deg, #E8743B, #E9B44C, #E76F51) border-box;
+  box-shadow:
+    0 4px 8px rgba(232, 116, 59, 0.15),
+    0 8px 24px rgba(232, 116, 59, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SCROLLBAR PERSONALIZADO — Amanecer de Esperanza
+   ═══════════════════════════════════════════════════════════════ */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-cream);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #E8743B, #E9B44C);
+  border-radius: 4px;
+  border: 2px solid var(--color-cream);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-sunset);
+}
+
+/* Firefox */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-sunset) var(--color-cream);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SELECTION — Amanecer de Esperanza
+   ═══════════════════════════════════════════════════════════════ */
+::selection {
+  background-color: rgba(232, 116, 59, 0.25);
+  color: var(--color-earth);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   FOCUS RINGS — Amanecer de Esperanza
+   ═══════════════════════════════════════════════════════════════ */
+*:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ESTILO CIENTÍFICO — Degradado azul grisáceo con luces
+   y brillos cristalinos (página de inicio)
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Fondo principal: azul grisáceo profundo con orbes de luz */
+.bg-scientific,
+.bg-scientific-jade {
+  background:
+    radial-gradient(at 15% 20%, rgba(143, 165, 188, 0.18) 0px, transparent 42%),
+    radial-gradient(at 85% 15%, rgba(216, 225, 236, 0.12) 0px, transparent 38%),
+    radial-gradient(at 70% 85%, rgba(85, 103, 125, 0.35) 0px, transparent 48%),
+    radial-gradient(at 30% 70%, rgba(237, 243, 250, 0.08) 0px, transparent 40%),
+    linear-gradient(155deg, #232E3F 0%, #2B3646 28%, #3A4A5E 55%, #55677D 78%, #6E8399 100%);
+}
+
+/* Fondo esmeralda claro + beige arena oscuro con orbes de luz */
+.bg-scientific-jade {
+  background:
+    radial-gradient(at 18% 22%, rgba(168, 213, 190, 0.28) 0px, transparent 42%),
+    radial-gradient(at 82% 18%, rgba(194, 161, 122, 0.22) 0px, transparent 40%),
+    radial-gradient(at 72% 82%, rgba(43, 107, 82, 0.35) 0px, transparent 46%),
+    radial-gradient(at 28% 68%, rgba(168, 213, 190, 0.14) 0px, transparent 40%),
+    linear-gradient(155deg, #3E7A5E 0%, #5D9574 26%, #7FB69A 52%, #C2A17A 76%, #9C7B56 100%);
+}
+
+/* Fondo cabernet (rojo vino) + beige arena gris con orbes de luz */
+.bg-scientific-cabernet {
+  background:
+    radial-gradient(at 16% 20%, rgba(154, 74, 85, 0.3) 0px, transparent 42%),
+    radial-gradient(at 84% 16%, rgba(201, 192, 181, 0.2) 0px, transparent 40%),
+    radial-gradient(at 74% 84%, rgba(74, 26, 36, 0.4) 0px, transparent 46%),
+    radial-gradient(at 26% 70%, rgba(240, 228, 228, 0.1) 0px, transparent 42%),
+    linear-gradient(155deg, #4A1A24 0%, #722F37 26%, #9A4A55 52%, #B8AEA3 76%, #C9C0B5 100%);
+}
+
+/* Fondo eco (verde jade vibrante) + ocre + arcilla + marfil con orbes de luz */
+.bg-scientific-eco {
+  background:
+    radial-gradient(at 16% 20%, rgba(63, 198, 154, 0.3) 0px, transparent 42%),
+    radial-gradient(at 84% 16%, rgba(247, 245, 240, 0.18) 0px, transparent 40%),
+    radial-gradient(at 74% 84%, rgba(0, 122, 77, 0.4) 0px, transparent 46%),
+    radial-gradient(at 26% 70%, rgba(217, 168, 90, 0.2) 0px, transparent 42%),
+    linear-gradient(155deg, #007A4D 0%, #00A86B 28%, #3FC69A 52%, #C6923C 78%, #9E6B47 100%);
+}
+
+/* Fondo ocra (ocre dominante) + lapislázuli + hueso + topo con orbes de luz */
+.bg-scientific-ocra {
+  background:
+    radial-gradient(at 16% 20%, rgba(38, 97, 156, 0.45) 0px, transparent 44%),
+    radial-gradient(at 60% 8%, rgba(58, 122, 201, 0.3) 0px, transparent 36%),
+    radial-gradient(at 84% 16%, rgba(245, 245, 220, 0.2) 0px, transparent 40%),
+    radial-gradient(at 74% 84%, rgba(74, 59, 50, 0.45) 0px, transparent 46%),
+    radial-gradient(at 26% 70%, rgba(232, 155, 78, 0.22) 0px, transparent 42%),
+    linear-gradient(155deg, #4A3B32 0%, #A85E14 18%, #CC7722 38%, #26619C 58%, #3A7AC9 74%, #F5F5DC 96%);
+}
+
+/* Fondo lila (morado base) + azul + menta con orbes de luz */
+.bg-scientific-lila {
+  background:
+    radial-gradient(at 16% 20%, rgba(175, 163, 251, 0.35) 0px, transparent 42%),
+    radial-gradient(at 84% 16%, rgba(56, 152, 219, 0.3) 0px, transparent 40%),
+    radial-gradient(at 74% 84%, rgba(107, 86, 232, 0.45) 0px, transparent 46%),
+    radial-gradient(at 26% 70%, rgba(72, 198, 183, 0.28) 0px, transparent 42%),
+    linear-gradient(155deg, #6B56E8 0%, #927FF8 28%, #7C6BF0 48%, #3898DB 74%, #48C6B7 100%);
+}
+
+/* Orbes de luz flotantes estilo laboratorio */
+:is(.bg-scientific, .bg-scientific-jade, .bg-scientific-cabernet, .bg-scientific-eco, .bg-scientific-ocra, .bg-scientific-lila) .sci-orbs {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+:is(.bg-scientific, .bg-scientific-jade, .bg-scientific-cabernet, .bg-scientific-eco, .bg-scientific-ocra, .bg-scientific-lila) .sci-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(2px);
+  animation: sci-float 14s ease-in-out infinite alternate;
+}
+
+:is(.bg-scientific, .bg-scientific-jade, .bg-scientific-cabernet, .bg-scientific-eco, .bg-scientific-ocra, .bg-scientific-lila) .sci-orb--1 {
+  width: 340px;
+  height: 340px;
+  left: -80px;
+  top: 12%;
+  background: radial-gradient(circle, rgba(237, 243, 250, 0.14), transparent 70%);
+}
+
+:is(.bg-scientific, .bg-scientific-jade, .bg-scientific-cabernet, .bg-scientific-eco, .bg-scientific-ocra, .bg-scientific-lila) .sci-orb--2 {
+  width: 260px;
+  height: 260px;
+  right: -60px;
+  top: 30%;
+  background: radial-gradient(circle, rgba(143, 165, 188, 0.2), transparent 70%);
+  animation-delay: -5s;
+}
+
+:is(.bg-scientific, .bg-scientific-jade, .bg-scientific-cabernet, .bg-scientific-eco, .bg-scientific-ocra, .bg-scientific-lila) .sci-orb--3 {
+  width: 300px;
+  height: 300px;
+  left: 20%;
+  bottom: -120px;
+  background: radial-gradient(circle, rgba(237, 243, 250, 0.1), transparent 70%);
+  animation-delay: -9s;
+}
+
+:is(.bg-scientific, .bg-scientific-jade, .bg-scientific-cabernet, .bg-scientific-eco, .bg-scientific-ocra, .bg-scientific-lila) .sci-orb--4 {
+  width: 180px;
+  height: 180px;
+  right: 12%;
+  bottom: 8%;
+  background: radial-gradient(circle, rgba(216, 225, 236, 0.16), transparent 70%);
+  animation-delay: -2s;
+}
+
+@keyframes sci-float {
+  from { transform: translateY(0) scale(1); }
+  to { transform: translateY(-36px) scale(1.08); }
+}
+
+/* Chispas cristalinas que parpadean */
+:is(.bg-scientific, .bg-scientific-jade, .bg-scientific-cabernet, .bg-scientific-eco, .bg-scientific-ocra, .bg-scientific-lila) .sci-sparkle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(237, 243, 250, 0.9);
+  box-shadow:
+    0 0 6px 1px rgba(216, 225, 236, 0.6),
+    0 0 14px 3px rgba(216, 225, 236, 0.35);
+  animation: sci-twinkle 3.6s ease-in-out infinite;
+}
+
+@keyframes sci-twinkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.7); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
+
+/* Grid tecnológico sutil */
+:is(.bg-scientific, .bg-scientific-jade, .bg-scientific-cabernet, .bg-scientific-eco, .bg-scientific-ocra, .bg-scientific-lila) .sci-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(216, 225, 236, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(216, 225, 236, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 50% 0%, black 30%, transparent 78%);
+}
+
+/* Contenido por encima de luces */
+:is(.bg-scientific, .bg-scientific-jade, .bg-scientific-cabernet, .bg-scientific-eco, .bg-scientific-ocra, .bg-scientific-lila) > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Brillo cristalino para textos (subtítulos hero) */
+.text-steel-crystal {
+  color: var(--color-steel-mist);
+  text-shadow:
+    0 0 12px rgba(216, 225, 236, 0.35),
+    0 0 32px rgba(216, 225, 236, 0.18);
+}
+
+/* Tarjeta de vidrio esmerilado cristalino */
+.card-crystal {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.05)) padding-box,
+    linear-gradient(135deg, rgba(216, 225, 236, 0.35), rgba(237, 243, 250, 0.12)) border-box;
+  border: 1px solid transparent;
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow:
+    0 8px 32px rgba(20, 26, 38, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MOVIMIENTO REDUCIDO (F-09)
+   Quien activa «reducir movimiento» en su sistema deja de recibir
+   animaciones y transiciones largas; los scrolls suaves se resuelven
+   en `src/utils/motion.ts`.
+   ═══════════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+

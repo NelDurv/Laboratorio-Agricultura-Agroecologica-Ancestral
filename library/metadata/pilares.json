@@ -1,0 +1,101 @@
+[
+  {
+    "id": "suelo-vivo",
+    "icono": "🌍",
+    "titulo": "Suelo Vivo",
+    "subtitulo": "El Ecosistema Invisible",
+    "descripcion": "El suelo no es un sustrato inerte, sino un elemento vivo. Microbiología de consorcio, descompactación mecánica y biológica, y energía a través del ORP.",
+    "temas": [
+      "Microbiología de Consorcio (600 microorganismos del bosque)",
+      "Descompactación Mecánica y Biológica",
+      "Energía y ORP (Potencial Óxido-Reducción)",
+      "Salud Física del Suelo (porosidad, oxígeno)",
+      "Infiltración y Retención de Agua (1% MO = 144,000 L/ha)",
+      "Ciclos Físico-Químico-Biológicos",
+      "IASS - Índice de Sustentabilidad del Suelo"
+    ],
+    "color": "#2d5a27",
+    "bgColor": "#e8f0e6"
+  },
+  {
+    "id": "nutricion-vegetal",
+    "icono": "☀️",
+    "titulo": "Nutrición Vegetal Integral",
+    "subtitulo": "Cosechando el Sol",
+    "descripcion": "La agricultura como proceso de captación de energía lumínica. La Regla del 95/5, nutrición lumínica, carbónica y el Silicio como elemento maestro.",
+    "temas": [
+      "La Regla del 95/5 (C-H-O: 95% de la planta es gratis)",
+      "Nutrición Lumínica (Cuántica) - Captura de fotones",
+      "Nutrición Carbónica (CO₂) - El fertilizante más importante",
+      "Nutrición de Hidrógeno (Agua) - El vehículo de energía",
+      "Bioquímica del Silicio - El \"Padre del Silicio\"",
+      "Biosilicificación - Formación de fitolitos y tricomas",
+      "Tricomas y Fitolitos - Defensa y captura de luz",
+      "Fertilizantes Híbridos de Lenta Liberación"
+    ],
+    "color": "#C49B6C",
+    "bgColor": "#f5eee6"
+  },
+  {
+    "id": "bioinsumos",
+    "icono": "🧪",
+    "titulo": "Bioinsumos",
+    "subtitulo": "La Biofábrica Utopía",
+    "descripcion": "Instrucciones prácticas para montar una biofábrica de alta concentración en solo 10 m².",
+    "temas": [
+      "Estación 1: Microorganismos de Montaña (Sólidos)",
+      "Estación 2: Microorganismos Benéficos (Líquidos)",
+      "Estación 3: Estiércol Falso (Sólido Nutritivo)",
+      "Estación 4: Biol Potenciado",
+      "Estación 5: Multimineral Quelado (60 minerales)",
+      "Estación 6: Ácidos Húmicos y Fúlvicos",
+      "Estación 7: Fungicidas Orgánicos (Sulfocálcico, Bordelés)",
+      "Estación 8: Insecticidas Orgánicos (Jabón Potásico, Neem)",
+      "Estación 9: Programa Integrado de Control"
+    ],
+    "color": "#4a7a43",
+    "bgColor": "#e6efe5"
+  },
+  {
+    "id": "agricultura-tradicional",
+    "icono": "🌾",
+    "titulo": "Agricultura Tradicional",
+    "subtitulo": "Sabiduría Ancestral",
+    "descripcion": "Rescate de modelos ignorados por la Revolución Verde: Milpa Maya, Terrazas Incas, Chinampas, Subak, Policultura China.",
+    "temas": [
+      "Sistema Milpa Maya - 9 mazorcas por planta",
+      "Terrazas Incas y Diseño Hidrológico",
+      "Chinampas Aztecas y Agricultura de Humedales",
+      "Control de Arvenses - La maleza como aliada",
+      "Ingeniería Hidráulica Jemer (Camboya)",
+      "Sistema Subak de Bali (Indonesia)",
+      "Policultura del Arrozal Inundado (China)",
+      "Tecnologías e Innovación China (Ao Tian)",
+      "Sistemas del Monzón y Tanques (India Antigua)",
+      "Control de Ríos y Desalinización (Babilonia)",
+      "Rescate de la Sabiduría Ancestral",
+      "Descolonización Científica y Tecnológica",
+      "El mito del maíz que se multiplicaba"
+    ],
+    "color": "#8B6F47",
+    "bgColor": "#f0ebe0"
+  },
+  {
+    "id": "ciencia-moderna",
+    "icono": "🔬",
+    "titulo": "Ciencia Moderna",
+    "subtitulo": "Tecnología de Frontera",
+    "descripcion": "Herramientas para dejar de cultivar a ciegas. Metagenómica, microscopía electrónica, fertilización híbrida y dispositivos analíticos móviles.",
+    "temas": [
+      "Metagenómica - ADN del suelo y microbiomas",
+      "Microscopía Electrónica de Barrido (SEM)",
+      "ORP - Medición de la Energía del Suelo",
+      "Dispositivos Analíticos Móviles (pH, CE, ORP)",
+      "Arado Yomex - Descompactación a 60-80 cm",
+      "Innovaciones Tecnológicas (Apps, drones, sensores)",
+      "SRI - Sistema de Intensificación del Arroz"
+    ],
+    "color": "#1A3A5C",
+    "bgColor": "#e4ecf2"
+  }
+]

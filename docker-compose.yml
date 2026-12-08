@@ -1,0 +1,118 @@
+services:
+  # Production services
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: agricultura-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - agricultura-network
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: agricultura-backend
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+      - API_PORT=3001
+      # N-54: una sola variable. CORS_ORIGIN sigue aceptándose como alias en el backend.
+      - ALLOWED_ORIGINS=${ALLOWED_ORIGINS:-http://localhost:3000}
+      - SITE_URL=${SITE_URL:-https://agriculturaantigua.com}
+      - CHROMA_URL=http://chromadb:8000
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      # Obligatorias en producción: el backend hace fail-fast sin ellas.
+      - ADMIN_API_KEY=${ADMIN_API_KEY:?Define ADMIN_API_KEY en .env (mínimo 32 caracteres)}
+      - DATA_ENCRYPTION_KEY=${DATA_ENCRYPTION_KEY:?Define DATA_ENCRYPTION_KEY en .env}
+      - RECAPTCHA_SECRET_KEY=${RECAPTCHA_SECRET_KEY:-}
+      - LOG_LEVEL=info
+    volumes:
+      # N-57: `rag_data` y `library` son contenido versionado que debe poder
+      # inspeccionarse y resembrarse; se mantienen como bind mounts a propósito.
+      - ./rag_data:/app/rag_data
+      - ./library:/app/library
+      # Los logs van a stdout por defecto (D-12). Para persistirlos, activa
+      # LOG_FILE dentro del contenedor y añade aquí un volumen con nombre.
+    depends_on:
+      chromadb:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - agricultura-network
+
+  chromadb:
+    image: chromadb/chroma:0.5.5
+    container_name: agricultura-chromadb
+    # N-55/N-56: sin `ports`; solo accesible desde agricultura-network.
+    # ALLOW_RESET se deja en FALSE: el reset lo hace el script de reindexado
+    # desde el backend, que ya está dentro de la red.
+    environment:
+      - ALLOW_RESET=FALSE
+      - ANONYMIZED_TELEMETRY=FALSE
+    volumes:
+      # Estado de Chroma: volumen con nombre, no un directorio del host.
+      - chroma_data:/chroma/chroma
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/heartbeat"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+    networks:
+      - agricultura-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: agricultura-redis
+    # N-56: sin `ports` (solo red interna) y con contraseña obligatoria.
+    command: ["sh", "-c", "exec redis-server --requirepass \"$$REDIS_PASSWORD\" --appendonly yes"]
+    environment:
+      - REDIS_PASSWORD=${REDIS_PASSWORD:?Define REDIS_PASSWORD en .env}
+    volumes:
+      # Persistencia de Redis (AOF) en volumen con nombre.
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" ping | grep PONG"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+    networks:
+      - agricultura-network
+
+  # Development services (override with docker-compose.dev.yml)
+  # frontend-dev:
+  #   build:
+  #     context: .
+  #     dockerfile: Dockerfile.frontend
+  #   container_name: agricultura-frontend-dev
+  #   ports:
+  #     - "3000:3000"
+  #   volumes:
+  #     - .:/app
+  #     - /app/node_modules
+  #   environment:
+  #     - NODE_ENV=development
+  #     - DISABLE_HMR=false
+  #   command: npm run dev -- --host 0.0.0.0
+  #   networks:
+  #     - agricultura-network
+
+networks:
+  agricultura-network:
+    driver: bridge
+
+volumes:
+  chroma_data:
+  redis_data:
+  rag_data:
+  library:

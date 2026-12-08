@@ -1,0 +1,42 @@
+# Understanding the Agricultural Context:
+
+The user wants us to extract two distinct types of content from CONOCIMIENTO_COMPLETO.md:
+
+## DOCUMENTO A (CONTENT FOR AGRICULTURERS AND FARMERS):
+Content extracted from sections:
+- 🏛️ PILARES FUNDAMENTALES (5): The foundation of agroecology
+- ❌ MITOS DESMENTIDOS (9): Truth about common misconceptions
+- 🏆 CASOS DE ÉXITO (4): Real-world successful examples
+- 🔢 NÚMEROS CLAVE (8): Impact statistics and data
+- 🔬 GLOSARIO ENRIQUECIDO (1,512): Terminology definitions
+- 🌱 COMUNIDAD Q&A (2,934): Real questions and answers
+- 📚 CURSOS (10+32): Educational content
+- 📖 BIBLIOTECA (9): Documents and guides
+- 🧪 RECETAS DE BIOINSUMOS (3): Practical recipes
+
+## DOCUMENTO B (TECHNICAL DOCUMENTATION):
+Content extracted from sections:
+- 🔍 PIPELINE RAG: Technical pipeline details
+- 🧠 TAZ: Experiential memory system
+- 📁 ESTRUCTURA COMPLETA: Arquitectura del proyecto
+- 🎯 QUERIES: Testing queries
+- 📊 MÉTRICAS: Performance measurements
+- 🔮 PRÓXIMOS PASOS: Roadmap
+
+## REQUIREMENTS:
+We need:
+1. Translation to proper HTML document structure (Level 1 for each section)
+2. Agricultural-friendly language for Document A (Spanish as they use)
+3. Professional technical style for Document B
+4. Clear navigation
+5. SEO optimization for Document A
+6. Technical documentation accuracy for Document B
+
+## STRUCTURE:
+1. Title and meta information
+2. Logical hierarchy (H1 primary, H2 sections, H3 sub-sections)
+3. Content within appropriate sections
+4. Links and references where relevant
+
+## NEXT STEPS:
+Let me implement the conversion using Python script to generate both documents.

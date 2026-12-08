@@ -1,0 +1,33 @@
+# Agricultura Antigua — Campus Agroecológico
+> Campus digital y base de conocimientos de agricultura sostenible para pequeños productores y capacitadores.
+
+## Core
+- Inicio: https://agriculturaantigua.com/
+- Campus (32 cursos): https://agriculturaantigua.com/campus
+- Academia (9 cursos estructurados): https://agriculturaantigua.com/academia
+- Biblioteca (manuales y guías): https://agriculturaantigua.com/biblioteca
+- Recursos (recetas, glosario): https://agriculturaantigua.com/recursos
+- Comunidad: https://agriculturaantigua.com/comunidad
+- Instituciones: https://agriculturaantigua.com/instituciones
+- Perfil: https://agriculturaantigua.com/perfil
+- IA-Ready: https://agriculturaantigua.com/aiready
+
+## API (endpoints reales; ver /api/status para el manifiesto)
+- API Status: https://agriculturaantigua.com/api/status
+- API Health: https://agriculturaantigua.com/api/health
+- API Docs (Swagger): https://agriculturaantigua.com/api/docs
+- API Búsqueda híbrida: https://agriculturaantigua.com/api/knowledge/search?q=
+- API Listado de biblioteca: https://agriculturaantigua.com/api/knowledge/list
+- API Curso por ID: https://agriculturaantigua.com/api/knowledge/course/{id}
+- API Documento por ID: https://agriculturaantigua.com/api/knowledge/document/{id}
+- API Q&A comunidad: https://agriculturaantigua.com/api/knowledge/community-qa
+- API Búsqueda RAG: https://agriculturaantigua.com/api/rag/search?q=
+- API Estado RAG: https://agriculturaantigua.com/api/rag/status
+- API Respuesta IA: https://agriculturaantigua.com/api/rag/answer?q=
+- API AGROVOC: https://agriculturaantigua.com/api/agrovoc
+- API Sitemap: https://agriculturaantigua.com/sitemap.xml
+
+## Notes
+- Idioma principal: español
+- Todo el contenido es de acceso gratuito (algunos cursos requieren membresía Premium)
+- Licencia: Creative Commons BY-NC-SA 4.0

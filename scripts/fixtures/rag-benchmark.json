@@ -1,0 +1,48 @@
+[
+  { "id": "bench-01", "query": "¿Cómo se elabora abono fermentado tipo bokashi?", "expected_type": "course", "relevant_ids": ["course__bokashi-avanzado", "bib__protocolo-bocashi"] },
+  { "id": "bench-02", "query": "Quiero preparar biofertilizantes y caldos minerales", "expected_type": "course", "relevant_ids": ["course__biofertilizantes"] },
+  { "id": "bench-03", "query": "Compostaje termófilo y cría de lombrices", "expected_type": "course", "relevant_ids": ["course__compostaje-avanzado", "bib__ficha-compostaje-domestico"] },
+  { "id": "bench-04", "query": "Manejo biológico de plagas y enfermedades", "expected_type": "course", "relevant_ids": ["course__control-biologico"] },
+  { "id": "bench-05", "query": "Diseño hidrológico keyline para captar agua", "expected_type": "course", "relevant_ids": ["course__riego-keyline"] },
+  { "id": "bench-06", "query": "Huertos urbanos y agricultura familiar", "expected_type": "course", "relevant_ids": ["course__huertos-urbanos"] },
+  { "id": "bench-07", "query": "Conservación de semillas criollas", "expected_type": "course", "relevant_ids": ["course__semillas-criollas"] },
+  { "id": "bench-08", "query": "Sistemas agroforestales sintrópicos", "expected_type": "course", "relevant_ids": ["course__agroforesteria"] },
+  { "id": "bench-09", "query": "Microbiología y regeneración del suelo vivo", "expected_type": "course", "relevant_ids": ["course__suelo-vivo", "pilar__suelo-vivo"] },
+
+  { "id": "bench-10", "query": "Cómo activar microorganismos de montaña en la biofábrica", "expected_type": "course32", "relevant_ids": ["course32__c2", "bib__protocolo-microorganismos-montana"] },
+  { "id": "bench-11", "query": "Control de la mosca blanca", "expected_type": "course32", "relevant_ids": ["course32__c32"] },
+  { "id": "bench-12", "query": "Protección contra heladas y frío", "expected_type": "course32", "relevant_ids": ["course32__c28"] },
+  { "id": "bench-13", "query": "Manejo del nitrógeno con fuentes alternativas", "expected_type": "course32", "relevant_ids": ["course32__c26"] },
+  { "id": "bench-14", "query": "Biochar y capacidad de intercambio catiónico", "expected_type": "course32", "relevant_ids": ["course32__c11"] },
+  { "id": "bench-15", "query": "Aplicación de caldos y biopreparados", "expected_type": "course32", "relevant_ids": ["course32__c9", "course32__c12"] },
+
+  { "id": "bench-16", "query": "Diseño de riego por goteo para una finca familiar", "expected_type": "biblioteca", "relevant_ids": ["bib__ficha-riego-goteo"] },
+  { "id": "bench-17", "query": "Guía de abonos verdes y coberturas", "expected_type": "biblioteca", "relevant_ids": ["bib__guia-abonos-verdes"] },
+  { "id": "bench-18", "query": "Identificar plagas y enemigos naturales", "expected_type": "biblioteca", "relevant_ids": ["bib__guia-identificacion-plagas"] },
+  { "id": "bench-19", "query": "Parámetros críticos del compostaje", "expected_type": "biblioteca", "relevant_ids": ["bib__ficha-compostaje-domestico"] },
+  { "id": "bench-20", "query": "Preparación del caldo sulfocálcico", "expected_type": "biblioteca", "relevant_ids": ["bib__ficha-caldo-sulfocalcico", "rec__caldo-sulfocalcico"] },
+  { "id": "bench-21", "query": "Captura y multiplicación de microorganismos de montaña", "expected_type": "biblioteca", "relevant_ids": ["bib__protocolo-microorganismos-montana"] },
+  { "id": "bench-22", "query": "Elaboración de abono fermentado bokashi", "expected_type": "biblioteca", "relevant_ids": ["bib__protocolo-bocashi", "course__bokashi-avanzado"] },
+
+  { "id": "bench-23", "query": "¿Las plantas comen tierra?", "expected_type": "mito", "relevant_ids": ["mito__mito-1"] },
+  { "id": "bench-24", "query": "¿Más fertilizante significa más producción?", "expected_type": "mito", "relevant_ids": ["mito__mito-2"] },
+  { "id": "bench-25", "query": "¿La agricultura orgánica produce menos?", "expected_type": "mito", "relevant_ids": ["mito__mito-5"] },
+  { "id": "bench-26", "query": "¿El pH es el indicador más importante del suelo?", "expected_type": "mito", "relevant_ids": ["mito__mito-6"] },
+
+  { "id": "bench-27", "query": "Pilar del suelo vivo", "expected_type": "pilar", "relevant_ids": ["pilar__suelo-vivo", "course__suelo-vivo"] },
+  { "id": "bench-28", "query": "Pilar de bioinsumos", "expected_type": "pilar", "relevant_ids": ["pilar__bioinsumos"] },
+  { "id": "bench-29", "query": "Pilar de agricultura tradicional", "expected_type": "pilar", "relevant_ids": ["pilar__agricultura-tradicional"] },
+
+  { "id": "bench-30", "query": "Microorganismos benéficos de la estación 2", "expected_type": "receta", "relevant_ids": ["rec__biol-2"] },
+  { "id": "bench-31", "query": "Empanizado de semillas", "expected_type": "receta", "relevant_ids": ["rec__empanizado-semillas"] },
+
+  { "id": "bench-32", "query": "¿Qué es la fotosíntesis?", "expected_type": "glosario", "relevant_ids": ["kn__glosario:fotosntesis"] },
+  { "id": "bench-33", "query": "Explica la transpiración de las plantas", "expected_type": "glosario", "relevant_ids": ["kn__glosario:transpiracin-vegetal"] },
+  { "id": "bench-34", "query": "¿Qué son las fitohormonas?", "expected_type": "glosario", "relevant_ids": ["kn__glosario:hormonas-vegetales-fitohormonas"] },
+  { "id": "bench-35", "query": "Diferencia entre clima y microclima", "expected_type": "glosario", "relevant_ids": ["kn__glosario:microclima", "kn__glosario:clima"] },
+  { "id": "bench-36", "query": "Radiación solar directa y difusa", "expected_type": "glosario", "relevant_ids": ["kn__glosario:radiacin-directa", "kn__glosario:radiacin-difusa"] },
+  { "id": "bench-37", "query": "Plantas de día corto y día largo", "expected_type": "glosario", "relevant_ids": ["kn__glosario:plantas-de-da-corto", "kn__glosario:plantas-de-da-largo"] },
+  { "id": "bench-38", "query": "Estrés abiótico en los cultivos", "expected_type": "glosario", "relevant_ids": ["kn__glosario:estrs-abitico"] },
+  { "id": "bench-39", "query": "¿Qué es el holobionte vegetal?", "expected_type": "glosario", "relevant_ids": ["kn__glosario:holobionte-vegetal"] },
+  { "id": "bench-40", "query": "Inoculantes microbianos y micorrizas", "expected_type": "glosario", "relevant_ids": ["kn__glosario:inoculantes-microbianos", "kn__glosario:micorrizas"] }
+]
