@@ -125,19 +125,26 @@ const MessageItem = memo(({ message, onFeedback, onAssistantSuggestionClick, onS
             <div className="mt-2 flex flex-wrap gap-2">
               {message.sources.slice(0, 3).map((source) => {
                 const resourceId = source.resourceId;
+                const location = [
+                  source.section,
+                  source.pageNumber ? `p. ${source.pageNumber}` : '',
+                  source.sourcePath,
+                ].filter(Boolean).join(' · ');
                 return resourceId && onSourceClick ? (
                   <button
                     key={source.id}
                     type="button"
                     onClick={() => onSourceClick(resourceId)}
-                    className="text-xs text-left bg-white/70 text-sunset px-2 py-1 rounded-lg border border-sunset/20 hover:bg-sunset/10"
-                    aria-label={`Abrir fuente: ${source.title}`}
+                    className="flex max-w-xs flex-col text-xs text-left bg-white/70 text-sunset px-2 py-1 rounded-lg border border-sunset/20 hover:bg-sunset/10"
+                    aria-label={`Abrir fuente: ${source.title}${location ? `, ${location}` : ''}`}
                   >
                     {source.title}
+                    {location && <span className="break-all text-[10px] text-gray-500">{location}</span>}
                   </button>
                 ) : (
-                  <span key={source.id} className="text-xs bg-white/50 text-sunset px-2 py-1 rounded-lg border border-sunset/20">
+                  <span key={source.id} className="max-w-xs text-xs bg-white/50 text-sunset px-2 py-1 rounded-lg border border-sunset/20">
                     {source.title}
+                    {location && <span className="block break-all text-[10px] text-gray-500">{location}</span>}
                   </span>
                 );
               })}

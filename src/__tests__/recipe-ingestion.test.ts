@@ -41,17 +41,20 @@ locales, conservando el contexto y las observaciones de quien comparte la práct
       type: 'recipe',
       title: 'Té de compost',
       description: 'Preparación tradicional.',
-      fullText: `${'A'.repeat(500)}. ${'B'.repeat(500)}.`,
+      fullText: `${'A'.repeat(800)}. ${'B'.repeat(800)}.`,
     };
 
     const chunks = buildRecipeDocumentChunks([document]);
 
-    expect(chunks).toHaveLength(2);
-    expect(chunks.map(chunk => chunk.id)).toEqual([
-      'rec__compost-te__p0',
-      'rec__compost-te__p1',
-    ]);
-    expect(chunks.every(chunk => chunk.source === 'compost-te' && chunk.sourceType === 'receta')).toBe(true);
+    expect(chunks.length).toBeGreaterThan(1);
+    expect(chunks.map((chunk, index) => chunk.id)).toEqual(
+      chunks.map((_, index) => `rec__compost-te__p${index}`),
+    );
+    expect(chunks.every(chunk =>
+      chunk.text.length <= 750 &&
+      chunk.source === 'compost-te' &&
+      chunk.sourceType === 'receta',
+    )).toBe(true);
 
     expect(() => buildRecipeDocumentChunks([document], [{ id: 'compost-te' }]))
       .toThrow(/duplican IDs del dataset home-recetas/);

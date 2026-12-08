@@ -2,7 +2,8 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import type { RagChunk } from './types';
-import { chunkText, slugifyId } from './text';
+import { chunkText, DEFAULT_CHUNK_SIZE, slugifyId } from './text';
+import { extractMarkdownSections, type MarkdownSection } from './sections';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -128,12 +129,96 @@ interface RecipeDocument {
   fullText?: string;
   category?: string | string[];
   tags?: string[];
+  path?: string;
   updated_at?: string;
   author?: string;
 }
 
 interface RecipeDatasetItem {
   id: string;
+}
+
+interface IndexedMarkdownDocument extends RecipeDocument {
+  category?: string | string[];
+  difficulty?: string;
+}
+
+interface SectionPart {
+  section: MarkdownSection;
+  sectionIndex: number;
+  sectionCount: number;
+  partIndex: number;
+  partCount: number;
+  text: string;
+}
+
+export function buildSectionedDocumentChunks(
+  item: IndexedMarkdownDocument,
+  markdown: string,
+  sourceType: 'biblioteca' | 'receta',
+): RagChunk[] {
+  const sections = extractMarkdownSections(markdown);
+  const contentSections = sections.length > 0
+    ? sections
+    : item.fullText
+      ? [{ title: '', text: item.fullText }]
+      : [];
+  const parts: SectionPart[] = [];
+
+  contentSections.forEach((section, sectionIndex) => {
+    const prefix = [
+      item.title,
+      item.description || '',
+      section.title ? `Sección: ${section.title}` : '',
+    ].filter(Boolean).join('. ');
+    const sectionParts = chunkText(`${prefix}. ${section.text}`, DEFAULT_CHUNK_SIZE);
+    sectionParts.forEach((text, partIndex) => {
+      parts.push({
+        section,
+        sectionIndex,
+        sectionCount: contentSections.length,
+        partIndex,
+        partCount: sectionParts.length,
+        text,
+      });
+    });
+  });
+
+  return parts.map((part, chunkIndex): RagChunk => ({
+    id: `${sourceType === 'receta' ? 'rec' : 'bib'}__${item.id}` +
+      (parts.length > 1 ? `__p${chunkIndex}` : ''),
+    text: part.text,
+    source: item.id,
+    sourceType,
+    title: item.title,
+    tags: item.tags || [],
+    metadata: {
+      ...(item.path ? { source_path: item.path } : {}),
+      ...(part.section.title ? { section: part.section.title } : {}),
+      section_index: String(part.sectionIndex + 1),
+      section_count: String(part.sectionCount),
+      section_chunk_index: String(part.partIndex),
+      section_total_chunks: String(part.partCount),
+      chunk_index: String(chunkIndex),
+      total_chunks: String(parts.length),
+      ...(part.section.page ? { page_number: part.section.page } : {}),
+      ...(Array.isArray(item.category)
+        ? { categoria: item.category.join(', ') }
+        : item.category
+          ? { categoria: item.category }
+          : {}),
+      ...(item.difficulty ? { dificultad: item.difficulty } : {}),
+      ...catalogMeta(item),
+    },
+  }));
+}
+
+function readMarkdownSource(item: IndexedMarkdownDocument): string {
+  if (!item.path) {
+    throw new Error(`El documento ${item.id} no tiene ruta de origen en el catálogo.`);
+  }
+  const absolutePath = path.resolve(__dirname, '../../', item.path);
+  return fs.readFileSync(absolutePath, 'utf-8');
 }
 
 export function buildRecipeDocumentChunks(
@@ -159,20 +244,22 @@ export function buildRecipeDocumentChunks(
     );
   }
 
-  const chunks = searchable.map((item): RagChunk => ({
-    id: `rec__${item.id}`,
-    text: `${item.title}. ${item.description || ''} ${item.fullText}`,
-    source: item.id,
-    sourceType: 'receta',
-    title: item.title,
-    tags: item.tags || [],
-    metadata: {
-      categoria: Array.isArray(item.category) ? item.category.join(', ') : item.category || '',
-      ...catalogMeta(item),
-    },
-  }));
-
-  return buildChunks(chunks);
+  return searchable.flatMap((item) =>
+    item.path
+      ? buildSectionedDocumentChunks(item, readMarkdownSource(item), 'receta')
+      : buildChunks([{
+          id: `rec__${item.id}`,
+          text: `${item.title}. ${item.description || ''} ${item.fullText}`,
+          source: item.id,
+          sourceType: 'receta',
+          title: item.title,
+          tags: item.tags || [],
+          metadata: {
+            categoria: Array.isArray(item.category) ? item.category.join(', ') : item.category || '',
+            ...catalogMeta(item),
+          },
+        }]),
+  );
 }
 
 export function chunkAllContent(): RagChunk[] {
@@ -244,15 +331,25 @@ export function chunkAllContent(): RagChunk[] {
 
   for (const d of BIBLIOTECA) {
     if (!d.id || !d.title) continue;
-    chunks.push({
-      id: `bib__${d.id}`,
-      text: `${d.title}. ${d.description || ''} ${d.fullText || ''}`,
-      source: d.id,
-      sourceType: 'biblioteca',
-      title: d.title,
-      tags: d.tags || [],
-      metadata: { categoria: d.category || '', dificultad: d.difficulty || '', autor: d.author || '', ...catalogMeta(d) },
-    });
+    if (typeof d.fullText === 'string' && d.fullText.trim() && d.path) {
+      chunks.push(...buildSectionedDocumentChunks(d, readMarkdownSource(d), 'biblioteca'));
+    } else {
+      chunks.push({
+        id: `bib__${d.id}`,
+        text: `${d.title}. ${d.description || ''} ${d.fullText || ''}`,
+        source: d.id,
+        sourceType: 'biblioteca',
+        title: d.title,
+        tags: d.tags || [],
+        metadata: {
+          ...(d.path ? { source_path: String(d.path) } : {}),
+          categoria: d.category || '',
+          dificultad: d.difficulty || '',
+          autor: d.author || '',
+          ...catalogMeta(d),
+        },
+      });
+    }
   }
 
   for (const r of RECETAS) {

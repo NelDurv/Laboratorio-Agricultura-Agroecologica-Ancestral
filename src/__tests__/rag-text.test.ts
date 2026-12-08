@@ -46,6 +46,16 @@ describe('chunkText (N-42)', () => {
     expect(chunkText(text)).toEqual([text]);
   });
 
+  it('mantiene juntos pasajes de hasta 750 caracteres por defecto', () => {
+    const text = Array.from({ length: 10 }, (_, i) =>
+      `Sección ${i} describe prácticas de conservación de suelo y agua.`,
+    ).join(' ');
+
+    expect(text.length).toBeGreaterThan(600);
+    expect(text.length).toBeLessThanOrEqual(750);
+    expect(chunkText(text)).toEqual([text]);
+  });
+
   it('respeta el límite de caracteres con texto normal', () => {
     const text = Array.from({ length: 60 }, (_, i) => `Frase número ${i} sobre compostaje.`).join(' ');
     const chunks = chunkText(text, 200);

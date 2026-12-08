@@ -86,13 +86,14 @@ docker compose -f docker-compose.dev.yml up -d
 
 ## Estado de conocimiento
 
-- Índice RAG: 5.095 chunks
+- Índice RAG: 4.343 chunks
 - Recetas Markdown `type: recipe` con cuerpo útil: indexadas en RAG y búsqueda local; IDs duplicados con `home-recetas` se rechazan
+- Fragmentación RAG: hasta 750 caracteres, conserva sección y ruta; muestra página solo cuando el Markdown declara `<!-- page: N -->`
 - Grafo: 3.851 nodos y 29.916 relaciones
 - Glosario: 1.383 términos canónicos
 - Comunidad: 2.468 preguntas canónicas y 115 variantes enlazadas
 - Catálogo: 73 elementos con identidad y hash de contenido
-- Evaluación RAG desplegada: MRR 0.823 ES y 0.633 EN (40 consultas ES, 24 EN)
+- Evaluación RAG desplegada: MRR 0.866 ES y 0.633 EN (40 consultas ES, 24 EN)
 
 Ambos resultados cumplen los gates vigentes de CI. Las cifras detalladas y su metodología están en el [Informe Técnico](INFORME_TECNICO.md).
 

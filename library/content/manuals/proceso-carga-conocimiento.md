@@ -307,10 +307,13 @@ el texto completo es obligatorio y debe ir en texto plano, sin Markdown.
 
 ### Tamaño y fragmentación
 
-Los textos largos se parten por párrafos y cada fragmento hereda un sufijo con
-su número. Un documento de diez mil caracteres genera varios vectores, y eso es
-normal. No conviene repetir el mismo texto en la descripción y en el texto
-completo, porque el indexador concatena ambos.
+El chunker usa un máximo de 750 caracteres y separa primero los documentos
+Markdown por encabezado. Cada fragmento conserva ruta, sección y ordinal; solo
+se muestra página cuando la fuente la declara con un marcador como
+`<!-- page: 14 -->`. Sin ese dato, Terra no inventa una página. Las citas de la
+respuesta muestran la ubicación disponible. Un documento de diez mil caracteres
+genera varios vectores, y eso es normal. No conviene repetir el mismo texto en la
+descripción y en el texto completo, porque el indexador concatena ambos.
 
 ## 5. Errores frecuentes
 

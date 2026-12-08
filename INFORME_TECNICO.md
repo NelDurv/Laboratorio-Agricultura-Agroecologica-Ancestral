@@ -125,7 +125,7 @@ El `docker-compose.yml` ofrece el despliegue de producción. El compose de desar
 
 | Métrica | Resultado | Estado |
 |---------|-----------|--------|
-| Chunks RAG | 5.091 | Actual |
+| Chunks RAG | 4.343 | Actual |
 | Vectores duplicados | 0 | Concluido |
 | Nodos del grafo | 3.851 | Actual |
 | Relaciones del grafo | 29.916 | Actual |
@@ -134,8 +134,8 @@ El `docker-compose.yml` ofrece el despliegue de producción. El compose de desar
 | Comunidad canónica | 2.468 + 115 variantes | Actual |
 | MRR español, línea base F6 | 0.861 | Histórico |
 | MRR inglés, línea base F6 | 0.667 | Histórico |
-| MRR español, pipeline desplegado (40 consultas) | 0.823 | Gate CI cumplido (≥0.80) |
-| Hit@5 / Hit@10 español | 0.925 / 0.950 | Gates CI cumplidos (≥0.90 / ≥0.90) |
+| MRR español, pipeline desplegado (40 consultas) | 0.866 | Gate CI cumplido (≥0.80) |
+| Hit@5 / Hit@10 español | 0.900 / 0.950 | Gates CI cumplidos (≥0.90 / ≥0.90) |
 | MRR inglés, pipeline desplegado (24 consultas) | 0.633 | Gate CI cumplido (≥0.60) |
 | Hit@5 / Hit@10 inglés | 0.750 / 0.792 | Gates CI cumplidos (≥0.70 / ≥0.75) |
 

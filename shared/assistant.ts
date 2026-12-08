@@ -12,6 +12,9 @@ export interface AnswerCitation {
   title: string;
   sourceType: string;
   resourceId?: string;
+  sourcePath?: string;
+  section?: string;
+  pageNumber?: string;
 }
 
 export interface KnowledgeAnswer {
@@ -48,6 +51,9 @@ export function isKnowledgeAnswer(value: unknown): value is KnowledgeAnswer {
       return typeof citation.id === 'string'
         && typeof citation.title === 'string'
         && typeof citation.sourceType === 'string'
-        && (citation.resourceId === undefined || typeof citation.resourceId === 'string');
+        && (citation.resourceId === undefined || typeof citation.resourceId === 'string')
+        && (citation.sourcePath === undefined || typeof citation.sourcePath === 'string')
+        && (citation.section === undefined || typeof citation.section === 'string')
+        && (citation.pageNumber === undefined || typeof citation.pageNumber === 'string');
     });
 }

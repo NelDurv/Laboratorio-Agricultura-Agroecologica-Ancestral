@@ -9,6 +9,7 @@
 import { createHash } from 'crypto';
 
 const ACCENTS = /[\u0300-\u036f]/g;
+export const DEFAULT_CHUNK_SIZE = 750;
 
 /** Slug legible: minúsculas, sin acentos, solo `[a-z0-9-]`. */
 export function slugify(text: string, maxLength = 60): string {
@@ -38,7 +39,7 @@ export function slugifyId(text: string, maxLength = 40): string {
  * palabras y, como último recurso, por caracteres: nunca devuelve un chunk
  * más grande que `maxLen`.
  */
-export function chunkText(text: string, maxLength = 600): string[] {
+export function chunkText(text: string, maxLength = DEFAULT_CHUNK_SIZE): string[] {
   const clean = (text || '').trim();
   if (!clean) return [];
   if (clean.length <= maxLength) return [clean];

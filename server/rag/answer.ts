@@ -33,6 +33,9 @@ function buildCitations(results: RagSearchResult[]): AnswerCitation[] {
       title: result.title || 'Fuente de conocimiento',
       sourceType: result.sourceType,
       ...(resourceId ? { resourceId } : {}),
+      ...(result.metadata.source_path ? { sourcePath: result.metadata.source_path } : {}),
+      ...(result.metadata.section ? { section: result.metadata.section } : {}),
+      ...(result.metadata.page_number ? { pageNumber: result.metadata.page_number } : {}),
     });
     if (citations.length === 3) break;
   }

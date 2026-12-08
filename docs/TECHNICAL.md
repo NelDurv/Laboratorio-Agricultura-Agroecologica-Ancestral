@@ -88,6 +88,11 @@ caracteres. El catálogo deriva su `fullText`; RAG y búsqueda local indexan est
 texto. Los IDs de recetas Markdown deben ser únicos frente al dataset
 `home-recetas`; una colisión detiene la indexación en vez de duplicar contenido.
 
+El chunker limita cada fragmento a 750 caracteres y divide documentos Markdown
+por encabezados y páginas explícitamente marcadas. Los metadatos conservan ruta,
+sección y número de fragmento; la página solo se indica si la fuente contiene
+un marcador como `<!-- page: 14 -->`. Las citas del chat muestran esa ubicación.
+
 Comandos:
 
 ```bash
@@ -216,13 +221,13 @@ Los servicios de datos deben conservarse en redes internas y volúmenes con nomb
 
 ## Estado verificable
 
-- RAG: 5.095 chunks.
+- RAG: 4.343 chunks.
 - Grafo: 3.851 nodos y 29.916 relaciones.
 - Glosario: 1.383 términos canónicos.
 - Comunidad: 2.468 preguntas canónicas y 115 variantes.
-- MRR español del pipeline desplegado: 0.823 (40 consultas).
+- MRR español del pipeline desplegado: 0.866 (40 consultas).
 - MRR inglés del pipeline desplegado: 0.633 (24 consultas).
-- Hit@5 / Hit@10: ES 0.925 / 0.950; EN 0.750 / 0.792.
+- Hit@5 / Hit@10: ES 0.900 / 0.950; EN 0.750 / 0.792.
 - Ambas evaluaciones cumplen los gates configurados en CI.
 - Duplicados de embedding: 0.
 

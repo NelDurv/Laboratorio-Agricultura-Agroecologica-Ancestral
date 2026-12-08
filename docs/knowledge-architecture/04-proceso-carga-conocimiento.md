@@ -42,24 +42,28 @@ representan una calibración estadística universal.
 |---|---|---|
 | Cursos base | `index.json` (`type: course`) | título + descripción |
 | Cursos avanzados | `index.json` (`type: course-advanced`) | título + objetivo |
-| Biblioteca | `index.json` (`type: document` o `manual` con `fullText`) | título + descripción + `fullText` |
+| Biblioteca | `index.json` (`type: document` o `manual` con `fullText`) | texto por sección + ruta de origen |
 | Recetas estructuradas | frontmatter de `home-recetas.md` → catálogo | título, ingredientes, pasos |
-| Recetas Markdown | catálogo (`type: recipe`, cuerpo ≥80 caracteres) | texto completo en RAG y búsqueda local |
+| Recetas Markdown | catálogo (`type: recipe`, cuerpo ≥80 caracteres) | texto seccionado + ruta en RAG y búsqueda local |
 | Mitos | `library/metadata/mitos.json` | mito, realidad, evidencia, acción |
 | Pilares | `library/metadata/pilares.json` | título, subtítulo, temas |
 | Glosario y comunidad | `library/metadata/knowledge-nodes.json` | `content` + `summary` + tags |
 | Aprendido | `rag_data/auto-learned.json` | pregunta + respuesta |
 | Portada | `index.json` (`id: inicio`) | hero |
 
-Los textos largos se parten en fragmentos con sufijo `__pN`. Por eso hoy hay
-**5.095 fragmentos**; la diferencia con las entradas son esos cortes (por
-ejemplo, dos nodos de comunidad superan los 600 caracteres y se parten en dos).
+Los textos largos se parten en fragmentos de hasta 750 caracteres con sufijo
+`__pN`; el índice actual contiene **4.343 fragmentos**. En documentos Markdown
+cada fragmento conserva la sección y la ruta de origen; las páginas solo se
+registran si el archivo incluye un marcador explícito como `<!-- page: 14 -->`.
 
 > ℹ️ `fullText` es una **copia derivada** del cuerpo del `.md`. Se regenera con
 > `npm run catalog:sync`; nunca se escribe a mano. El chunker indexa documentos,
 > manuales y recetas con `fullText`; las portadas se omiten porque sus datos
 > viven en datasets. Una receta Markdown con ID presente en `home-recetas`
-> detiene la indexación con un error explícito para evitar duplicados.
+> detiene la indexación con un error explícito para evitar duplicados. Para
+> conservar páginas originales, añade `<!-- page: N -->` en la posición
+> correspondiente; si no hay paginación conocida, Terra conserva sección y ruta
+> sin inventar un número de página.
 
 ---
 
@@ -581,8 +585,12 @@ antes de reconciliar los vectores.
 
 ### 4.3 Tamaño y fragmentación
 
-- `chunkText` parte por párrafos y limita el tamaño; los fragmentos heredan
-  `id__p0`, `id__p1`…
+- `chunkText` usa un máximo de 750 caracteres y respeta frases; los documentos
+  Markdown se separan primero por encabezado y conservan la ubicación.
+- Cada fragmento registra `source_path`, sección y ordinal. `page_number` solo
+  aparece cuando el Markdown declara el marcador `<!-- page: N -->`.
+- Los fragmentos heredan `id__p0`, `id__p1`…; las citas del chat muestran la
+  ruta, sección y página disponible.
 - Un documento de 10.000 caracteres genera varios vectores: es normal.
 - Evita duplicar el mismo texto en `description` y `fullText`; el chunker
   concatena ambos.
