@@ -50,7 +50,9 @@ ${body}
 
 ## Revisión editorial pendiente
 
-- Verificar autoría, fecha, procedencia y permiso de uso.
+- Identificar el tipo de fuente y registrar procedencia, contexto y atribución disponibles. Para saberes orales o tradicionales no se exige estudio científico ni autor individual; no inventar datos faltantes.
+- Confirmar consentimiento, atribución preferida y restricciones antes de publicar contenido compartido en confianza o culturalmente restringido.
+- Distinguir tradición o experiencia local de validación científica; revisar aparte seguridad, dosis y afirmaciones de eficacia.
 - Revisar datos, unidades, contexto territorial y recomendaciones prácticas.
 - Añadir una descripción breve y etiquetas canónicas antes de publicar.
 `;

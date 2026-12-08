@@ -17,6 +17,12 @@ describe('local knowledge preparer', () => {
     expect(validDraft).toContain('source: "Manual de campo"');
   });
 
+  it('allows traditional knowledge to be reviewed without requiring an individual author or scientific study', () => {
+    expect(validDraft).toContain('no se exige estudio científico ni autor individual');
+    expect(validDraft).toContain('Confirmar consentimiento, atribución preferida y restricciones');
+    expect(validDraft).toContain('Distinguir tradición o experiencia local de validación científica');
+  });
+
   it('rejects duplicate ids, unsupported types, and empty documents', () => {
     const invalidDraft = createKnowledgeDraft({
       id: 'suelo-vivo',

@@ -76,8 +76,15 @@ Acepta archivos `.md` y `.txt` de hasta 1 MB. También permite `--author`,
 `--id` y `--output`; por defecto crea `knowledge-drafts/{id}.md`. Conserva el
 original, valida los metadatos y comprueba que la sección de contenido fuente no
 esté vacía. No extrae PDF/DOCX, no escribe dentro de `library/` ni modifica
-catálogo, grafo o vectores. El borrador debe revisarse por autoría, permiso de
-uso, procedencia, duplicados, datos y recomendaciones antes de publicarse.
+catálogo, grafo o vectores. El borrador debe revisarse por tipo de fuente,
+procedencia y contexto disponibles, consentimiento y preferencias de
+atribución cuando corresponda,
+duplicados, datos y recomendaciones antes de publicarse. La falta de estudios
+científicos o de un autor individual verificable no impide conservar y compartir
+sabiduría tradicional; debe identificarse como conocimiento oral, ancestral o
+comunitario, sin presentarlo como validación científica. El contenido
+confidencial o sujeto a restricciones culturales requiere autorización antes
+de publicarse.
 
 ## 3. Las once etapas
 
@@ -89,12 +96,29 @@ del usuario debería responder ese dato.
 
 ### Etapa 2. Reunir y validar la fuente
 
-Identifica autor, fecha y licencia. Si no hay una fuente verificable, el dato no
-entra. Comprueba que no exista ya buscando el título en el catálogo, en el
-glosario y en el grafo. Elimina datos personales: en las preguntas de comunidad
-solo se cifran el nombre, el contacto y el teléfono; el texto editorial nunca
-lleva nombres, correos ni teléfonos. El idioma es español, con tono claro,
-práctico y cálido, sin promesas médicas.
+Identifica el tipo de fuente y registra lo que se conozca sobre su origen,
+fecha, contexto y atribución. Para fuentes documentales, registra autor,
+referencia y licencia o permiso cuando estén disponibles. Para saberes
+ancestrales u orales, no exijas un estudio científico ni un autor individual:
+registra la tradición, comunidad o territorio de origen si es seguro y
+autorizado, quién la comparte solo si acepta ser identificado, y las
+condiciones o variantes relevantes. No inventes datos de procedencia; si
+faltan, indícalo expresamente.
+
+Distingue el conocimiento tradicional o la experiencia local de una afirmación
+validada científicamente. La revisión científica no es requisito para
+documentar la tradición, pero no se deben atribuirle pruebas que no tiene.
+Revisa aparte seguridad, dosis y afirmaciones de eficacia antes de presentarlas
+como recomendaciones verificadas. Respeta el consentimiento, la atribución
+preferida y las restricciones de uso; no publiques testimonios compartidos en
+confianza ni conocimientos culturalmente restringidos sin autorización
+adecuada.
+
+Comprueba que no exista ya buscando el título en el catálogo, en el glosario y
+en el grafo. Elimina datos personales: en las preguntas de comunidad solo se
+cifran el nombre, el contacto y el teléfono; el texto editorial nunca lleva
+nombres, correos ni teléfonos. El idioma es español, con tono claro, práctico y
+cálido, sin promesas médicas.
 
 ### Etapa 3. Normalizar el contenido
 

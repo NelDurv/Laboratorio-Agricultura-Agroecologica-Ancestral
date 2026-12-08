@@ -98,9 +98,14 @@ catálogo publicado.
 
 El borrador queda fuera de `library/`. La herramienta no modifica el catálogo,
 el grafo, los vectores ni la fuente original; tampoco extrae PDF/DOCX ni publica
-automáticamente. Una persona debe verificar autoría, permiso de uso, datos,
-unidades, duplicados y adecuación editorial, y solo después integrar el
-contenido en su almacén canónico según las etapas siguientes.
+automáticamente. Una persona debe identificar el tipo de fuente, registrar la
+procedencia y el contexto disponibles, revisar consentimiento y preferencias de
+atribución cuando corresponda, además de comprobar datos, unidades, duplicados
+y adecuación editorial. La falta de estudios científicos o de un autor
+individual verificable no impide conservar y compartir sabiduría tradicional;
+se debe identificar como conocimiento oral, ancestral o comunitario, sin
+presentarlo como validación científica. El contenido confidencial o sujeto a
+restricciones culturales requiere autorización antes de publicarse.
 
 ### Etapa 0 — Clasificar la información
 
@@ -118,13 +123,28 @@ determina el almacén canónico y los pasos siguientes.
 
 ### Etapa 1 — Reunir y validar la fuente
 
-1. Identifica autor, fecha y licencia. Si no hay fuente verificable, no entra.
-2. Comprueba que no existe ya: busca el título en `index.json`, en el glosario y
+1. Identifica el tipo de fuente y registra lo que se conozca sobre su origen,
+   fecha, contexto y atribución. Para fuentes documentales, registra autor,
+   referencia y licencia o permiso cuando estén disponibles. Para saberes
+   ancestrales u orales, no exijas un estudio científico ni un autor individual:
+   registra la tradición, comunidad o territorio de origen si es seguro y
+   autorizado, quién la comparte solo si acepta ser identificado, y las
+   condiciones o variantes relevantes. No inventes datos de procedencia; si
+   faltan, indícalo expresamente.
+2. Distingue el conocimiento tradicional o la experiencia local de una
+   afirmación validada científicamente. La revisión científica no es requisito
+   para documentar la tradición, pero no se deben atribuirle pruebas que no
+   tiene. Revisa aparte seguridad, dosis y afirmaciones de eficacia antes de
+   presentarlas como recomendaciones verificadas.
+3. Respeta el consentimiento, la atribución preferida y las restricciones de
+   uso. No publiques testimonios compartidos en confianza ni conocimientos
+   culturalmente restringidos sin autorización adecuada.
+4. Comprueba que no existe ya: busca el título en `index.json`, en el glosario y
    en `knowledge-nodes.json`.
-3. Descarta datos personales (PII). En las preguntas de comunidad, `name`,
+5. Descarta datos personales (PII). En las preguntas de comunidad, `name`,
    `contact` y `phone` se cifran con `encryptPII` (`server/utils/crypto.ts`);
    el contenido editorial nunca lleva nombres, teléfonos ni correos.
-4. Idioma: español. Tono: claro, práctico y cálido, sin promesas médicas.
+6. Idioma: español. Tono: claro, práctico y cálido, sin promesas médicas.
 
 ### Etapa 2 — Normalizar el contenido
 
