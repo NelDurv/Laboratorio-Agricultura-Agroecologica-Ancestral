@@ -156,7 +156,7 @@ jobs:
         run: npm run test:e2e
 
   rag-eval:
-    name: RAG Evaluation (MRR/Hit@K)
+    name: RAG Evaluation (deployed benchmark)
     runs-on: ubuntu-latest
     # La primera ejecución descarga el modelo de embeddings (~90 MB) y evalúa
     # el corpus completo; 30 min se quedaba corto en runners fríos (D-08).
@@ -174,8 +174,22 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Run RAG evaluation
-        run: npm run test:ragas
+      - name: Evaluate deployed pipeline — Spanish
+        env:
+          RAG_EVAL_MIN_MRR: '0.80'
+          RAG_EVAL_MIN_HIT5: '0.90'
+          RAG_EVAL_MIN_HIT10: '0.90'
+        run: npm run test:rag -- --mode=deployed
+
+      - name: Evaluate deployed pipeline — English
+        env:
+          RAG_EVAL_MIN_MRR: '0.60'
+          RAG_EVAL_MIN_HIT5: '0.70'
+          RAG_EVAL_MIN_HIT10: '0.75'
+        run: npm run test:rag -- --mode=deployed --golden=scripts/fixtures/rag-benchmark-en.json
+
+      - name: Evaluate answer grounding and abstention
+        run: npm run test:rag-answers
 
   build:
     name: Build Frontend & Backend

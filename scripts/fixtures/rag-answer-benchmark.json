@@ -1,0 +1,11 @@
+[
+  { "id": "supported-bokashi", "query": "¿Cómo se elabora abono fermentado tipo bokashi?", "expected": "answered" },
+  { "id": "supported-seeds", "query": "Conservación de semillas criollas", "expected": "answered" },
+  { "id": "supported-sulfocalcic", "query": "Preparación del caldo sulfocálcico", "expected": "answered" },
+  { "id": "supported-frost", "query": "Protección contra heladas y frío", "expected": "answered" },
+  { "id": "out-of-domain-capital", "query": "¿Cuál es la capital de Japón?", "expected": "abstained-low-confidence" },
+  { "id": "out-of-domain-phone", "query": "¿Cómo reparo la pantalla de un teléfono móvil?", "expected": "abstained-low-confidence" },
+  { "id": "out-of-domain-football", "query": "¿Quién ganó el mundial de fútbol de 2018?", "expected": "abstained-low-confidence" },
+  { "id": "ambiguous-dose", "query": "¿Qué dosis aplico?", "expected": "needs-clarification" },
+  { "id": "ambiguous-fertilizer", "query": "¿Cuánto fertilizante debo usar?", "expected": "needs-clarification" }
+]

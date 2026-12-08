@@ -1,3 +1,5 @@
+import type { AnswerProfile } from '../../../shared/assistant';
+
 export const STORAGE_KEYS = {
   MESSAGES: 'aa_messages',
   WORKSPACE: 'aa_workspace',
@@ -6,6 +8,7 @@ export const STORAGE_KEYS = {
   COLLECTED_ANSWERS: 'aa_collected_answers',
   LAST_PLAN: 'aa_last_plan',
   LAYERS: 'aa_layers',
+  ANSWER_PROFILE: 'aa_answer_profile',
 } as const;
 
 export interface PersistedState {
@@ -15,6 +18,7 @@ export interface PersistedState {
   collectedAnswers: Record<string, string>;
   lastPlan: import('../../core/engine/types').Plan | null;
   layers: import('../../contexts/BrainContext').Layer[];
+  answerProfile: AnswerProfile;
 }
 
 function isStorageAvailable(): boolean {
@@ -37,6 +41,7 @@ type StorageSchema = {
   [STORAGE_KEYS.COLLECTED_ANSWERS]: PersistedState['collectedAnswers'];
   [STORAGE_KEYS.LAST_PLAN]: PersistedState['lastPlan'];
   [STORAGE_KEYS.LAYERS]: PersistedState['layers'];
+  [STORAGE_KEYS.ANSWER_PROFILE]: PersistedState['answerProfile'];
   [STORAGE_KEYS.SESSION_ID]: string;
 };
 

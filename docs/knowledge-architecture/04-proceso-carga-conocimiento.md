@@ -14,16 +14,27 @@ UI de forma íntegra, trazable y reversible.
 ```
 POST /api/knowledge/ask  (o el chat del asistente)
   └─ AssistantOrchestrator.processQuery
-       ├─ KnowledgeEngine.search          → fusiona dos proveedores
-       │    ├─ MarkdownProvider           → index.json + cuerpo de los .md (búsqueda por palabra)
-       │    └─ RAGProvider                → searchChunks (denso + BM25, umbral 0.3)
-       │         └─ ChromaDB  o  rag_data/vectors.json (fallback)
-       └─ generateAnswer                  → Gemini si hay GEMINI_API_KEY
-                                            si no, modo offline con los 5 mejores fragmentos
+       ├─ searchChunks (una sola recuperación)
+       │    └─ ChromaDB o rag_data/vectors.json (fallback)
+       └─ política de evidencia y generación
+            ├─ abstención/aclaración si no hay anclaje suficiente
+            └─ Gemini o extractos locales usando los mismos fragmentos filtrados
 ```
 
 Consecuencia práctica: **si el dato no está en el índice o en los vectores, Terra
 no lo ve**, aunque el archivo exista en disco.
+
+El feedback del chat es una señal pendiente de revisión; no agrega respuestas a
+`auto-learned.json` ni cambia el índice. Solo una incorporación editorial
+validada puede convertirse en conocimiento publicado e indexado.
+
+La respuesta contiene estado, perfil aplicado, citas y número de fragmentos. La
+política usa un umbral de puntuación interno junto con coincidencias en el título
+o varias coincidencias léxicas en el contenido; no interpreta el score como
+probabilidad. Los mismos resultados aceptados alimentan generación, fallback y
+citas. El benchmark reproducible de respuestas se ejecuta con
+`npm run test:rag-answers`; sus fixtures comprueban casos conocidos y no
+representan una calibración estadística universal.
 
 ### 1.1 Fuentes que alimentan el RAG (`server/rag/chunker.ts`)
 
@@ -40,7 +51,7 @@ no lo ve**, aunque el archivo exista en disco.
 | Portada | `index.json` (`id: inicio`) | hero |
 
 Los textos largos se parten en fragmentos con sufijo `__pN`. Por eso hoy hay
-**5.089 fragmentos**; la diferencia con las entradas son esos cortes (por
+**5.091 fragmentos**; la diferencia con las entradas son esos cortes (por
 ejemplo, dos nodos de comunidad superan los 600 caracteres y se parten en dos).
 
 > ℹ️ `fullText` es una **copia derivada** del cuerpo del `.md`. Se regenera con
@@ -69,6 +80,27 @@ ejemplo, dos nodos de comunidad superan los 600 caracteres y se parten en dos).
 ---
 
 ## 3. Etapas del proceso
+
+### Etapa previa — Preparar un borrador local (opcional)
+
+Para organizar una fuente antes de publicarla se puede usar el preparador local:
+
+```powershell
+npm run knowledge:prepare -- --input=fuente.txt --title="Título" --type=document --source="URL o referencia"
+```
+
+Acepta archivos `.md` y `.txt` de hasta 1 MB. También permite `--author`,
+`--id` y `--output`; por defecto deriva el ID del título y crea
+`knowledge-drafts/{id}.md`. El preparador conserva el original, genera un
+borrador con una sección de contenido fuente y checklist editorial y valida el
+tipo, el ID, la procedencia y que exista contenido real. Compara IDs con el
+catálogo publicado.
+
+El borrador queda fuera de `library/`. La herramienta no modifica el catálogo,
+el grafo, los vectores ni la fuente original; tampoco extrae PDF/DOCX ni publica
+automáticamente. Una persona debe verificar autoría, permiso de uso, datos,
+unidades, duplicados y adecuación editorial, y solo después integrar el
+contenido en su almacén canónico según las etapas siguientes.
 
 ### Etapa 0 — Clasificar la información
 
@@ -408,7 +440,12 @@ npm run community:dedupe -- --dry-run  # 0 filas duplicadas en comunidad Q&A
 npm run library:fulltext -- --dry-run  # debe reportar 0 actualizados
 npm run rag:verify      # chunks del chunker vs rag_data/vectors.json
 npm run test:rag        # MRR contra la línea base (si tocaste el RAG)
+npm run test:rag-answers # abstención y anclaje de evidencia
 ```
+
+`test:rag-answers` consulta el pipeline desplegado/fallback para los casos del
+fixture y verifica el estado de respuesta esperado; no reemplaza la revisión
+humana de exactitud agronómica ni evalúa la calidad lingüística de Gemini.
 
 `graph:clean -- --dry-run` informa cuántas auto-relaciones, pares `(id, tipo)`
 duplicados y referencias rotas hay en `knowledge-nodes.json`; sin `--dry-run`

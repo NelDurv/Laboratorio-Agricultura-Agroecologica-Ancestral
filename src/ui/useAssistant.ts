@@ -4,8 +4,7 @@
 import { useCallback } from 'react';
 import { useUIStore, executeCommand, Message } from './store';
 
-// URL de tu API (ajusta el puerto si es diferente)
-const API_URL = 'http://localhost:3001/api/knowledge/ask';
+const API_URL = '/api/knowledge/ask';
 
 export function useAssistant() {
   const {
@@ -40,7 +39,7 @@ export function useAssistant() {
       const response = await fetch(API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ query }),
+        body: JSON.stringify({ query, profile: 'community' }),
       });
 
       if (!response.ok) {

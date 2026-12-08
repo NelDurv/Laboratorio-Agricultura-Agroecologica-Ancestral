@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react';
+import { render, within } from '@testing-library/react';
 import { screen } from '@testing-library/dom';
 import { describe, it, expect } from 'vitest';
 import App from '../App';
@@ -23,9 +23,10 @@ describe('App - navegacion y estructura', () => {
 describe('App - funcionalidad de tabs', () => {
   it('tiene 6 tabs de navegacion', () => {
     render(<App />);
+    const navigation = within(screen.getByRole('navigation', { name: 'Navegación principal' }));
     const tabNames = ['Inicio', 'Campus', 'Biblioteca', 'Recursos', 'Comunidad', 'Instituciones'];
     tabNames.forEach(name => {
-      expect(screen.getByText(name)).toBeInTheDocument();
+      expect(navigation.getByText(name)).toBeInTheDocument();
     });
   });
 

@@ -87,7 +87,19 @@ function Footer({ compact = false }: { compact?: boolean }) {
 function OldLayout() {
   const { dataSaver } = useUI();
   const location = useLocation();
-  const { isChatOpen, toggleChat, unreadCount, layers, messages, sendMessage, clearConversation } = useBrain();
+  const {
+    isChatOpen,
+    toggleChat,
+    unreadCount,
+    layers,
+    messages,
+    sendMessage,
+    clearConversation,
+    openResourceLayer,
+    submitFeedback,
+    answerProfile,
+    setAnswerProfile,
+  } = useBrain();
 
   // Dynamic column spans for 3-column layout: chat | layers | content
   const hasLayers = layers.length > 0;
@@ -136,7 +148,15 @@ function OldLayout() {
 
           <div className="h-full md:min-h-0 rounded-none md:rounded-xl overflow-hidden border-0 md:border border-stone-200 shadow-xs bg-white">
             <ErrorBoundary>
-              <ConversationPanel messages={messages} onSend={sendMessage} onClear={clearConversation} />
+              <ConversationPanel
+                messages={messages}
+                onSend={sendMessage}
+                onClear={clearConversation}
+                onFeedback={(messageId, rating) => submitFeedback(messageId, rating === 'up' ? 'good' : 'bad')}
+                onSourceClick={openResourceLayer}
+                answerProfile={answerProfile}
+                onAnswerProfileChange={setAnswerProfile}
+              />
             </ErrorBoundary>
           </div>
         </div>
@@ -204,7 +224,19 @@ function NewLayout() {
   const { dataSaver } = useUI();
   const location = useLocation();
   const isChatOverlay = useIsBelowDesktop();
-  const { isChatOpen, toggleChat, unreadCount, layers, messages, sendMessage, clearConversation, openResourceLayer } = useBrain();
+  const {
+    isChatOpen,
+    toggleChat,
+    unreadCount,
+    layers,
+    messages,
+    sendMessage,
+    clearConversation,
+    openResourceLayer,
+    submitFeedback,
+    answerProfile,
+    setAnswerProfile,
+  } = useBrain();
   const mobileTitleId = useId();
 
   return (
@@ -270,6 +302,10 @@ function NewLayout() {
                       messages={messages}
                       onSend={sendMessage}
                       onClear={clearConversation}
+                      onFeedback={(messageId, rating) => submitFeedback(messageId, rating === 'up' ? 'good' : 'bad')}
+                      onSourceClick={openResourceLayer}
+                      answerProfile={answerProfile}
+                      onAnswerProfileChange={setAnswerProfile}
                       onAssistantSuggestionClick={(s) => handleAssistantSuggestion(s, sendMessage, openResourceLayer)}
                     />
                   </ErrorBoundary>

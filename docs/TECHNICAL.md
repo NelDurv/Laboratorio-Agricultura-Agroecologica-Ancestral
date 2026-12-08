@@ -106,13 +106,24 @@ npm run docs:sync
 
 Secuencia:
 
-1. Leer el catálogo y los datos consolidados.
-2. Crear fragmentos con identidad estable.
-3. Calcular embeddings.
-4. Consultar ChromaDB o usar el índice JSON.
-5. Comprimir o combinar contexto.
-6. Generar una respuesta con referencias disponibles.
+1. La interfaz envía las preguntas factuales a `POST /api/knowledge/ask`; la ruta valida consulta y perfil.
+2. `AssistantOrchestrator` recupera fragmentos una sola vez con `searchChunks`.
+3. La política filtra resultados por puntuación mínima interna y anclaje léxico (título o varias coincidencias en el contenido).
+4. Si no hay evidencia relacionada, devuelve abstención o pide contexto antes de invocar Gemini.
+5. Si hay evidencia, el mismo conjunto filtrado alimenta el contexto, el fallback local y las citas verificables.
 
+La respuesta comparte el contrato de `shared/assistant.ts`: estado (`answered`,
+abstención, aclaración o `fallback-local`), perfil aplicado, citas y número de
+fragmentos. Los perfiles `beginner`, `technical` y `community` modifican la
+presentación, no la recuperación ni la decisión de evidencia. El score interno
+no se muestra como probabilidad. El benchmark de política y abstención está en
+`scripts/fixtures/rag-answer-benchmark.json` y se ejecuta con
+`npm run test:rag-answers`; es una comprobación determinista de casos, no una
+calibración estadística universal.
+
+El chat mantiene `GoalProcessor` para acciones locales y navegación; las
+preguntas factuales usan la API. Si el servicio falla, la interfaz informa el
+fallo y ofrece la respuesta local básica, sin simular un estado de respuesta RAG.
 ## Comandos RAG
 
 ```bash
@@ -165,6 +176,7 @@ No se debe usar `rag:library` sin controlar la bandera `ALLOW_LIBRARY_INDEXER=1`
 npm run lint
 npm run test
 npm run test:data
+npm run test:rag-answers
 npm run test:coverage
 npm run test:e2e
 npm run build
@@ -173,6 +185,17 @@ npm run catalog:check
 ```
 
 Vitest cubre unidades, contratos e integridad de datos. Playwright cubre navegación y flujos críticos.
+
+## Preparación de conocimiento
+
+`npm run knowledge:prepare -- --input=archivo.txt` acepta Markdown o texto
+plano de hasta 1 MB y crea un borrador Markdown bajo `knowledge-drafts/`. Se
+pueden indicar `--title`, `--type`, `--source`, `--author`, `--id` y `--output`.
+El comando valida el tipo y el ID frente al catálogo, no modifica el original y
+rechaza salidas dentro de `library/`. La herramienta no extrae PDF/DOCX, no
+publica ni actualiza catálogo, grafo o vectores; una persona debe revisar el
+borrador y seguir el proceso editorial antes de incorporarlo a la fuente
+canónica.
 
 ## Docker
 
@@ -187,12 +210,14 @@ Los servicios de datos deben conservarse en redes internas y volúmenes con nomb
 
 ## Estado verificable
 
-- RAG: 5.089 chunks.
+- RAG: 5.091 chunks.
 - Grafo: 3.851 nodos y 29.916 relaciones.
 - Glosario: 1.383 términos canónicos.
 - Comunidad: 2.468 preguntas canónicas y 115 variantes.
-- MRR español: 0.861.
-- MRR inglés: 0.667, con mejora pendiente.
+- MRR español del pipeline desplegado: 0.823 (40 consultas).
+- MRR inglés del pipeline desplegado: 0.633 (24 consultas).
+- Hit@5 / Hit@10: ES 0.925 / 0.950; EN 0.750 / 0.792.
+- Ambas evaluaciones cumplen los gates configurados en CI.
 - Duplicados de embedding: 0.
 
 ## Referencias

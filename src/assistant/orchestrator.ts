@@ -1,13 +1,13 @@
 // src/assistant/orchestrator.ts
-// Assistant Orchestrator: integra Knowledge Engine + RAG + Gemini
+// Assistant Orchestrator: una recuperación RAG compartida por respuesta y citas.
 
-import { KnowledgeEngine } from '../knowledge/engine';
-import { KnowledgeItem } from '../providers/IProvider';
-import { generateAnswer as ragGenerateAnswer } from '../../server/rag/answer';
+import type { AnswerProfile, KnowledgeAnswer } from '../../shared/assistant';
+import { generateAnswerFromResults } from '../../server/rag/answer';
+import { searchChunks } from '../../server/rag/chroma';
+import type { RagSearchResult } from '../../server/rag/types';
+import type { KnowledgeItem, KnowledgeItemType } from '../providers/IProvider';
 
-export interface AssistantResponse {
-  answer: string;
-  sources: KnowledgeItem[];
+export interface AssistantResponse extends KnowledgeAnswer {
   commands: AssistantCommand[];
   metadata: {
     executionTime: number;
@@ -23,35 +23,27 @@ export interface AssistantCommand {
 }
 
 export class AssistantOrchestrator {
-  private engine: KnowledgeEngine;
   private conversationHistory: Array<{ query: string; response: AssistantResponse }> = [];
 
-  constructor() {
-    this.engine = new KnowledgeEngine();
-  }
-
-  async processQuery(query: string): Promise<AssistantResponse> {
+  async processQuery(query: string, profile: AnswerProfile = 'community'): Promise<AssistantResponse> {
     const startTime = Date.now();
-
-    // 1. Analizar intent (simplificado por ahora)
     const intent = this.analyzeIntent(query);
-
-    // 2. Buscar en Knowledge Engine
-    const searchResult = await this.engine.search(query, { limit: 5 });
-
-    // 3. Generar respuesta
-    const answer = await this.generateAnswer(query, searchResult.results, intent);
-
-    // 4. Generar comandos para la UI
-    const commands = this.generateCommands(searchResult.results, intent);
+    const results = await searchChunks(query, 5);
+    const answer = await generateAnswerFromResults(query, results, profile);
+    const citedChunkIds = new Set(answer.sources.map(source => source.id));
+    const knowledgeItems = results
+      .filter(result => citedChunkIds.has(result.chunkId))
+      .map(toKnowledgeItem);
+    const commands = answer.sources.length > 0
+      ? this.generateCommands(knowledgeItems, intent)
+      : [];
 
     const response: AssistantResponse = {
-      answer,
-      sources: searchResult.results,
+      ...answer,
       commands,
       metadata: {
         executionTime: Date.now() - startTime,
-        providersUsed: searchResult.providersUsed,
+        providersUsed: results.length > 0 ? ['rag'] : [],
         intent,
       },
     };
@@ -77,66 +69,6 @@ export class AssistantOrchestrator {
     return 'unknown';
   }
 
-  private async generateAnswer(query: string, sources: KnowledgeItem[], intent: string): Promise<string> {
-    if (sources.length === 0) {
-      return 'No encontré información relevante sobre ese tema. ¿Podrías reformular tu pregunta?';
-    }
-
-    try {
-      // Llamar al pipeline RAG+Gemini del servidor
-      const ragResult = await ragGenerateAnswer(query, 5);
-      if (ragResult.answer) {
-        // Agregar fuentes locales al final si el RAG no las incluyó
-        let answer = ragResult.answer;
-        if (!answer.includes('Fuentes:') && !answer.includes('[')) {
-          answer += `\n\n---\n*Fuentes: ${sources.length} documentos consultados*`;
-        }
-        return answer;
-      }
-    } catch {
-      // Fallback a plantillas si Gemini no está disponible
-    }
-
-    // Fallback: respuesta basada en plantillas
-    const topSource = sources[0];
-    let answer = '';
-
-    switch (intent) {
-      case 'define':
-        answer = `Según la información disponible, ${topSource.title} se refiere a:\n\n`;
-        if (topSource.content) {
-          answer += topSource.content.substring(0, 300) + '...';
-        }
-        break;
-
-      case 'learn':
-        answer = `Para ${query}, te recomiendo consultar:\n\n`;
-        sources.slice(0, 3).forEach((source, i) => {
-          answer += `${i + 1}. **${source.title}** (relevancia: ${(source.score || 0).toFixed(2)})\n`;
-        });
-        break;
-
-      case 'explore':
-        answer = `Encontré ${sources.length} recursos relacionados:\n\n`;
-        sources.forEach((source, i) => {
-          answer += `${i + 1}. **${source.title}** [${source.type}]\n`;
-          if (source.summary) {
-            answer += `   ${source.summary.substring(0, 100)}...\n`;
-          }
-        });
-        break;
-
-      default:
-        answer = `Basándome en la información disponible:\n\n`;
-        if (topSource.content) {
-          answer += topSource.content.substring(0, 400) + '...';
-        }
-    }
-
-    answer += `\n\n---\n*Fuentes: ${sources.length} documentos consultados*`;
-    return answer;
-  }
-
   private generateCommands(sources: KnowledgeItem[], intent: string): AssistantCommand[] {
     const commands: AssistantCommand[] = [];
 
@@ -152,7 +84,7 @@ export class AssistantOrchestrator {
     if (intent === 'explore' && sources.length > 0) {
       commands.push({
         action: 'open-panel',
-        target: sources[0].id,
+        target: String(sources[0].metadata.path || sources[0].id),
       });
     }
 
@@ -166,4 +98,33 @@ export class AssistantOrchestrator {
   clearHistory() {
     this.conversationHistory = [];
   }
+}
+
+function toKnowledgeItem(result: RagSearchResult): KnowledgeItem {
+  const type: KnowledgeItemType = result.sourceType === 'course32'
+    ? 'course-advanced'
+    : result.sourceType === 'glosario'
+      ? 'term'
+      : result.sourceType === 'comunidad' || result.sourceType === 'pilar' || result.sourceType === 'mito'
+        ? 'concept'
+        : result.sourceType === 'receta'
+          ? 'recipe'
+          : result.sourceType === 'course'
+            ? 'course'
+            : 'document';
+
+  return {
+    id: result.chunkId,
+    type,
+    title: result.title,
+    content: result.text,
+    summary: result.text.slice(0, 200),
+    metadata: {
+      source: 'rag',
+      path: result.source,
+      sourceType: result.sourceType,
+      tags: result.tags,
+    },
+    score: result.score,
+  };
 }

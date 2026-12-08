@@ -57,11 +57,19 @@ npm run api
 | `npm run test` | Ejecutar pruebas Vitest |
 | `npm run test:data` | Validar datasets, grafo y TAZ |
 | `npm run test:e2e` | Ejecutar pruebas Playwright |
+| `npm run test:rag-answers` | Validar abstención y evidencia de respuestas |
 | `npm run catalog:sync` | Regenerar el índice del catálogo |
 | `npm run catalog:check` | Comprobar sincronización del catálogo |
+| `npm run knowledge:prepare -- --input=archivo.txt` | Crear un borrador local sin publicarlo |
 | `npm run rag:reconcile` | Actualizar incrementalmente el índice RAG |
 | `npm run rag:verify` | Verificar IDs, textos y metadatos del RAG |
 | `npm run rag:reindex:batched` | Reindexar por lotes con progreso resumible |
+
+El chat usa `POST /api/knowledge/ask` para preguntas factuales: una recuperación
+compartida alimenta la política de evidencia, las citas y la respuesta. Si la
+evidencia no es suficiente, Terra se abstiene; una calificación de respuesta no
+incorpora contenido automáticamente. El preparador solo genera borradores fuera
+de `library/`; la revisión y publicación siguen siendo manuales.
 
 ## Docker
 
@@ -78,14 +86,14 @@ docker compose -f docker-compose.dev.yml up -d
 
 ## Estado de conocimiento
 
-- Índice RAG: 5.089 chunks
+- Índice RAG: 5.091 chunks
 - Grafo: 3.851 nodos y 29.916 relaciones
 - Glosario: 1.383 términos canónicos
 - Comunidad: 2.468 preguntas canónicas y 115 variantes enlazadas
 - Catálogo: 73 elementos con identidad y hash de contenido
-- Evaluación RAG actual: MRR 0.861 ES y 0.667 EN
+- Evaluación RAG desplegada: MRR 0.823 ES y 0.633 EN (40 consultas ES, 24 EN)
 
-El resultado EN conserva el gate de mejora pendiente definido en el plan F6. Las cifras detalladas y su metodología están en el [Informe Técnico](INFORME_TECNICO.md).
+Ambos resultados cumplen los gates vigentes de CI. Las cifras detalladas y su metodología están en el [Informe Técnico](INFORME_TECNICO.md).
 
 ## Documentación
 

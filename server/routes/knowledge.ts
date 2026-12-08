@@ -10,7 +10,7 @@ import { getKnowledgeEngine } from '../knowledge/engine-instance';
 import { buildCoursesCatalog } from '../knowledge/catalog';
 import { encryptPII } from '../utils/crypto';
 import { logger } from '../observability/logger';
-import { communityQuestionLimiter, readRateLimitHeaders } from '../middleware/rate-limit';
+import { answerLimiter, communityQuestionLimiter, readRateLimitHeaders } from '../middleware/rate-limit';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -31,6 +31,11 @@ const communityQuestionSchema = z.object({
   contact: z.string().trim().min(1, 'El contacto es obligatorio').max(120),
   phone: z.string().trim().max(30).optional().default(''),
   question: z.string().trim().min(1, 'La pregunta es obligatoria').max(1000),
+});
+
+const askSchema = z.object({
+  query: z.string().trim().min(1).max(500),
+  profile: z.enum(['beginner', 'technical', 'community']).default('community'),
 });
 
 // El middleware de API Key vive en `server/middleware/auth.ts` para que `routes/rag.ts`
@@ -388,18 +393,20 @@ router.get('/status', async (_req: Request, res: Response) => {
   }
 });
 
-// POST /api/knowledge/ask (para el Orchestrator completo)
-router.post('/ask', async (req: Request, res: Response) => {
+// POST /api/knowledge/ask — recuperación, abstención y citas en una sola ruta.
+router.post('/ask', answerLimiter, async (req: Request, res: Response) => {
   try {
-    const { query } = req.body;
-
-    if (!query || typeof query !== 'string') {
-      return res.status(400).json({ error: 'Field "query" is required' });
+    const parsed = askSchema.safeParse(req.body);
+    if (!parsed.success) {
+      return res.status(400).json({
+        error: 'Parámetros inválidos',
+        details: parsed.error.flatten().fieldErrors,
+      });
     }
 
     const mod = await import('../../src/assistant/orchestrator');
     const orchestrator = new mod.AssistantOrchestrator();
-    const response = await orchestrator.processQuery(query);
+    const response = await orchestrator.processQuery(parsed.data.query, parsed.data.profile);
 
     res.json(response);
   } catch (error) {

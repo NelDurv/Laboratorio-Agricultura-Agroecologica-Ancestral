@@ -5,8 +5,10 @@ export type FeedbackRating = 'good' | 'bad';
 export interface FeedbackEntry {
   messageId: string;
   query: string;
+  answer: string;
   intentType: string;
   rating: FeedbackRating;
+  status: 'pending-review' | 'reviewed';
   timestamp: number;
 }
 

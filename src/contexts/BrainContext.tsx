@@ -1,8 +1,10 @@
 import React, { createContext, useContext, useState, useCallback, useRef, useEffect, type ReactNode } from 'react';
+import type { AnswerCitation, AnswerProfile, AnswerStatus, KnowledgeAnswer } from '../../shared/assistant';
+import { isAnswerProfile, isKnowledgeAnswer } from '../../shared/assistant';
 import { searchNodes, getNode } from '../core/knowledge/graph';
 import type { KnowledgeNode } from '../core/knowledge/types';
 import { createWorkspace, closeWorkspace as closeWs, togglePanelState, goalProcessor } from '../core/engine';
-import type { Plan, Workspace, Panel, ClarificationQuestion, IntentType, IntentContext } from '../core/engine';
+import type { Plan, Workspace, Panel, ClarificationQuestion, GoalStatus, IntentType, IntentContext } from '../core/engine';
 import {
   answerClarification,
   buildClarificationSuggestions,
@@ -12,7 +14,6 @@ import {
 } from '../core/engine/clarificationFlow';
 import { storage, STORAGE_KEYS, getSessionId, trimMessages } from '../core/persistence';
 import { submitFeedback as saveFeedback, getFeedbackStats } from '../core/feedback';
-import { addLearnedQA } from '../services/learnedQA.service';
 import { eventBus } from '../core/events';
 import { registerOpenResourceBridge } from '../core/appBridge';
 import { scrollBehavior } from '../utils/motion';
@@ -30,6 +31,9 @@ export interface Message {
   content: string;
   timestamp: number;
   suggestions?: Suggestion[];
+  sources?: AnswerCitation[];
+  answerStatus?: AnswerStatus;
+  answerProfile?: AnswerProfile;
 }
 
 export interface Suggestion {
@@ -64,6 +68,8 @@ export interface BrainState {
   workspace: Workspace | null;
   submitFeedback: (messageId: string, rating: 'good' | 'bad') => void;
   feedbackStats: { total: number; good: number; bad: number; ratio: number; topIntents: { intent: string; good: number; bad: number }[] };
+  answerProfile: AnswerProfile;
+  setAnswerProfile: (profile: AnswerProfile) => void;
   pendingClarifications: ClarificationQuestion[] | null;
   intentHistory: IntentType[];
   sendMessage: (text: string) => void;
@@ -89,6 +95,80 @@ const INITIAL_SUGGESTIONS: Suggestion[] = [];
 
 const NO_CLARIFICATION_ANSWER =
   'Con la información que me diste, no tengo suficientes datos para darte una respuesta precisa. Te sugiero consultar en la sección de Recursos o Biblioteca para más información.';
+
+const SOCIAL_MESSAGE_PATTERN = /^(hola|buenos días|buenas tardes|buenas noches|saludos|gracias|muchas gracias|adiós|hasta luego|¿?cómo estás\??)[.!,\s]*$/i;
+
+interface LocalGoalResponse {
+  content: string;
+  suggestions: Suggestion[];
+  newLayers?: Layer[];
+  viewAction?: ViewAction;
+  intentType: IntentType;
+  goalStatus: GoalStatus;
+}
+
+interface ResolvedAssistantResponse {
+  content: string;
+  sources?: AnswerCitation[];
+  answerStatus?: AnswerStatus;
+  answerProfile?: AnswerProfile;
+}
+
+function shouldUseKnowledgeApi(query: string, response: LocalGoalResponse): boolean {
+  return response.goalStatus !== 'pending_clarification'
+    && response.intentType !== 'explore'
+    && !SOCIAL_MESSAGE_PATTERN.test(query.trim());
+}
+
+async function requestKnowledgeAnswer(
+  query: string,
+  profile: AnswerProfile,
+  signal: AbortSignal,
+): Promise<KnowledgeAnswer> {
+  const response = await fetch('/api/knowledge/ask', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ query, profile }),
+    signal,
+  });
+
+  if (!response.ok) {
+    throw new Error(`Knowledge API respondió HTTP ${response.status}`);
+  }
+
+  const payload: unknown = await response.json();
+  if (!isKnowledgeAnswer(payload)) {
+    throw new Error('Knowledge API devolvió una respuesta con formato inválido');
+  }
+  return payload;
+}
+
+async function resolveAssistantResponse(
+  query: string,
+  localResponse: LocalGoalResponse,
+  profile: AnswerProfile,
+  signal: AbortSignal,
+): Promise<ResolvedAssistantResponse> {
+  if (!shouldUseKnowledgeApi(query, localResponse)) {
+    return { content: localResponse.content };
+  }
+
+  try {
+    const answer = await requestKnowledgeAnswer(query, profile, signal);
+    return {
+      content: answer.answer,
+      sources: answer.sources,
+      answerStatus: answer.status,
+      answerProfile: answer.profile,
+    };
+  } catch (error) {
+    if (signal.aborted) throw error;
+    console.error('[BrainContext] No se pudo consultar Knowledge API:', error);
+    return {
+      content: `${localResponse.content}\n\n_El servicio de conocimiento no está disponible; esta es una respuesta local básica._`,
+    };
+  }
+}
 
 function createWelcomeMessage(): Message {
   return {
@@ -143,6 +223,10 @@ export function BrainProvider({ children }: { children: ReactNode }) {
   const [pendingClarifications, setPendingClarifications] = useState<ClarificationQuestion[] | null>(null);
   const [collectedAnswers, setCollectedAnswers] = useState<Record<string, string>>({});
   const [intentHistory, setIntentHistory] = useState<IntentType[]>([]);
+  const [answerProfile, setAnswerProfile] = useState<AnswerProfile>(() => {
+    const savedProfile = storage.get(STORAGE_KEYS.ANSWER_PROFILE);
+    return isAnswerProfile(savedProfile) ? savedProfile : 'community';
+  });
   const navigateRef = useRef<((route: string) => void) | null>(null);
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
   const restored = useRef(false);
@@ -192,6 +276,7 @@ export function BrainProvider({ children }: { children: ReactNode }) {
   useEffect(() => { storage.setDebounced(STORAGE_KEYS.MESSAGES, messages); }, [messages]);
   useEffect(() => { storage.setDebounced(STORAGE_KEYS.WORKSPACE, workspace); }, [workspace]);
   useEffect(() => { storage.setDebounced(STORAGE_KEYS.INTENT_HISTORY, intentHistory); }, [intentHistory]);
+  useEffect(() => { storage.set(STORAGE_KEYS.ANSWER_PROFILE, answerProfile); }, [answerProfile]);
 
   // ─── Memory Manager: sync state to memory layers ───
   useEffect(() => { memoryManager.set('messages', messages, { layer: 'session' }); }, [messages]);
@@ -217,7 +302,7 @@ export function BrainProvider({ children }: { children: ReactNode }) {
     goalProcessor.setIntentHistory(intentHistory);
   }, [messages, intentHistory]);
 
-  const processGoal = useCallback((userText: string): { content: string; suggestions: Suggestion[]; newLayers?: Layer[]; viewAction?: ViewAction } => {
+  const processGoal = useCallback((userText: string): LocalGoalResponse => {
     syncGoalProcessorState();
 
     memoryManager.set('current_query', userText, { layer: 'temporal' });
@@ -253,6 +338,8 @@ export function BrainProvider({ children }: { children: ReactNode }) {
       suggestions: result.response.suggestions,
       newLayers: result.response.layers as Layer[] | undefined,
       viewAction: result.response.viewAction as ViewAction | undefined,
+      intentType: result.goal.intent.type,
+      goalStatus: result.goal.status,
     };
   }, [syncGoalProcessorState]);
 
@@ -260,7 +347,7 @@ export function BrainProvider({ children }: { children: ReactNode }) {
     if (!text.trim()) return;
 
     messageQueue.cancelPending();
-    messageQueue.enqueue((signal) => {
+    messageQueue.enqueue(async (signal) => {
       if (signal.aborted) return;
       const content = text.trim();
       const userMsg: Message = {
@@ -317,27 +404,38 @@ export function BrainProvider({ children }: { children: ReactNode }) {
               query: enrichedQuery,
             });
 
-            syncGoalProcessorState();
-            const result = goalProcessor.processGoal(enrichedQuery);
+            const result = processGoal(enrichedQuery);
+            const localFinalResponse: LocalGoalResponse = {
+              ...result,
+              content: result.content.includes('No encontré')
+                ? NO_CLARIFICATION_ANSWER
+                : result.content,
+            };
+            const finalResponse = await resolveAssistantResponse(
+              enrichedQuery,
+              localFinalResponse,
+              answerProfile,
+              signal,
+            );
+            if (signal.aborted) return;
 
-            const respViewAction = result.response.viewAction as ViewAction | undefined;
+            const respViewAction = result.viewAction;
             if (respViewAction) setViewAction(respViewAction);
-
-            const finalContent = result.response.content.includes('No encontré')
-              ? NO_CLARIFICATION_ANSWER
-              : result.response.content;
 
             const finalMsg: Message = {
               id: `msg-${++msgCounterRef.current}`,
               role: 'assistant',
-              content: finalContent,
+              content: finalResponse.content,
               timestamp: Date.now(),
-              suggestions: result.response.suggestions,
+              suggestions: result.suggestions,
+              sources: finalResponse.sources,
+              answerStatus: finalResponse.answerStatus,
+              answerProfile: finalResponse.answerProfile,
             };
             setMessages(prev => trimMessages([...prev, userMsg, finalMsg]));
             setComposerText('');
             if (!isChatOpen) setUnreadCount(prev => prev + 1);
-            const respLayers = result.response.layers as Layer[] | undefined;
+            const respLayers = result.newLayers;
             if (respLayers) setLayers(prev => mergeLayers(prev, respLayers));
             setTimeout(scrollToBottom, 100);
             return;
@@ -346,15 +444,24 @@ export function BrainProvider({ children }: { children: ReactNode }) {
 
         // Normal flow
         const response = processGoal(content);
-
         if (response.viewAction) setViewAction(response.viewAction);
+        const assistantResponse = await resolveAssistantResponse(
+          content,
+          response,
+          answerProfile,
+          signal,
+        );
+        if (signal.aborted) return;
 
         const assistantMsg: Message = {
           id: `msg-${++msgCounterRef.current}`,
           role: 'assistant',
-          content: response.content,
+          content: assistantResponse.content,
           timestamp: Date.now(),
           suggestions: response.suggestions,
+          sources: assistantResponse.sources,
+          answerStatus: assistantResponse.answerStatus,
+          answerProfile: assistantResponse.answerProfile,
         };
 
         setMessages(prev => trimMessages([...prev, userMsg, assistantMsg]));
@@ -365,6 +472,7 @@ export function BrainProvider({ children }: { children: ReactNode }) {
         }
         setTimeout(scrollToBottom, 100);
       } catch (err) {
+        if (signal.aborted || (err instanceof Error && err.name === 'AbortError')) return;
         console.error('[sendMessage] Error:', err);
         const errorMsg: Message = {
           id: `msg-${++msgCounterRef.current}`,
@@ -377,11 +485,11 @@ export function BrainProvider({ children }: { children: ReactNode }) {
         setTimeout(scrollToBottom, 100);
       }
     }).catch((err: unknown) => {
-      if ((err as DOMException)?.name !== 'AbortError') {
+      if (!(err instanceof Error && err.name === 'AbortError')) {
         console.error('[sendMessage] Error en la cola:', err);
       }
     });
-  }, [processGoal, syncGoalProcessorState, scrollToBottom, isChatOpen, pendingClarifications, collectedAnswers]);
+  }, [processGoal, syncGoalProcessorState, scrollToBottom, isChatOpen, pendingClarifications, collectedAnswers, answerProfile]);
 
   const sendClarification = useCallback((field: string, value: string) => {
     if (!pendingClarifications || pendingClarifications.length === 0) return;
@@ -411,36 +519,51 @@ export function BrainProvider({ children }: { children: ReactNode }) {
         suggestions: buildClarificationSuggestions(nextQ),
       };
       setMessages(prev => trimMessages([...prev, userMsg, assistantMsg]));
+      setComposerText('');
+      if (!isChatOpen) setUnreadCount(prev => prev + 1);
+      setTimeout(scrollToBottom, 100);
     } else {
-      // All answered — generate final response
       setPendingClarifications(null);
       const enrichedQuery = buildEnrichedQuery(progress.answers);
-      syncGoalProcessorState();
-      const result2 = goalProcessor.processGoal(enrichedQuery);
+      messageQueue.cancelPending();
+      messageQueue.enqueue(async (signal) => {
+        const result = processGoal(enrichedQuery);
+        const localFinalResponse: LocalGoalResponse = {
+          ...result,
+          content: result.content.includes('No encontré')
+            ? NO_CLARIFICATION_ANSWER
+            : result.content,
+        };
+        const finalResponse = await resolveAssistantResponse(
+          enrichedQuery,
+          localFinalResponse,
+          answerProfile,
+          signal,
+        );
+        if (signal.aborted) return;
 
-      const respViewAction2 = result2.response.viewAction as ViewAction | undefined;
-      if (respViewAction2) setViewAction(respViewAction2);
-
-      const finalContent = result2.response.content.includes('No encontré')
-        ? NO_CLARIFICATION_ANSWER
-        : result2.response.content;
-
-      const finalMsg: Message = {
-        id: `msg-${++msgCounterRef.current}`,
-        role: 'assistant',
-        content: finalContent,
-        timestamp: Date.now(),
-        suggestions: result2.response.suggestions,
-      };
-      setMessages(prev => trimMessages([...prev, userMsg, finalMsg]));
-      const respLayers2 = result2.response.layers as Layer[] | undefined;
-      if (respLayers2) setLayers(prev => [...prev, ...respLayers2]);
+        if (result.viewAction) setViewAction(result.viewAction);
+        const finalMsg: Message = {
+          id: `msg-${++msgCounterRef.current}`,
+          role: 'assistant',
+          content: finalResponse.content,
+          timestamp: Date.now(),
+          suggestions: result.suggestions,
+          sources: finalResponse.sources,
+          answerStatus: finalResponse.answerStatus,
+          answerProfile: finalResponse.answerProfile,
+        };
+        setMessages(prev => trimMessages([...prev, userMsg, finalMsg]));
+        if (result.newLayers) setLayers(prev => mergeLayers(prev, result.newLayers!));
+        setComposerText('');
+        if (!isChatOpen) setUnreadCount(prev => prev + 1);
+        setTimeout(scrollToBottom, 100);
+      }).catch((error: unknown) => {
+        if (error instanceof Error && error.name === 'AbortError') return;
+        console.error('[sendClarification] Error al procesar la respuesta:', error);
+      });
     }
-
-    setComposerText('');
-    if (!isChatOpen) setUnreadCount(prev => prev + 1);
-    setTimeout(scrollToBottom, 100);
-  }, [pendingClarifications, collectedAnswers, processGoal, syncGoalProcessorState, scrollToBottom, isChatOpen]);
+  }, [pendingClarifications, collectedAnswers, processGoal, scrollToBottom, isChatOpen, answerProfile]);
 
   const toggleChat = useCallback(() => {
     setIsChatOpen(prev => !prev);
@@ -519,30 +642,28 @@ export function BrainProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const submitFeedbackCb = useCallback((messageId: string, rating: 'good' | 'bad') => {
-    const msg = messages.find((m) => m.id === messageId);
-    if (!msg) return;
+    const messageIndex = messages.findIndex((message) => message.id === messageId);
+    const message = messages[messageIndex];
+    if (!message || message.role !== 'assistant') return;
+    const userMessage = messages
+      .slice(0, messageIndex)
+      .reverse()
+      .find((candidate) => candidate.role === 'user');
+    if (!userMessage) return;
+
     const intent = lastPlan?.intent.type || 'unknown';
-    saveFeedback({ messageId, query: msg.content, intentType: intent, rating, timestamp: Date.now() });
+    saveFeedback({
+      messageId,
+      query: userMessage.content,
+      answer: message.content,
+      intentType: intent,
+      rating,
+      status: 'pending-review',
+      timestamp: Date.now(),
+    });
     setFeedbackStats(getFeedbackStats());
 
-    // Auto-learn: save Q&A pair on good feedback
-    if (rating === 'good') {
-      const msgIndex = messages.findIndex((m) => m.id === messageId);
-      if (msgIndex > 0) {
-        const userMsg = messages[msgIndex - 1];
-        if (userMsg.role === 'user') {
-          addLearnedQA(userMsg.content, msg.content, intent);
-          // Fire-and-forget: also notify RAG server for reindex
-          fetch('/api/rag/learn', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ question: userMsg.content, answer: msg.content, intent }),
-          }).catch(() => { /* server may not be running */ });
-        }
-      }
-    }
-
-    eventBus.emit('feedback:submitted', { messageId, rating, intentType: intent });
+    eventBus.emit('feedback:submitted', { messageId, rating, intentType: intent, status: 'pending-review' });
   }, [messages, lastPlan]);
 
   const togglePanel = useCallback((panelId: string) => {
@@ -598,6 +719,8 @@ export function BrainProvider({ children }: { children: ReactNode }) {
     workspace,
     pendingClarifications,
     intentHistory,
+    answerProfile,
+    setAnswerProfile,
     sendMessage,
     sendClarification,
     setComposerText,

@@ -30,7 +30,12 @@ export interface EngineEventPayloads {
   'panel:closed': { panelId: string };
   'panel:focused': { panelId: string };
   'widget:rendered': { widget: Widget };
-  'feedback:submitted': { messageId: string; rating: 'good' | 'bad'; intentType: string };
+  'feedback:submitted': {
+    messageId: string;
+    rating: 'good' | 'bad';
+    intentType: string;
+    status: 'pending-review';
+  };
   'session:started': { sessionId: string };
   'system:error': { source: string; message: string };
 }

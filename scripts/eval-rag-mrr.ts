@@ -3,8 +3,9 @@
  * corpus actual (`scripts/fixtures/rag-benchmark.json`, 40 consultas en español).
  *
  * Uso:
- *   npm run test:rag                          # denso vs léxico vs híbrido con el índice actual
+ *   npm run test:rag                          # pipeline desplegado en el benchmark actual
  *   npx tsx scripts/eval-rag-mrr.ts --mode=hybrid
+ *   npx tsx scripts/eval-rag-mrr.ts --mode=deployed --golden=scripts/fixtures/rag-benchmark-en.json
  *   npx tsx scripts/eval-rag-mrr.ts --model=Xenova/multilingual-e5-small --dim=384
  *   npx tsx scripts/eval-rag-mrr.ts --golden=rag_data/golden-dataset.json   # legacy (obsoleto)
  *
@@ -39,7 +40,7 @@ interface StoredVector {
 }
 
 interface Args {
-  mode: 'dense' | 'boost' | 'lexical' | 'hybrid' | 'all';
+  mode: 'deployed' | 'dense' | 'boost' | 'lexical' | 'hybrid' | 'all';
   topK: number;
   limit: number;
   model?: string;
@@ -54,12 +55,12 @@ function parseArgs(argv: string[]): Args {
     return hit ? hit.slice(name.length + 3) : undefined;
   };
 
-  const mode = (get('mode') ?? 'all') as Args['mode'];
+  const mode = (get('mode') ?? 'deployed') as Args['mode'];
   const topK = Number(get('topK') ?? 10);
   const limit = Number(get('limit') ?? 0);
 
   return {
-    mode: ['dense', 'boost', 'lexical', 'hybrid', 'all'].includes(mode) ? mode : 'all',
+    mode: ['deployed', 'dense', 'boost', 'lexical', 'hybrid', 'all'].includes(mode) ? mode : 'deployed',
     topK: Number.isInteger(topK) && topK > 0 ? topK : 10,
     limit: Number.isInteger(limit) && limit > 0 ? limit : 0,
     model: get('model'),
@@ -72,6 +73,18 @@ function parseArgs(argv: string[]): Args {
 }
 
 const ARGS = parseArgs(process.argv.slice(2));
+const IS_ENGLISH_BENCHMARK = /-en(?:\.json)?$/i.test(ARGS.golden);
+function readThreshold(name: string, fallback: string): number {
+  const value = Number.parseFloat(process.env[name] ?? fallback);
+  if (!Number.isFinite(value) || value < 0 || value > 1) {
+    throw new Error(`${name} debe ser un número entre 0 y 1`);
+  }
+  return value;
+}
+
+const MIN_MRR = readThreshold('RAG_EVAL_MIN_MRR', IS_ENGLISH_BENCHMARK ? '0.60' : '0.80');
+const MIN_HIT5 = readThreshold('RAG_EVAL_MIN_HIT5', IS_ENGLISH_BENCHMARK ? '0.70' : '0.90');
+const MIN_HIT10 = readThreshold('RAG_EVAL_MIN_HIT10', IS_ENGLISH_BENCHMARK ? '0.75' : '0.90');
 
 function cosineSimilarity(a: number[], b: number[]): number {
   const len = Math.min(a.length, b.length);
@@ -376,6 +389,9 @@ async function main(): Promise<void> {
   const modes: Metrics[] = [];
   const want = (mode: Args['mode']) => ARGS.mode === 'all' || ARGS.mode === mode;
 
+  if (want('deployed')) {
+    modes.push(await evaluate('Pipeline desplegado — híbrido adaptativo con deduplicación', golden, async (_e, i) => pipelineAdaptiveRank[i]));
+  }
   if (want('dense')) {
     modes.push(await evaluate(`Denso — ${modelLabel}`, golden, async (_e, i) => denseRank[i]));
   }
@@ -404,6 +420,21 @@ async function main(): Promise<void> {
 
   const best = modes.reduce((a, b) => (b.mrr > a.mrr ? b : a));
   console.log(`\nMejor MRR: ${best.label} → ${best.mrr.toFixed(3)}`);
+
+  if (ARGS.mode === 'deployed') {
+    const failures: string[] = [];
+    if (best.mrr < MIN_MRR) failures.push(`MRR ${best.mrr.toFixed(3)} < ${MIN_MRR}`);
+    if (best.hit5 < MIN_HIT5) failures.push(`Hit@5 ${(best.hit5 * 100).toFixed(1)}% < ${MIN_HIT5 * 100}%`);
+    if (best.hit10 < MIN_HIT10) failures.push(`Hit@10 ${(best.hit10 * 100).toFixed(1)}% < ${MIN_HIT10 * 100}%`);
+
+    if (failures.length > 0) {
+      console.error('\n❌ Pipeline RAG por debajo de los umbrales del benchmark:');
+      failures.forEach(failure => console.error(`   - ${failure}`));
+      process.exitCode = 1;
+    } else {
+      console.log('\n✅ Pipeline RAG dentro de los umbrales del benchmark.');
+    }
+  }
 }
 
 main().catch(err => {

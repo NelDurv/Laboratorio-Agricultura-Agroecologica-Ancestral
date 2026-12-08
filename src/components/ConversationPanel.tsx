@@ -3,6 +3,8 @@ import ReactMarkdown from 'react-markdown';
 import rehypeSanitize from 'rehype-sanitize';
 import { Send, ThumbsUp, ThumbsDown, Sparkles, Trash2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { isAnswerProfile } from '../../shared/assistant';
+import type { AnswerCitation, AnswerProfile, AnswerStatus } from '../../shared/assistant';
 
 interface Suggestion {
   label: string;
@@ -15,7 +17,8 @@ interface Message {
   id: string;
   role: 'user' | 'assistant' | 'system';
   content: string;
-  sources?: any[];
+  sources?: AnswerCitation[];
+  answerStatus?: AnswerStatus;
   feedback?: 'up' | 'down' | null;
   suggestions?: Suggestion[];
 }
@@ -28,13 +31,17 @@ interface ConversationPanelProps {
   suggestions?: string[];
   onSuggestionClick?: (suggestion: string) => void;
   onAssistantSuggestionClick?: (suggestion: Suggestion) => void;
+  onSourceClick?: (resourceId: string) => void;
+  answerProfile?: AnswerProfile;
+  onAnswerProfileChange?: (profile: AnswerProfile) => void;
 }
 
 // Componente memoizado para cada mensaje
-const MessageItem = memo(({ message, onFeedback, onAssistantSuggestionClick }: {
+const MessageItem = memo(({ message, onFeedback, onAssistantSuggestionClick, onSourceClick }: {
   message: Message;
   onFeedback?: (id: string, feedback: 'up' | 'down') => void;
   onAssistantSuggestionClick?: (suggestion: Suggestion) => void;
+  onSourceClick?: (resourceId: string) => void;
 }) => {
   const [feedbackGiven, setFeedbackGiven] = useState<'up' | 'down' | null>(null);
 
@@ -116,11 +123,24 @@ const MessageItem = memo(({ message, onFeedback, onAssistantSuggestionClick }: {
           {/* Fuentes (solo asistente) */}
           {!isUser && message.sources && message.sources.length > 0 && (
             <div className="mt-2 flex flex-wrap gap-2">
-              {message.sources.slice(0, 3).map((source, idx) => (
-                <span key={idx} className="text-xs bg-white/50 text-sunset px-2 py-1 rounded-lg border border-sunset/20">
-                  {source.title || source.name}
-                </span>
-              ))}
+              {message.sources.slice(0, 3).map((source) => {
+                const resourceId = source.resourceId;
+                return resourceId && onSourceClick ? (
+                  <button
+                    key={source.id}
+                    type="button"
+                    onClick={() => onSourceClick(resourceId)}
+                    className="text-xs text-left bg-white/70 text-sunset px-2 py-1 rounded-lg border border-sunset/20 hover:bg-sunset/10"
+                    aria-label={`Abrir fuente: ${source.title}`}
+                  >
+                    {source.title}
+                  </button>
+                ) : (
+                  <span key={source.id} className="text-xs bg-white/50 text-sunset px-2 py-1 rounded-lg border border-sunset/20">
+                    {source.title}
+                  </span>
+                );
+              })}
             </div>
           )}
 
@@ -165,10 +185,22 @@ const MessageItem = memo(({ message, onFeedback, onAssistantSuggestionClick }: {
 
 MessageItem.displayName = 'MessageItem';
 
-export function ConversationPanel({ messages, onSend, onClear, onFeedback, suggestions, onSuggestionClick, onAssistantSuggestionClick }: ConversationPanelProps) {
+export function ConversationPanel({
+  messages,
+  onSend,
+  onClear,
+  onFeedback,
+  suggestions,
+  onSuggestionClick,
+  onAssistantSuggestionClick,
+  onSourceClick,
+  answerProfile = 'community',
+  onAnswerProfileChange,
+}: ConversationPanelProps) {
   const [input, setInput] = useState('');
   const titleId = useId();
   const inputId = useId();
+  const profileId = useId();
 
   const handleSend = () => {
     if (input.trim()) {
@@ -187,22 +219,40 @@ export function ConversationPanel({ messages, onSend, onClear, onFeedback, sugge
   return (
     <div className="card-warm h-full overflow-hidden flex flex-col" role="region" aria-labelledby={titleId}>
       {/* Header */}
-      <div className="px-6 py-4 border-b border-white/20 bg-white/30 flex items-start justify-between">
+      <div className="px-6 py-4 border-b border-white/20 bg-white/30 flex items-start justify-between gap-3">
         <div>
           <h2 id={titleId} className="text-xl font-bold text-gradient">Asistente Ancestral</h2>
           <p className="text-sm text-gray-600">Sabiduría milenaria al alcance de tu mano</p>
         </div>
-        {onClear && messages.length > 0 && (
-          <button
-            type="button"
-            onClick={onClear}
-            title="Limpiar conversación"
-            aria-label="Limpiar conversación"
-            className="p-2 rounded-lg text-gray-400 hover:text-red-500 hover:bg-red-50 transition-all"
-          >
-            <Trash2 className="w-4 h-4" aria-hidden="true" />
-          </button>
-        )}
+        <div className="flex items-start gap-2 shrink-0">
+          {onAnswerProfileChange && (
+            <select
+              id={profileId}
+              value={answerProfile}
+              onChange={(event) => {
+                const profile = event.target.value;
+                if (isAnswerProfile(profile)) onAnswerProfileChange(profile);
+              }}
+              aria-label="Perfil de respuesta"
+              className="max-w-32 rounded-lg border border-sunset/20 bg-white/70 px-2 py-1.5 text-xs text-gray-700"
+            >
+              <option value="community">Comunidad</option>
+              <option value="beginner">Principiante</option>
+              <option value="technical">Técnico</option>
+            </select>
+          )}
+          {onClear && messages.length > 0 && (
+            <button
+              type="button"
+              onClick={onClear}
+              title="Limpiar conversación"
+              aria-label="Limpiar conversación"
+              className="p-2 rounded-lg text-gray-400 hover:text-red-500 hover:bg-red-50 transition-all"
+            >
+              <Trash2 className="w-4 h-4" aria-hidden="true" />
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Mensajes */}
@@ -215,7 +265,13 @@ export function ConversationPanel({ messages, onSend, onClear, onFeedback, sugge
       >
         <AnimatePresence>
           {messages.map((message) => (
-            <MessageItem key={message.id} message={message} onFeedback={onFeedback} onAssistantSuggestionClick={onAssistantSuggestionClick} />
+            <MessageItem
+              key={message.id}
+              message={message}
+              onFeedback={onFeedback}
+              onAssistantSuggestionClick={onAssistantSuggestionClick}
+              onSourceClick={onSourceClick}
+            />
           ))}
         </AnimatePresence>
 

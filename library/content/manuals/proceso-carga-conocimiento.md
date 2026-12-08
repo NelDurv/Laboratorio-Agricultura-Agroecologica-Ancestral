@@ -18,8 +18,8 @@ created_at: "2026-12-02"
 author: "Equipo Editorial"
 difficulty: "Intermedio"
 description: "Procedimiento paso a paso para incorporar información nueva y asegurar que Terra y la biblioteca la encuentren y la entreguen al usuario."
-updated_at: "2026-12-05"
-version: 2
+updated_at: "2026-12-08"
+version: 3
 ---
 
 # Proceso de carga de conocimiento nuevo
@@ -36,19 +36,22 @@ regeneran con un comando. Nunca se edita un derivado a mano.
 
 ## 1. Qué ve Terra cuando alguien pregunta
 
-Cuando un usuario escribe una pregunta, Terra busca en dos lugares al mismo
-tiempo:
+Las preguntas factuales del chat principal pasan por `POST /api/knowledge/ask`.
+El servicio hace una sola recuperación en ChromaDB o en el respaldo local
+`rag_data/vectors.json`. Antes de generar, filtra los resultados con una política
+de evidencia: exige un score interno mínimo y una coincidencia relevante en el
+título o varias coincidencias en el contenido. Este score ordena resultados; no
+es una probabilidad de que la respuesta sea correcta.
 
-1. El catálogo y los documentos de la biblioteca, por palabra clave.
-2. Los vectores del RAG, por significado, combinando búsqueda semántica y BM25
-   con un umbral mínimo de 0,3.
+Si no hay evidencia relacionada, Terra se abstiene o pide el contexto que falta.
+Cuando sí la hay, Gemini o el modo local usan los mismos fragmentos filtrados
+para responder y mostrar citas. La preferencia de perfil cambia la forma de
+explicar, no las fuentes ni el criterio de evidencia.
 
-Después redacta la respuesta con Gemini si hay clave configurada. Si no la hay,
-responde en modo offline con los cinco fragmentos más relevantes.
-
-La consecuencia práctica es simple: si el dato no está en el catálogo, en el
-grafo de conocimiento o en los vectores, Terra no lo ve, aunque el archivo exista
-en el disco.
+La consecuencia práctica es simple: si el dato no está en el catálogo o en los
+vectores, Terra no lo ve, aunque el archivo exista en el disco. Una valoración
+del chat queda pendiente de revisión; no agrega ni indexa conocimiento por sí
+sola.
 
 ## 2. Dónde vive cada dato
 
@@ -57,8 +60,24 @@ en el disco.
 - Un artículo, manual, ficha o curso vive como documento Markdown y se registra
   en el catálogo.
 - Una receta, un mito, un pilar o una cifra vive en su archivo de datos.
-- Una respuesta ya validada por el equipo vive en el archivo de aprendizaje
-  automático.
+- Una respuesta que el equipo haya validado editorialmente puede incorporarse
+  al almacén canónico apropiado; una valoración del chat no se convierte
+  automáticamente en aprendizaje.
+
+## Preparar un borrador sin publicarlo
+
+Para organizar una fuente antes de incorporarla, usa el preparador local:
+
+```powershell
+npm run knowledge:prepare -- --input=fuente.txt --title="Título" --type=document --source="URL o referencia"
+```
+
+Acepta archivos `.md` y `.txt` de hasta 1 MB. También permite `--author`,
+`--id` y `--output`; por defecto crea `knowledge-drafts/{id}.md`. Conserva el
+original, valida los metadatos y comprueba que la sección de contenido fuente no
+esté vacía. No extrae PDF/DOCX, no escribe dentro de `library/` ni modifica
+catálogo, grafo o vectores. El borrador debe revisarse por autoría, permiso de
+uso, procedencia, duplicados, datos y recomendaciones antes de publicarse.
 
 ## 3. Las once etapas
 

@@ -1,42 +1,108 @@
 import { GoogleGenAI } from '@google/genai';
+import type { AnswerCitation, AnswerProfile, AnswerStatus, KnowledgeAnswer } from '../../shared/assistant';
 import { searchChunks } from './chroma';
 import { compress, getLegend } from './sfc';
 import { GEMINI_TIMEOUT_MS, isTimeoutError, withTimeout } from './timeout';
+import { decideAnswer, getGroundedResults } from './answer-policy';
+import type { RagSearchResult } from './types';
 
-export interface RagAnswerResult {
-  answer: string;
-  sources: { title: string; source: string; sourceType: string; score: number }[];
-  chunksUsed: number;
+export type RagAnswerResult = KnowledgeAnswer;
+
+const OPENABLE_SOURCE_TYPES = new Set([
+  'biblioteca',
+  'course',
+  'course32',
+  'glosario',
+  'comunidad',
+  'receta',
+  'mito',
+  'pilar',
+]);
+
+function buildCitations(results: RagSearchResult[]): AnswerCitation[] {
+  const seen = new Set<string>();
+  const citations: AnswerCitation[] = [];
+
+  for (const result of results) {
+    const resourceId = OPENABLE_SOURCE_TYPES.has(result.sourceType) ? result.source : undefined;
+    const key = resourceId || result.chunkId;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    citations.push({
+      id: result.chunkId,
+      title: result.title || 'Fuente de conocimiento',
+      sourceType: result.sourceType,
+      ...(resourceId ? { resourceId } : {}),
+    });
+    if (citations.length === 3) break;
+  }
+
+  return citations;
 }
 
-export async function generateAnswer(query: string, topK = 5): Promise<RagAnswerResult> {
-  const apiKey = process.env.GEMINI_API_KEY;
-  const noApiKey = !apiKey || apiKey === 'MY_GEMINI_API_KEY' || apiKey === '';
+function abstention(
+  status: Extract<AnswerStatus, 'abstained-no-results' | 'abstained-low-confidence' | 'needs-clarification'>,
+  profile: AnswerProfile,
+): RagAnswerResult {
+  const answer = status === 'abstained-no-results'
+    ? 'No encontré información relevante para responder con la base de conocimiento disponible.'
+    : status === 'needs-clarification'
+      ? 'Para orientar una dosis o cantidad necesito más contexto: indica el producto, el cultivo y la situación de aplicación.'
+      : 'No tengo suficiente evidencia relacionada para responder con seguridad. Prueba precisar el cultivo, el tema o el recurso que necesitas.';
+  return { answer, status, profile, sources: [], chunksUsed: 0 };
+}
 
-  const results = await searchChunks(query, topK);
-  if (results.length === 0) {
-    return { answer: 'No encontré información relevante para tu consulta en la base de conocimiento.', sources: [], chunksUsed: 0 };
+function localFallback(results: RagSearchResult[], profile: AnswerProfile): string {
+  const lead = profile === 'beginner'
+    ? 'Encontré estos fragmentos relacionados; los presento sin añadir datos que no estén en las fuentes:'
+    : profile === 'technical'
+      ? 'Evidencia recuperada de la base documental (fragmentos originales):'
+      : 'Estos recursos de Terra pueden servir como punto de partida:';
+  const excerpts = results.slice(0, 3).map(result =>
+    `**${result.title}**\n\n${result.text.slice(0, 400).trim()}`,
+  );
+  return `*Respuesta local basada en las fuentes recuperadas:*\n\n${lead}\n\n${excerpts.join('\n\n---\n\n')}\n\n_Puedes abrir las fuentes relacionadas para revisar el contexto completo._`;
+}
+
+function profileInstructions(profile: AnswerProfile): string {
+  switch (profile) {
+    case 'beginner':
+      return 'Usa lenguaje sencillo, explica brevemente los términos técnicos y organiza la respuesta en pasos cuando el contexto lo permita.';
+    case 'technical':
+      return 'Usa terminología técnica y explica mecanismos, unidades o condiciones solo cuando estén expresamente respaldados por el contexto.';
+    case 'community':
+      return 'Usa un tono práctico, respetuoso y cercano a la experiencia campesina, diferenciando evidencia documental de experiencia comunitaria.';
   }
+}
+
+export async function generateAnswerFromResults(
+  query: string,
+  results: RagSearchResult[],
+  profile: AnswerProfile = 'community',
+): Promise<RagAnswerResult> {
+  const decision = decideAnswer(query, results);
+  if (decision !== 'answered') return abstention(decision, profile);
+
+  const groundedResults = getGroundedResults(query, results);
+  const sources = buildCitations(groundedResults);
+  const apiKey = process.env.GEMINI_API_KEY;
+  const noApiKey = !apiKey || apiKey === 'MY_GEMINI_API_KEY';
 
   if (noApiKey) {
-    console.warn('[RAG] GEMINI_API_KEY no configurada, usando fallback local');
-    const isDev = process.env.NODE_ENV === 'development';
-    const footer = isDev
-      ? '\n\n_Para respuestas con IA, configura GEMINI_API_KEY en el archivo .env._'
-      : '\n\n_Puedes seguir explorando los recursos completos en las secciones del sitio._';
-    const answer = `*Modo sin conexión — usando base de conocimiento local:*\n\n${results.map(r => `**${r.title}** — ${r.text.slice(0, 400)}`).join('\n\n')}${footer}`;
-    const sources = results.map(r => ({ title: r.title, source: r.source, sourceType: r.sourceType, score: Math.round(r.score * 1000) / 1000 }));
-    return { answer, sources, chunksUsed: results.length };
+    console.warn('[RAG] GEMINI_API_KEY no configurada; se responde con extractos locales.');
+    return {
+      answer: localFallback(groundedResults, profile),
+      status: 'fallback-local',
+      profile,
+      sources,
+      chunksUsed: groundedResults.length,
+    };
   }
 
-  const compressedContext = results.map(r => compress(r.text)).join('\n\n---\n\n');
+  const compressedContext = groundedResults.map(result => compress(result.text)).join('\n\n---\n\n');
   const legend = getLegend();
 
   const prompt = `Eres TERRA, Guardián del Conocimiento Ancestral.
-
-Tienes acceso a dos fuentes de conocimiento:
-- Glosario: definiciones técnicas y científicas (1,383 términos)
-- Comunidad: casos prácticos reales de agricultores (2,934 preguntas y respuestas)
 
 ## Contexto comprimido (formato SFC)
 ${compressedContext}
@@ -48,28 +114,16 @@ ${legend}
 ${query}
 
 ## Instrucciones
-- Responde en español, claro, práctico y cálido como un agricultor experto.
+- Responde en el perfil ${profile}. ${profileInstructions(profile)}
 - Usa ÚNICAMENTE la información del contexto para responder.
 - Si la pregunta es conceptual ("¿Qué es...?", "Define...", "Explica..."), prioriza fuentes del Glosario.
 - Si la pregunta es práctica ("¿Cómo hago...?", "¿Qué pasa si...?", "Tengo un problema con..."), prioriza fuentes de la Comunidad.
 - Si usas un nodo de la Comunidad, preséntalo como: "Según experiencia de agricultores..."
 - Si usas un nodo del Glosario, preséntalo como: "Según la base conceptual..."
-- Cita las fuentes al final usando el formato: [Glosario] o [Comunidad] según el tipo de nodo.
 - Si el contexto no contiene suficiente información, di: "No tengo información suficiente sobre eso en mi base de conocimiento."
 - No inventes datos, cifras ni recomendaciones.
 - Máximo 3 párrafos.
-- Al final, sugiere 1-2 nodos relacionados para seguir explorando, si encuentras relaciones en el contexto.
-
-## Ejemplos de respuestas correctas
-Ejemplo 1 (práctica):
-Pregunta: ¿Cómo mejoro el pH de mi suelo?
-Respuesta: Según experiencia de agricultores, puedes aplicar cal agrícola (carbonato de calcio) si tu suelo es ácido, o azufre elemental si es alcalino. La dosis exacta depende del tipo de suelo y del pH actual, que debe medirse con un análisis previo. [Comunidad]
-
-Ejemplo 2 (conceptual):
-Pregunta: ¿Qué es el Trichoderma?
-Respuesta: Según la base conceptual, Trichoderma es un hongo benéfico del suelo que controla patógenos como Fusarium y Rhizoctonia mediante micoparasitismo: se enreda en las hifas del hongo dañino, secreta enzimas que disuelven su pared celular y lo destruye. También estimula el crecimiento radicular. [Glosario]
-
-También puedes explorar: Control biológico de hongos fitopatógenos, Biofungicidas caseros.`;
+Las fuentes verificables se muestran por separado en la interfaz; no inventes títulos ni citas.`;
 
   let answer: string;
   try {
@@ -87,20 +141,24 @@ También puedes explorar: Control biológico de hongos fitopatógenos, Biofungic
     answer = (response as any).text || 'Lo siento, no pude generar una respuesta en este momento.';
   } catch (err) {
     const reason = isTimeoutError(err) ? 'timeout' : 'error';
-    console.warn(`[RAG] Gemini falló (${reason}), usando fallback local:`, (err as Error)?.message);
-    const isDev = process.env.NODE_ENV === 'development';
-    const footer = isDev
-      ? '\n\n_Para respuestas con IA, configura GEMINI_API_KEY en el archivo .env._'
-      : '\n\n_Puedes explorar los recursos completos en las secciones del sitio._';
-    answer = `*El asistente IA no está disponible en este momento, pero encontré información relevante en mi base de conocimiento:*\n\n${results.map(r => `**${r.title}** — ${r.text.slice(0, 400)}`).join('\n\n')}${footer}`;
+    console.warn(`[RAG] Gemini falló (${reason}); se usan extractos locales:`, (err as Error)?.message);
+    return {
+      answer: localFallback(groundedResults, profile),
+      status: 'fallback-local',
+      profile,
+      sources,
+      chunksUsed: groundedResults.length,
+    };
   }
 
-  const sources = results.map(r => ({
-    title: r.title,
-    source: r.source,
-    sourceType: r.sourceType,
-    score: Math.round(r.score * 1000) / 1000,
-  }));
+  return { answer, status: 'answered', profile, sources, chunksUsed: groundedResults.length };
+}
 
-  return { answer, sources, chunksUsed: results.length };
+export async function generateAnswer(
+  query: string,
+  topK = 5,
+  profile: AnswerProfile = 'community',
+): Promise<RagAnswerResult> {
+  const results = await searchChunks(query, topK);
+  return generateAnswerFromResults(query, results, profile);
 }
