@@ -91,14 +91,14 @@ type JsonLdObject =
   | JsonLdContext;
 
 const BASE_URL = 'https://agriculturaantigua.com';
-const ORG_NAME = 'Agricultura Antigua';
+const ORG_NAME = 'Laboratorio Respaldo Terra';
 const ORG_DESC = 'Campus digital y base de conocimientos de agricultura sostenible para pequeños productores y capacitadores.';
 
 export function website(): JsonLdWebSite {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: 'Agricultura Antigua — Campus Agroecológico',
+    name: 'Laboratorio Respaldo Terra — Campus Agroecológico',
     url: BASE_URL,
     description: ORG_DESC,
     inLanguage: 'es',
@@ -229,7 +229,7 @@ export function webPage(data: {
     description: data.description,
     url: `${BASE_URL}${data.url}`,
     inLanguage: 'es',
-    isPartOf: { '@type': 'WebSite', name: 'Agricultura Antigua', url: BASE_URL },
+    isPartOf: { '@type': 'WebSite', name: 'Laboratorio Respaldo Terra', url: BASE_URL },
   };
 }
 

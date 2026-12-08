@@ -1,4 +1,4 @@
-# Laboratorio de Agricultura Agroecológica Ancestral
+# Laboratorio Respaldo Terra
 
 Plataforma educativa y asistente conversacional sobre agricultura agroecológica ancestral. Integra React, Express, búsqueda híbrida RAG, un grafo de conocimiento y una biblioteca documental editable.
 

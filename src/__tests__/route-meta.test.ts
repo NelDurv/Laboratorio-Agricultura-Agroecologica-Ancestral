@@ -5,14 +5,14 @@ describe('resolveRouteMeta — SEO por ruta', () => {
   it('resuelve una ruta conocida', () => {
     const meta = resolveRouteMeta('/campus');
 
-    expect(meta.title).toBe('Campus — Agricultura Antigua');
+    expect(meta.title).toBe('Campus — Laboratorio Respaldo Terra');
     expect(meta.notFound).toBe(false);
   });
 
   it('hereda los metadatos de la sección en rutas de detalle', () => {
     const meta = resolveRouteMeta('/biblioteca/protocolo-bocashi');
 
-    expect(meta.title).toBe('Biblioteca — Agricultura Antigua');
+    expect(meta.title).toBe('Biblioteca — Laboratorio Respaldo Terra');
     expect(meta.notFound).toBe(false);
   });
 

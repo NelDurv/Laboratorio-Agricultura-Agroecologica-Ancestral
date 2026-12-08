@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 test.describe('Pagina de inicio', () => {
   test('carga correctamente con titulo y navegacion', async ({ page }) => {
     await page.goto('/');
-    await expect(page).toHaveTitle(/Agricultura Antigua/);
+    await expect(page).toHaveTitle(/Laboratorio Respaldo Terra/);
     await expect(page.locator('#nav-logo')).toBeVisible();
     await expect(page.locator('#hero-banner')).toBeVisible();
     await expect(page.locator('#app-footer')).toBeVisible();

@@ -2,11 +2,11 @@ import { useLocation } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 
 const BASE_URL = 'https://agriculturaantigua.com';
-const SITE_NAME = 'Agricultura Agroecológica Ancestral';
+const SITE_NAME = 'Laboratorio Respaldo Terra';
 
 const ROUTE_CONFIG: Record<string, { title: string; description: string; type: string }> = {
   '/': {
-    title: 'Agricultura Agroecológica Ancestral - Sabiduría Milenaria para el Cultivo del Presente',
+    title: 'Laboratorio Respaldo Terra - Sabiduría Milenaria para el Cultivo del Presente',
     description: 'Plataforma educativa de agricultura orgánica con asistente IA. Cursos, documentos, recetas y glosario agroecológico.',
     type: 'website',
   },

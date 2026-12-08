@@ -168,7 +168,7 @@ export default function AcademiaSection() {
       courseTitle: course.title,
       date: new Date().toLocaleDateString("es-ES", { year: "numeric", month: "long", day: "numeric" }),
       code: uniqueCode,
-      recipientName: userName || "Estudiante de Agricultura Antigua"
+      recipientName: userName || "Estudiante de Laboratorio Respaldo Terra"
     };
     addCertificate(cert);
     alert(`¡Felicidades ${userName}! Se ha generado tu certificado oficial para "${course.title}". Puedes consultarlo y descargarlo en la sección "Mis Certificados" más abajo.`);
@@ -882,7 +882,7 @@ export default function AcademiaSection() {
                 </div>
                 <div className="space-y-1.5 relative">
                   <h3 className="font-serif text-xl sm:text-2xl font-black text-primary uppercase tracking-tight">CERTIFICADO DE APROBACIÓN</h3>
-                  <p className="font-mono text-[9px] text-primary uppercase tracking-wider font-bold">Agricultura Antigua • Campus de Saberes Regenerativos Andinos</p>
+                  <p className="font-mono text-[9px] text-primary uppercase tracking-wider font-bold">Laboratorio Respaldo Terra • Campus de Saberes Regenerativos Andinos</p>
                 </div>
                 <div className="space-y-4">
                   <p className="text-xs text-stone-500 italic">Otorgado con orgullo y registro oficial de saberes a:</p>
@@ -933,7 +933,7 @@ export default function AcademiaSection() {
         id: 'academia-hero',
         props: {
           badge: 'Formación Profesional',
-          title: 'Academia Agricultura Antigua',
+          title: 'Academia Laboratorio Respaldo Terra',
           subtitle: 'Nuestra aula virtual ofrece metodologías prácticas probadas en campo. Todos los cursos son guiados por especialistas en agroecología, con evaluaciones por competencia y emisión de certificados respaldados.',
           backgroundImage: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&q=100&w=2400',
           gradient: 'bg-gradient-to-r from-emerald-900/70 via-emerald-800/55 to-stone-700/40 shadow-[0_12px_48px_rgba(30,50,20,0.4)]',

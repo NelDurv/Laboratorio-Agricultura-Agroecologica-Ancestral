@@ -93,7 +93,7 @@ export default function AIReadySection() {
         "description": "Comprende la interacción de hongos, bacterias y minerales para regenerar el suelo agrícola de forma orgánica.",
         "provider": {
           "@type": "Organization",
-          "name": "Agricultura Antigua",
+          "name": "Laboratorio Respaldo Terra",
           "sameAs": "https://agriculturaantigua.com"
         },
         "hasCourseInstance": {
@@ -115,7 +115,7 @@ export default function AIReadySection() {
         "name": "Caldo Sulfocálcico Tradicional",
         "author": {
           "@type": "Organization",
-          "name": "Agricultura Antigua"
+          "name": "Laboratorio Respaldo Terra"
         },
         "description": "Receta mineral agroecológica a base de azufre y cal para el control de ácaros y hongos fitopatógenos.",
         "recipeCategory": "Bioinsumo",
@@ -155,7 +155,7 @@ export default function AIReadySection() {
         },
         "publisher": {
           "@type": "Organization",
-          "name": "Agricultura Antigua"
+          "name": "Laboratorio Respaldo Terra"
         },
         "datePublished": "2026-07-01T08:00:00Z"
       };
@@ -277,7 +277,7 @@ export default function AIReadySection() {
     return `<?xml version="1.0" encoding="UTF-8" ?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
-  <title>Agricultura Antigua - Sindicación Agroecológica</title>
+  <title>Laboratorio Respaldo Terra - Sindicación Agroecológica</title>
   <link>https://agriculturaantigua.com</link>
   <description>Feeds RSS de alta fidelidad optimizados para agregadores de noticias y Agentes Autónomos de IA.</description>
   <language>es-ES</language>
@@ -555,7 +555,7 @@ export default function AIReadySection() {
                   <div className="bg-emerald-50/50 border border-emerald-100 p-4 rounded-xl flex items-start gap-3">
                     <Sparkles className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" />
                     <div className="space-y-1 text-xs text-emerald-950 leading-relaxed">
-                      <strong>Nuestra Firma del Experto:</strong> Todos los contenidos de Agricultura Antigua se asocian de forma unívoca a expertos reales firmantes como <strong>Nelson Durán</strong>, con enlaces verificables a sus aportes técnicos en campo, otorgando un altísimo índice de confianza en la red de conocimiento de la IA.
+                      <strong>Nuestra Firma del Experto:</strong> Todos los contenidos de Laboratorio Respaldo Terra se asocian de forma unívoca a expertos reales firmantes como <strong>Nelson Durán</strong>, con enlaces verificables a sus aportes técnicos en campo, otorgando un altísimo índice de confianza en la red de conocimiento de la IA.
                     </div>
                   </div>
                 </div>
@@ -710,7 +710,7 @@ export default function AIReadySection() {
                       <Mail className="h-5 w-5" />
                     </div>
                     <div>
-                      <h4 className="text-xs font-bold text-stone-900">Agricultura Antigua Digest</h4>
+                      <h4 className="text-xs font-bold text-stone-900">Laboratorio Respaldo Terra Digest</h4>
                       <p className="text-[10px] text-stone-500">Únete a 4,200 agricultores y científicos de suelos</p>
                     </div>
                   </div>
@@ -824,7 +824,7 @@ export default function AIReadySection() {
             <div className="bg-amber-50/50 border border-amber-100 rounded-xl p-4 flex gap-3 text-xs text-amber-950 leading-relaxed">
               <ShieldAlert className="h-5 w-5 text-amber-600 shrink-0" />
               <div>
-                <strong>Conclusión Estratégica:</strong> No es necesario elegir uno solo. En <strong>Agricultura Antigua</strong> implementamos un ecosistema híbrido: una <strong>Web Semántica</strong> enriquecida con Schema Markup JSON-LD para ser citados como fuente, y un <strong>Repositorio API JSON / RSS</strong> para consumo crudo de agentes, preservando la relación directa con los humanos mediante boletines.
+                <strong>Conclusión Estratégica:</strong> No es necesario elegir uno solo. En <strong>Laboratorio Respaldo Terra</strong> implementamos un ecosistema híbrido: una <strong>Web Semántica</strong> enriquecida con Schema Markup JSON-LD para ser citados como fuente, y un <strong>Repositorio API JSON / RSS</strong> para consumo crudo de agentes, preservando la relación directa con los humanos mediante boletines.
               </div>
             </div>
           </div>

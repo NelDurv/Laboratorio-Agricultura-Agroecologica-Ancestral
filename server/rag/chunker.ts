@@ -34,7 +34,7 @@ function readLibraryData() {
     RECETAS_META: homeRecetas || {},
     MITOS: readMetadata('../../library/metadata/mitos.json'),
     PILARES: readMetadata('../../library/metadata/pilares.json'),
-    HERO: { titulo: inicio?.title || 'Agricultura Agroecológica Ancestral', subtitulo: '', descripcion: '' },
+    HERO: { titulo: inicio?.title || 'Laboratorio Respaldo Terra', subtitulo: '', descripcion: '' },
     INICIO: inicio || {},
   };
 }

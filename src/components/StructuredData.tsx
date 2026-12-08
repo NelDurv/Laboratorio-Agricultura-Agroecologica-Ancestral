@@ -44,7 +44,7 @@ export default function StructuredData() {
     setMeta('og:title', title);
     setMeta('og:description', desc);
     setMeta('og:url', `${BASE_URL}${location.pathname}`);
-    setMeta('og:site_name', 'Agricultura Antigua');
+    setMeta('og:site_name', 'Laboratorio Respaldo Terra');
     setMeta('og:image', OG_IMAGE);
     setMeta('og:image:alt', OG_IMAGE_ALT);
     setMeta('og:image:width', '1200');
@@ -68,7 +68,7 @@ export default function StructuredData() {
     for (const part of pathParts) {
       acc += `/${part}`;
       const meta = ROUTE_META[acc];
-      crumbs.push({ name: meta?.title?.replace(' — Agricultura Antigua', '') ?? part, url: acc });
+      crumbs.push({ name: meta?.title?.replace(' — Laboratorio Respaldo Terra', '') ?? part, url: acc });
     }
     scripts.push({ id: 'ld-breadcrumb', json: toJsonLdScript(breadcrumbList(crumbs)) });
 

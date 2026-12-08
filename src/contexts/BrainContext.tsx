@@ -94,7 +94,7 @@ function createWelcomeMessage(): Message {
   return {
     id: 'system-welcome',
     role: 'system',
-    content: `¡Bienvenido a Agricultura Antigua! Soy ${getAssistantName()}, tu asistente de aprendizaje. Pregúntame sobre cultivos, suelos, bioinsumos o selecciona una opción para comenzar.`,
+    content: `¡Bienvenido a Laboratorio Respaldo Terra! Soy ${getAssistantName()}, tu asistente de aprendizaje. Pregúntame sobre cultivos, suelos, bioinsumos o selecciona una opción para comenzar.`,
     timestamp: Date.now(),
     suggestions: INITIAL_SUGGESTIONS,
   };
@@ -170,7 +170,7 @@ export function BrainProvider({ children }: { children: ReactNode }) {
       // Update welcome message with current assistant name
       const welcome = unique.find((m: any) => m.id === 'system-welcome');
       if (welcome) {
-        welcome.content = `¡Bienvenido a Agricultura Antigua! Soy ${getAssistantName()}, tu asistente de aprendizaje. Pregúntame sobre cultivos, suelos, bioinsumos o selecciona una opción para comenzar.`;
+        welcome.content = `¡Bienvenido a Laboratorio Respaldo Terra! Soy ${getAssistantName()}, tu asistente de aprendizaje. Pregúntame sobre cultivos, suelos, bioinsumos o selecciona una opción para comenzar.`;
       }
       setMessages(trimMessages(unique));
     }

@@ -28,7 +28,7 @@ export function Navbar() {
           <Link to="/" className="flex items-center space-x-3 hover-lift shrink-0">
             <img src="/Inca.png" alt="Logo" className="h-8 w-8 rounded-md object-contain shadow-3d-sm" />
             <span className="text-lg font-bold text-gradient">
-              Agricultura Ancestral
+              Laboratorio Respaldo Terra
             </span>
           </Link>
 

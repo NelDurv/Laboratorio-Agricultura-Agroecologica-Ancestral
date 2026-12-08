@@ -194,7 +194,7 @@ app.use('/api/docs', (_req, res, next) => {
 
 // Swagger UI — documentación interactiva de la API
 app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(openapiSpec, {
-  customSiteTitle: 'Agricultura Antigua API Docs',
+  customSiteTitle: 'Laboratorio Respaldo Terra API Docs',
   customCss: '.swagger-ui .topbar { display: none }',
 }));
 

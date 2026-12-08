@@ -86,7 +86,7 @@ statusRouter.get('/sitemap.xml', (_req, res) => {
 statusRouter.get('/status', (_req, res) => {
   res.json({
     status: 'ok',
-    name: 'Agricultura Antigua API',
+    name: 'Laboratorio Respaldo Terra API',
     version: '1.0.0',
     inLanguage: 'es',
     endpoints: API_ENDPOINTS,

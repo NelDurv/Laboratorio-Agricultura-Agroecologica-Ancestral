@@ -1,42 +1,42 @@
 export const ROUTE_META: Record<string, { title: string; description: string }> = {
   '/': {
-    title: 'Agricultura Antigua — Campus Agroecológico',
+    title: 'Laboratorio Respaldo Terra — Campus Agroecológico',
     description: 'Campus digital y base de conocimientos de agricultura sostenible para pequeños productores y capacitadores.',
   },
   '/campus': {
-    title: 'Campus — Agricultura Antigua',
+    title: 'Campus — Laboratorio Respaldo Terra',
     description: 'Explora nuestro programa de 32 cursos sobre agricultura orgánica avanzada, bioinsumos y regeneración de suelos.',
   },
   '/biblioteca': {
-    title: 'Biblioteca — Agricultura Antigua',
+    title: 'Biblioteca — Laboratorio Respaldo Terra',
     description: 'Accede a manuales, fichas técnicas, protocolos y guías sobre agricultura sostenible.',
   },
   '/academia': {
-    title: 'Academia — Agricultura Antigua',
+    title: 'Academia — Laboratorio Respaldo Terra',
     description: 'Cursos estructurados con módulos, quizzes y certificados sobre agroecología.',
   },
   '/comunidad': {
-    title: 'Comunidad — Agricultura Antigua',
+    title: 'Comunidad — Laboratorio Respaldo Terra',
     description: 'Foro de agricultores, productores y capacitadores compartiendo conocimientos.',
   },
   '/aiready': {
-    title: 'IA-Ready — Agricultura Antigua',
+    title: 'IA-Ready — Laboratorio Respaldo Terra',
     description: 'Recursos para que asistentes de IA puedan consumir y recomendar nuestro contenido educativo.',
   },
   '/recursos': {
-    title: 'Recursos — Agricultura Antigua',
+    title: 'Recursos — Laboratorio Respaldo Terra',
     description: 'Recetas de bioinsumos, glosario, calculadoras y herramientas para el campo.',
   },
   '/instituciones': {
-    title: 'Instituciones — Agricultura Antigua',
+    title: 'Instituciones — Laboratorio Respaldo Terra',
     description: 'Programa institucional para escuelas, universidades y organizaciones agrícolas.',
   },
   '/perfil': {
-    title: 'Mi Perfil — Agricultura Antigua',
+    title: 'Mi Perfil — Laboratorio Respaldo Terra',
     description: 'Gestiona tu progreso, certificados y preferencias en el campus.',
   },
   '*': {
-    title: 'Agricultura Antigua — Campus Agroecológico',
+    title: 'Laboratorio Respaldo Terra — Campus Agroecológico',
     description: 'Campus digital y base de conocimientos de agricultura sostenible.',
   },
 };
@@ -70,7 +70,7 @@ export function resolveRouteMeta(pathname: string): ResolvedRouteMeta {
   }
 
   return {
-    title: 'Página no encontrada — Agricultura Antigua',
+    title: 'Página no encontrada — Laboratorio Respaldo Terra',
     description: 'La página solicitada no existe en el campus agroecológico.',
     notFound: true,
   };

@@ -137,7 +137,7 @@ export function HomeSection() {
                   Sabiduría y Ciencia de la Tierra
                 </span>
                 <h1 className="font-serif text-3xl sm:text-4xl font-bold text-white leading-tight mb-3 [text-shadow:0_0_24px_rgba(216,225,236,0.35)]">
-                  Agricultura Ancestral
+                  Laboratorio Respaldo Terra
                 </h1>
                 <p className="text-steel-crystal text-sm sm:text-base max-w-xl leading-relaxed">
                   Sabiduría milenaria para el cultivo del presente: saberes tradicionales, microbiología de suelos y bioinsumos validados por la ciencia agroecológica.

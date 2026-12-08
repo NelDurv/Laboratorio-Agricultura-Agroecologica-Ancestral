@@ -199,10 +199,10 @@ for (const endpoint of API_ENDPOINTS) {
 const spec = {
   openapi: '3.0.0',
   info: {
-    title: 'Agricultura Antigua API',
+    title: 'Laboratorio Respaldo Terra API',
     version: '2.0.0',
     description: `API REST del campus digital y base de conocimientos de agricultura sostenible. ${API_ENDPOINTS.length} endpoints reales, generados desde el manifiesto de /api/status.`,
-    contact: { name: 'Agricultura Antigua', url: process.env.SITE_URL || 'https://agriculturaantigua.com' },
+    contact: { name: 'Laboratorio Respaldo Terra', url: process.env.SITE_URL || 'https://agriculturaantigua.com' },
   },
   servers: [
     { url: 'http://localhost:3001', description: 'Development' },

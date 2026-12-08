@@ -209,7 +209,7 @@ export default function RecursosSection() {
         props: {
           badge: 'Sabiduría y Ciencia de la Tierra',
           title: 'Centro de Recursos Interactivos',
-          subtitle: 'Explora la base de datos completa de Agricultura Antigua. Desmiente mitos, calcula formulaciones y aprende recetas biológicas probadas.',
+          subtitle: 'Explora la base de datos completa de Laboratorio Respaldo Terra. Desmiente mitos, calcula formulaciones y aprende recetas biológicas probadas.',
           backgroundImage: 'https://images.unsplash.com/photo-1581092795360-fd1ca04f0952?auto=format&fit=crop&q=100&w=2400',
           gradient: 'bg-gradient-to-r from-eco-deep/70 via-eco/60 to-clay/45 shadow-[0_12px_48px_rgba(30,90,60,0.45)]',
         },

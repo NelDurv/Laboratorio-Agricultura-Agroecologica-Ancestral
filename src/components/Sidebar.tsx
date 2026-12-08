@@ -30,7 +30,7 @@ export function Sidebar() {
           <img src="/Inca.png" alt="Logo" className="h-9 w-9 shrink-0 rounded-lg" />
           {!sidebarCollapsed && (
             <span className="text-sm font-bold text-white truncate">
-              Agricultura Ancestral
+              Laboratorio Respaldo Terra
             </span>
           )}
         </Link>

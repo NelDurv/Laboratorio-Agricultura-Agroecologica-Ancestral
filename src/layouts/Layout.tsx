@@ -64,7 +64,7 @@ function Footer({ compact = false }: { compact?: boolean }) {
       <div className="mx-auto w-full px-4 sm:px-6 lg:px-8">
         <div className={`flex flex-col sm:flex-row items-center justify-center gap-2 text-center ${compact ? '' : 'sm:gap-3'}`}>
           <p className="font-serif text-sm font-bold text-wheat tracking-wide">
-            Agricultura Antigua
+            Laboratorio Respaldo Terra
           </p>
           <span className="h-3 w-px bg-white/20 hidden sm:block" aria-hidden="true" />
           <p className="text-xs font-mono text-white/80">

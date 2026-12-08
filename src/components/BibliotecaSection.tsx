@@ -619,7 +619,7 @@ export default function BibliotecaSection() {
                   {Array.isArray(selectedDoc.sources) && selectedDoc.sources.length > 0 ? selectedDoc.sources.map((source, idx) => (
                     <li key={idx}>{source}</li>
                   )) : (
-                    <li>Contenido elaborado por el Centro de Investigación Agroecológica de Agricultura Antigua a partir de saberes validados de agricultura limpia.</li>
+                    <li>Contenido elaborado por el Centro de Investigación Agroecológica de Laboratorio Respaldo Terra a partir de saberes validados de agricultura limpia.</li>
                   )}
                 </ul>
               </div>

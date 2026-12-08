@@ -11,7 +11,7 @@ describe('App - navegacion y estructura', () => {
 
   it('renderiza el nombre del proyecto en la barra', () => {
     render(<App />);
-    expect(screen.getAllByText('Agricultura Ancestral').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Laboratorio Respaldo Terra').length).toBeGreaterThan(0);
   });
 
   it('renderiza la seccion de inicio por defecto', () => {
