@@ -48,6 +48,7 @@ const METADATA_KEYS = new Set([
   'questions_count',
   'practical_tests_count',
   'related_courses',
+  'related_resources',
   'terms_count',
   'derived',
   'canonical_path',

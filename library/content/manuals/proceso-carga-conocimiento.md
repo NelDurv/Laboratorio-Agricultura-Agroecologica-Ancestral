@@ -320,6 +320,23 @@ respuesta muestran la ubicación disponible. Un documento de diez mil caracteres
 genera varios vectores, y eso es normal. No conviene repetir el mismo texto en la
 descripción y en el texto completo, porque el indexador concatena ambos.
 
+### Relaciones curadas entre recursos
+
+Para enlazar materiales complementarios, agrega al frontmatter de un recurso
+indexable de Biblioteca los IDs exactos de otros recursos del catálogo:
+
+```yaml
+related_resources:
+  - manual-compostaje
+  - glosario-materia-organica
+```
+
+Los IDs deben corresponder a nodos del grafo (Biblioteca o cursos).
+`npm run catalog:check` rechaza IDs inexistentes o no indexables,
+autorreferencias, duplicados y el uso de este campo en tipos que no generan
+nodos de Biblioteca. La búsqueda local muestra estos vínculos como contenido
+relacionado; no se generan automáticamente por similitud temática.
+
 ## 5. Errores frecuentes
 
 - El ítem aparece en la interfaz pero Terra no lo cita: falta el nodo o no se

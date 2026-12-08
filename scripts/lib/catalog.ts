@@ -97,6 +97,7 @@ const METADATA_KEYS = new Set([
   'questions_count',
   'practical_tests_count',
   'related_courses',
+  'related_resources',
   'terms_count',
   'derived',
   'canonical_path',
@@ -219,6 +220,58 @@ function buildFromMarkdown(root: string, absPath: string, issues: string[]): Cat
   return item as CatalogItem;
 }
 
+function validateRelatedResources(items: CatalogItem[], issues: string[]): void {
+  const ids = new Set(items.map((item) => item.id));
+  const graphNodeIds = new Set(items
+    .filter((item) =>
+      item.type === 'course' ||
+      item.type === 'course-advanced' ||
+      item.type === 'document' ||
+      (['manual', 'recipe', 'audio', 'video'].includes(item.type) &&
+        item.role !== 'home-view' &&
+        typeof item.fullText === 'string' &&
+        item.fullText.trim().length > 0),
+    )
+    .map((item) => item.id));
+  const bibliotecaNodeTypes = new Set(['document', 'manual', 'recipe', 'audio', 'video']);
+
+  for (const item of items) {
+    const references = item.related_resources;
+    if (references === undefined) continue;
+    if (!Array.isArray(references)) {
+      issues.push(`${item.path}: related_resources debe ser una lista de IDs del catálogo`);
+      continue;
+    }
+    if (!bibliotecaNodeTypes.has(item.type)) {
+      issues.push(`${item.path}: related_resources solo se admite en recursos indexables de Biblioteca`);
+      continue;
+    }
+
+    const seen = new Set<string>();
+    for (const value of references) {
+      if (typeof value !== 'string' || !value.trim()) {
+        issues.push(`${item.path}: related_resources contiene un ID vacío o no textual`);
+        continue;
+      }
+
+      const id = value.trim();
+      if (seen.has(id)) {
+        issues.push(`${item.path}: related_resources repite el ID "${id}"`);
+        continue;
+      }
+      seen.add(id);
+
+      if (id === item.id) {
+        issues.push(`${item.path}: related_resources no puede apuntar al mismo ID "${id}"`);
+      } else if (!ids.has(id)) {
+        issues.push(`${item.path}: related_resources referencia un ID inexistente "${id}"`);
+      } else if (!graphNodeIds.has(id)) {
+        issues.push(`${item.path}: related_resources referencia un ID que no tiene nodo en el grafo "${id}"`);
+      }
+    }
+  }
+}
+
 /**
  * F5: el export ligero del glosario no tiene frontmatter. Se sintetiza su
  * entrada a partir del canónico para que también tenga id, hash y versión.
@@ -266,6 +319,8 @@ export function buildCatalog(root = ROOT): CatalogBuild {
   const glossaryItems = items.filter((item) => asString(item.id).startsWith('glosario-'));
   const glossaryExport = glossaryExportItem(root, glossaryItems);
   if (glossaryExport) items.push(glossaryExport);
+
+  validateRelatedResources(items, issues);
 
   // Orden estable por ruta, salvo el export del glosario (al final).
   items.sort((a, b) => {

@@ -53,7 +53,7 @@ representan una calibración estadística universal.
 | Portada | `index.json` (`id: inicio`) | hero |
 
 Los textos largos se parten en fragmentos de hasta 750 caracteres con sufijo
-`__pN`; el índice actual contiene **4.344 fragmentos**. En documentos Markdown
+`__pN`; el índice actual contiene **4.346 fragmentos**. En documentos Markdown
 cada fragmento conserva la sección y la ruta de origen; las páginas solo se
 registran si el archivo incluye un marcador explícito como `<!-- page: 14 -->`.
 
@@ -600,6 +600,25 @@ antes de reconciliar los vectores.
 - Un documento de 10.000 caracteres genera varios vectores: es normal.
 - Evita duplicar el mismo texto en `description` y `fullText`; el chunker
   concatena ambos.
+
+### 4.4 Relaciones curadas entre recursos
+
+En el frontmatter de un recurso indexable de Biblioteca, enumera los IDs
+existentes que complementan o se relacionan con el documento:
+
+```yaml
+related_resources:
+  - manual-compostaje
+  - glosario-materia-organica
+```
+
+Los IDs deben coincidir exactamente con `id` en el catálogo y apuntar a
+recursos que tengan un nodo en el grafo (Biblioteca o cursos). `npm run catalog:check`
+detecta referencias inexistentes, no indexables, duplicadas o al propio
+documento, y rechaza el campo en tipos que no generan nodos de Biblioteca. Tras
+sincronizar el catálogo, la búsqueda local añade una relación curada al grafo y
+la Biblioteca muestra el contenido relacionado. Estos enlaces son editoriales:
+Terra no los infiere por similitud ni modifica vectores RAG.
 
 ---
 

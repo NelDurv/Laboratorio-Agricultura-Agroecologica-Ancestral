@@ -93,6 +93,9 @@ por encabezados y páginas explícitamente marcadas. Los metadatos conservan rut
 sección y número de fragmento; la página solo se indica si la fuente contiene
 un marcador como `<!-- page: 14 -->`. Las citas del chat muestran esa ubicación.
 
+Los documentos indexables de Biblioteca pueden declarar `related_resources`
+con IDs exactos del catálogo. `catalog:check` rechaza IDs inexistentes, que no tengan nodo en el grafo, autorreferencias y duplicados; la búsqueda local convierte esos vínculos curados en relaciones `related` del grafo y la biblioteca los muestra. No se crean enlaces temáticos automáticos a partir de similitud textual.
+
 Comandos:
 
 ```bash
@@ -224,8 +227,9 @@ Los servicios de datos deben conservarse en redes internas y volúmenes con nomb
 
 ## Estado verificable
 
-- RAG: 4.344 chunks.
-- Grafo: 3.851 nodos y 29.916 relaciones.
+- RAG: 4.346 chunks.
+- Grafo canónico RAG (`knowledge-nodes.json`): 3.851 nodos y 29.916 relaciones.
+- Grafo de Biblioteca (`public/knowledge-graph.json`): 3.935 nodos y 39.203 aristas; se regenera con `npm run build:graph`.
 - Glosario: 1.383 términos canónicos.
 - Comunidad: 2.468 preguntas canónicas y 115 variantes.
 - MRR español del pipeline desplegado: 0.866 (40 consultas).

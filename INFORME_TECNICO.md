@@ -57,8 +57,9 @@ La fuente editorial está organizada en `library/content/`. El índice generado 
 - `library/metadata/glosario-enriquecido-completo.json`: 1.383 términos canónicos.
 - `library/metadata/comunidad-qa.json`: 2.468 preguntas canónicas y 115 variantes enlazadas.
 - `library/metadata/knowledge-nodes.json`: 3.851 nodos y 29.916 relaciones.
+- `public/knowledge-graph.json`: 3.935 nodos y 39.203 aristas; grafo de Biblioteca regenerado con `npm run build:graph`.
 - `rag_data/vectors.json`: índice vectorial local de respaldo.
-- `dist/knowledge-graph.json` y `public/knowledge-graph.json`: artefactos públicos del grafo.
+- `dist/knowledge-graph.json`: copia del artefacto público del grafo incluida en el build.
 
 El índice del catálogo se genera con `npm run catalog:sync` y se valida con `npm run catalog:check`.
 
@@ -125,10 +126,11 @@ El `docker-compose.yml` ofrece el despliegue de producción. El compose de desar
 
 | Métrica | Resultado | Estado |
 |---------|-----------|--------|
-| Chunks RAG | 4.344 | Actual |
+| Chunks RAG | 4.346 | Actual |
 | Vectores duplicados | 0 | Concluido |
 | Nodos del grafo | 3.851 | Actual |
 | Relaciones del grafo | 29.916 | Actual |
+| Nodos y aristas del grafo de Biblioteca | 3.935 / 39.203 | Actual |
 | Nodos huérfanos | 1 (0.03 %) | Dentro del gate |
 | Glosario canónico | 1.383 términos | Actual |
 | Comunidad canónica | 2.468 + 115 variantes | Actual |

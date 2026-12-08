@@ -87,11 +87,13 @@ docker compose -f docker-compose.dev.yml up -d
 
 ## Estado de conocimiento
 
-- Índice RAG: 4.344 chunks
+- Índice RAG: 4.346 chunks
 - Recetas Markdown `type: recipe` con cuerpo útil: indexadas en RAG y búsqueda local; IDs duplicados con `home-recetas` se rechazan
 - Transcripciones `.vtt`/`.srt` preparadas como borradores Markdown `type: audio` o `video`: al aprobarlas e incorporarlas, RAG y búsqueda local conservan las marcas de tiempo; no se procesan archivos binarios
+- Relaciones entre recursos: `related_resources` enlaza IDs de recursos indexables; el catálogo valida referencias a nodos del grafo y la biblioteca muestra los vínculos curados sin inferirlos automáticamente
 - Fragmentación RAG: hasta 750 caracteres, conserva sección y ruta; muestra página solo cuando el Markdown declara `<!-- page: N -->`
-- Grafo: 3.851 nodos y 29.916 relaciones
+- Grafo canónico RAG (`knowledge-nodes.json`): 3.851 nodos y 29.916 relaciones
+- Grafo de Biblioteca (`public/knowledge-graph.json`): 3.935 nodos y 39.203 aristas; se regenera con `npm run build:graph`
 - Glosario: 1.383 términos canónicos
 - Comunidad: 2.468 preguntas canónicas y 115 variantes enlazadas
 - Catálogo: 73 elementos con identidad y hash de contenido

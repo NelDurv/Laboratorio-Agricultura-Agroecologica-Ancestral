@@ -33,6 +33,21 @@ const typeMap: Record<string, KnowledgeType> = {
   'medición': 'manual',
 };
 
+function relatedIds(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  return value
+    .filter((id): id is string => typeof id === 'string' && id.trim().length > 0)
+    .map(id => id.trim());
+}
+
+export function getCatalogRelatedResourceIds(item: Record<string, unknown>): string[] {
+  return [...new Set([
+    ...relatedIds(item.related_resources),
+    ...relatedIds(item.related_courses),
+    ...relatedIds(item.relatedCourses),
+  ])];
+}
+
 const STOP_WORDS = new Set([
   'que', 'del', 'las', 'los', 'con', 'para', 'como', 'una', 'más',
   'este', 'esta', 'entre', 'sobre', 'tiene', 'hasta', 'todo', 'pero',
@@ -136,7 +151,7 @@ function normalizeBiblioteca(entries: NormalizedEntry[]) {
       fullText: d.fullText || d.description || '',
       tags: Array.isArray(d.tags) ? d.tags : [],
       keywords: extractKeywords(d.title, d.description || '', mediaType),
-      relatedTo: Array.isArray(d.relatedCourses) ? d.relatedCourses : [],
+      relatedTo: getCatalogRelatedResourceIds(d),
       taxons: d.type === 'recipe'
         ? ['recursos', 'recetas', cat]
         : ['biblioteca', mediaType || cat].filter(Boolean),
