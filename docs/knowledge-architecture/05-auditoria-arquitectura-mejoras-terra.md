@@ -282,8 +282,9 @@ temporal sin modificar su fuente. El benchmark de respuesta pasa 9/9 casos y
 cumpliendo los gates de CI. La suite completa de Vitest pasa (50 archivos,
 339 pruebas), `test:data` pasa (8 archivos, 78 pruebas), catálogo y vectores
 están íntegros (5.091/5.091) y el build de producción finaliza. ESLint finaliza
-sin errores, con advertencias no bloqueantes. Playwright ejecuta 7 pruebas, pero las 7 fallan porque
-`e2e/home.spec.ts` busca IDs y elementos de una interfaz anterior (`#tab-btn-*`,
-`#home-metrics`, `#hero-search-input`) que no existen en la navegación actual;
-no se cambió ese contrato E2E como parte de esta implementación. Los servidores
+sin errores, con advertencias no bloqueantes. Las 7 pruebas de Playwright pasan
+después de actualizar `e2e/home.spec.ts` para verificar roles accesibles, la búsqueda
+global, las métricas actuales y los flujos reales de navegación. La falla inicial
+se debía a IDs obsoletos (`#tab-btn-*`, `#home-metrics`, `#hero-search-input`) y
+a que Academia abre primero su dashboard, no el catálogo. Los servidores
 temporales de Playwright se detuvieron al concluir la ejecución.
